@@ -1,5 +1,10 @@
 # FlowKit Verify
 
+[![CI](https://github.com/linzi1760/flowkit-verify/actions/workflows/ci.yml/badge.svg)](https://github.com/linzi1760/flowkit-verify/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/linzi1760/flowkit-verify)](https://github.com/linzi1760/flowkit-verify/releases/latest)
+[![License](https://img.shields.io/github/license/linzi1760/flowkit-verify)](LICENSE)
+[![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
+
 **面向 AI Agent 任务交付的证据化验收工具。**
 
 FlowKit Verify 用于检查 AI Agent 声称完成的任务，是否有可以在本地实际核验的文件和证据支持。它是一个轻量、无第三方依赖的 Node.js 命令行工具，可在 Agent 执行结束后使用。
