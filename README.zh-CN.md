@@ -96,6 +96,12 @@ v0.1.0 有意保持较小的功能范围。
 
 下一步计划见[路线图](docs/ROADMAP.md)。
 
+## 技术文章
+
+**为什么 AI Agent 说“完成了”，不代表任务真正交付？**
+
+阅读[简体中文文章](docs/为什么Agent说完成不等于真正交付.md)，或查看[English version](docs/why-agent-done-is-not-delivery.md)，了解项目解决的问题、v0.1.0 已实现的检查，以及当前版本明确不承诺解决的边界。
+
 ## 参与贡献
 
 欢迎提交问题、可复现的缺陷报告、文档改进和聚焦的 Pull Request。请先阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。
