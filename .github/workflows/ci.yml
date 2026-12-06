@@ -19,6 +19,6 @@ jobs:
       - run: npm test
       - run: npm pack --dry-run
       - run: npm install --global --prefix "$RUNNER_TEMP/flowkit-global" .
-      - run: "$RUNNER_TEMP/flowkit-global/bin/flowkit-verify" --version
+      - run: $RUNNER_TEMP/flowkit-global/bin/flowkit-verify --version
       - run: node ./src/cli.mjs verify ./examples/task.en.json --workspace ./examples/workspace --locale en
       - run: node ./src/cli.mjs verify ./examples/task.zh-CN.json --workspace ./examples/workspace --locale zh-CN
