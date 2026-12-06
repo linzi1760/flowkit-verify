@@ -1,0 +1,5 @@
+An AI agent can say done without delivering the requested result.
+FlowKit Verify checks declared evidence: files, SHA-256 hashes, exact text, and JSON.
+It returns PASS, FAIL, or INCOMPLETE.
+It runs locally, without calling a model API or executing arbitrary shell commands.
+Try it in English or Simplified Chinese.
