@@ -106,6 +106,12 @@ Every task declares:
 
 See [Roadmap](docs/ROADMAP.md) for the next steps.
 
+## Technical note
+
+**Why “Done” Is Not Delivery: Making AI Agent Work Verifiable**
+
+Read the [English article](docs/why-agent-done-is-not-delivery.md) or its [简体中文版本](docs/为什么Agent说完成不等于真正交付.md) to understand the design problem, the checks implemented in v0.1.0, and the limits the project deliberately does not claim to solve.
+
 ## Contributing
 
 Issues, reproducible bug reports, documentation improvements, and focused pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first.
