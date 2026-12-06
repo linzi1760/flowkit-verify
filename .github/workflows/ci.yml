@@ -22,3 +22,23 @@ jobs:
       - run: $RUNNER_TEMP/flowkit-global/bin/flowkit-verify --version
       - run: node ./src/cli.mjs verify ./examples/task.en.json --workspace ./examples/workspace --locale en
       - run: node ./src/cli.mjs verify ./examples/task.zh-CN.json --workspace ./examples/workspace --locale zh-CN
+
+  release:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event.head_commit.message == 'release: publish FlowKit Verify v0.1.0'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - name: Create v0.1.0 tag and GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! git ls-remote --exit-code --tags origin refs/tags/v0.1.0 >/dev/null 2>&1; then
+            git tag v0.1.0
+            git push origin v0.1.0
+          fi
+          if ! gh release view v0.1.0 >/dev/null 2>&1; then
+            gh release create v0.1.0 --title "FlowKit Verify v0.1.0" --notes-file CHANGELOG.md
+          fi
