@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "flowkit.verify/v1",
+  "taskId": "demo-static-site",
+  "title": {
+    "en": "Verify a static site delivery",
+    "zh-CN": "验收静态网站交付"
+  },
+  "goal": {
+    "en": "Check that the expected HTML file exists, contains the welcome text, and the summary file is valid JSON.",
+    "zh-CN": "检查预期 HTML 文件是否存在、是否包含欢迎文本，以及摘要文件是否为有效 JSON。"
+  },
+  "allowedPaths": [
+    "dist/",
+    "reports/"
+  ],
+  "criteria": [
+    {
+      "id": "html-exists",
+      "type": "file-exists",
+      "path": "dist/index.html",
+      "label": {
+        "en": "The HTML entry file exists",
+        "zh-CN": "HTML 入口文件存在"
+      },
+      "required": true
+    },
+    {
+      "id": "welcome-copy",
+      "type": "text-contains",
+      "path": "dist/index.html",
+      "expectedText": "Welcome to the demo",
+      "label": {
+        "en": "The expected welcome text is present",
+        "zh-CN": "页面包含指定欢迎文本"
+      },
+      "required": true
+    },
+    {
+      "id": "summary-json",
+      "type": "json-valid",
+      "path": "reports/summary.json",
+      "label": {
+        "en": "The summary is valid JSON",
+        "zh-CN": "摘要文件是有效 JSON"
+      },
+      "required": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [20, 22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - run: npm test
+      - run: node ./src/cli.mjs verify ./examples/task.en.json --workspace ./examples/workspace --locale en
+      - run: node ./src/cli.mjs verify ./examples/task.zh-CN.json --workspace ./examples/workspace --locale zh-CN

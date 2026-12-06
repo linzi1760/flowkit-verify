@@ -1,0 +1,27 @@
+{
+  "name": "flowkit-verify",
+  "version": "0.1.0",
+  "description": "Evidence-first verification for AI agent task deliveries.",
+  "type": "module",
+  "bin": {
+    "flowkit-verify": "./src/cli.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "verify:example:en": "node ./src/cli.mjs verify ./examples/task.en.json --workspace ./examples/workspace --locale en",
+    "verify:example:zh": "node ./src/cli.mjs verify ./examples/task.zh-CN.json --workspace ./examples/workspace --locale zh-CN"
+  },
+  "license": "Apache-2.0",
+  "files": [
+    "src/",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE",
+    "docs/",
+    "examples/",
+    "SECURITY.md"
+  ]
+}
