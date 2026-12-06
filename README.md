@@ -106,6 +106,13 @@ Every task declares:
 
 See [Roadmap](docs/ROADMAP.md) for the next steps.
 
+## Demo and launch materials
+
+- [Demo subtitles and voiceover scripts](docs/demo/README.md)
+- [Bilingual launch kit and community guidance](docs/launch/LAUNCH-KIT.md)
+
+The downloadable 30-second video is an animated CLI walkthrough, not a live screen recording. The FAIL and INCOMPLETE scenes are illustrative scenarios, not separately recorded test runs.
+
 ## Technical note
 
 **Why “Done” Is Not Delivery: Making AI Agent Work Verifiable**
