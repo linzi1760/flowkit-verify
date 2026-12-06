@@ -1,0 +1,33 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.500
+An agent saying “Done” is not proof of delivery.
+Agent 说“完成”，不等于真正交付。
+
+00:00:03.500 --> 00:00:07.000
+Separate task execution from independent verification.
+将任务执行与独立验收分开。
+
+00:00:07.000 --> 00:00:10.500
+Define expected artifacts and allowed paths in a task file.
+在任务文件中明确预期产物和允许路径。
+
+00:00:10.500 --> 00:00:14.500
+PASS: all required supported checks passed.
+PASS：所有受支持的必需检查均通过。
+
+00:00:14.500 --> 00:00:18.500
+FAIL: at least one required check failed.
+FAIL：至少一项必需检查失败。
+
+00:00:18.500 --> 00:00:22.500
+INCOMPLETE: evidence is missing or the check is unsupported.
+INCOMPLETE：证据缺失或当前版本不支持该检查。
+
+00:00:22.500 --> 00:00:26.500
+Check files, SHA-256, exact text, and JSON.
+检查文件、SHA-256、指定文本和 JSON。
+
+00:00:26.500 --> 00:00:29.900
+Local-first. Bilingual. No model API or arbitrary shell commands.
+本地运行，支持中英文，不调用模型 API，也不执行任意 Shell 命令。
