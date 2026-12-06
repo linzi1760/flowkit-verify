@@ -1,5 +1,10 @@
 # FlowKit Verify
 
+[![CI](https://github.com/linzi1760/flowkit-verify/actions/workflows/ci.yml/badge.svg)](https://github.com/linzi1760/flowkit-verify/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/linzi1760/flowkit-verify)](https://github.com/linzi1760/flowkit-verify/releases/latest)
+[![License](https://img.shields.io/github/license/linzi1760/flowkit-verify)](LICENSE)
+[![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
+
 **Evidence-first verification for AI agent task deliveries.**
 
 FlowKit Verify checks whether declared delivery requirements are supported by files and evidence that can be inspected locally. It is a small, dependency-free Node.js CLI designed to sit after an AI agent has finished its work.
