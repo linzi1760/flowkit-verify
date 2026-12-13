@@ -1,118 +1,67 @@
 # FlowKit Verify
 
-[![CI](https://github.com/linzi1760/flowkit-verify/actions/workflows/ci.yml/badge.svg)](https://github.com/linzi1760/flowkit-verify/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/linzi1760/flowkit-verify)](https://github.com/linzi1760/flowkit-verify/releases/latest)
-[![License](https://img.shields.io/github/license/linzi1760/flowkit-verify)](LICENSE)
-[![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
+**你复核过的文件，和 Agent 最后交付的，是同一版吗？**
 
-**面向 AI Agent 任务交付的证据化验收工具。**
+FlowKit Verify 在本地检查交付文件。发现版本变化时，它会指出哪些后续检查必须暂停，哪些还可以继续。
 
-FlowKit Verify 用于检查 AI Agent 声称完成的任务，是否有可以在本地实际核验的文件和证据支持。它是一个轻量、无第三方依赖的 Node.js 命令行工具，可在 Agent 执行结束后使用。
+[English](README.md) · [架构与设计取舍](docs/ARCHITECTURE.zh-CN.md) · [验收计划](examples/delivery/plan.json) · [提交案例](https://github.com/linzi1760/flowkit-verify/issues/new?template=delivery_case.md)
 
-[English README](README.md) · [技术规范](docs/SPEC.md) · [安全政策](SECURITY.md) · [路线图](docs/ROADMAP.md)
+[![审批文件由 true 变成 null。版本核对失败，独立页面检查通过，交接检查被阻断。](docs/demo/delivery-zh-CN.png)](docs/ARCHITECTURE.zh-CN.md)
 
-## 为什么需要它？
+*合成案例 · 两份文件都是 18 字节的合法 JSON，都以一个 LF 换行结尾。图中只显示摘要前 12 位，程序比较完整的 SHA-256。*
 
-Agent 说“完成了”，不等于任务真的完成。
+## 同一个错误，为什么能通过检查？
 
-FlowKit Verify 提供以下确定性检查：
-- 必需文件和交付物路径。
-- 声明的允许路径范围。
-- 实际文件字节的 SHA-256 哈希。
-- 指定文本是否准确存在。
-- JSON 语法是否有效。
+假设你复核的是 `{"approved":true}`。交接前，另一个步骤把它改成了 `{"approved":null}`。现在，用两套规则检查这份改过的文件。
 
-工具返回三种机器可读状态：
+| 验收规则 | 审批文件 | 独立页面 | 交接检查 |
+|---|---|---|---|
+| 文件存在，JSON 能解析 | 通过 | 通过 | **通过** |
+| 再核对复核时保存的摘要 | 失败 | 通过 | **暂停** |
 
-| 状态 | 含义 |
-|---|---|
-| `PASS` | 当前版本支持的所有必需检查均已通过。 |
-| `FAIL` | 至少有一项必需检查失败。 |
-| `INCOMPLETE` | 必需证据缺失，或当前版本不支持某项检查。 |
+第一套规则漏掉了变化。第二套规则发现版本不符，并沿着依赖关系暂停交接。页面检查不依赖审批文件，所以仍然可以给出结果。[查看对照测试](test/demo.test.mjs)
 
-## 快速开始
+## 亲手复现
 
-环境要求：Node.js 20 或更高版本。
+有 Node.js 20 或更高版本就能跑。克隆后可以离线使用，无需安装依赖或配置模型密钥。
 
-```bash
+```sh
 git clone https://github.com/linzi1760/flowkit-verify.git
 cd flowkit-verify
-npm install -g .
-flowkit-verify verify ./examples/task.zh-CN.json \
-  --workspace ./examples/workspace \
-  --locale zh-CN
+node examples/delivery/demo.mjs --compare --zh
 ```
 
-运行英文示例：
-
-```bash
-flowkit-verify verify ./examples/task.en.json \
-  --workspace ./examples/workspace \
-  --locale en
+```text
+Scenario       approval      page          handoff       result
+basic          PASS          PASS          PASS          PASS
+pinned         FAIL          PASS          BLOCKED       FAIL
 ```
 
-运行自动化测试：
+想看恢复过程？去掉 `--compare`，再看原件、等长替换、恢复原件和增加点击检查四种情形。加 `--json` 可查看每项证据。演示在临时目录运行，正常退出只代表案例运行完毕。
 
-```bash
-npm test
+**只想看效果？** 打开 [交互演示文件](docs/demo/delivery.html)，选择 **Download raw file**，双击下载的 HTML 即可离线回放四种情形。
+
+## 接入你的 Agent
+
+将验收规则和预期摘要保存在执行者不能修改的位置。等写入停止，在固定的工作区副本上运行检查。
+
+```sh
+node src/cli.mjs verify examples/task.zh-CN.json --workspace examples/workspace --locale zh-CN --json
 ```
 
-本地验收不需要模型 API Key、数据库、网络连接或第三方 npm 依赖。
+- **单个任务**可从[任务样例](examples/task.zh-CN.json)改起。支持普通文件、SHA-256、精确子串和 JSON 语法。接入 CI 时只在退出码为 `0` 时继续。[退出码和报告格式](docs/SPEC.md)
+- **多个任务**可用 [verifyPlan](src/verify-plan.mjs) 声明依赖。上游未通过，下游标为 `BLOCKED`，`blockedBy` 列出直接原因。[接入示例](docs/ARCHITECTURE.zh-CN.md#接入已有项目)
 
-## 它不声称能够做什么
+### 哪些问题还需要其他证据？
 
-v0.1.0 有意保持较小的功能范围。
+摘要一致只能说明文件与基准相同。基准内容是否正确，需要复核人判断。HTML 里写着“下载”，也无法证明按钮可用。把点击行为列为必需条件时，当前版本会返回 `INCOMPLETE`，调用方需要补充浏览器证据。[安全边界](SECURITY.md)
 
-- 不执行 Shell 命令，也不运行 AI Agent。
-- 不会仅因为 JSON 文件记录了命令结果，就把该结果当成独立验证证据。
-- 不判断交付物的业务语义是否正确。
-- 不证明用户允许范围之外没有发生文件修改。
-- 不是操作系统沙箱、访问控制系统或数字签名服务。
+## 我为什么做 FlowKit
 
-`PASS` 仅表示任务文件定义的必需检查已经通过，不代表整个项目在所有方面都正确。
+我是 [@linzi1760](https://github.com/linzi1760)。在设计多 Agent 工作流时，我最在意的是交接。换一个模型、让人接手，或把成果交给下一道工序，之前的复核结论还能用吗？
 
-## 支持的检查类型
+我把验收条件从模型提示词里单独拿出来，写进可以重复运行的计划。这里公开了 [FlowKit 的架构设计](docs/ARCHITECTURE.zh-CN.md)和交付验收代码。单任务 CLI 已随 v0.1.0 发布，依赖验收与演示可在当前源码中运行。完整控制台、模型调度和自动返工不在这个仓库内。
 
-| 类型 | 检查内容 |
-|---|---|
-| `file-exists` | 目标是工作区及允许路径范围内的普通文件。 |
-| `sha256` | 实际文件字节的 SHA-256 与 `expectedSha256` 一致。 |
-| `text-contains` | UTF-8 文本包含完全一致的 `expectedText`。 |
-| `json-valid` | 目标文件是有效的 UTF-8 JSON。 |
+**你遇到过哪种能通过检查、却不该交付的结果？** [用合成数据提交一个例子](https://github.com/linzi1760/flowkit-verify/issues/new?template=delivery_case.md)，写下漏掉的错误和应该暂停的下一步。尤其欢迎一起验证编码 Agent 接入与失败恢复。
 
-不支持的检查类型返回 `INCOMPLETE`，不会返回 `PASS`。
-
-## 设计原则
-
-1. **先有证据，再有结论。** 不把模型自我报告的成功当作独立证明。
-2. **失败关闭。** 不安全路径、符号链接、缺失文件和不支持的检查都不能产生虚假的 `PASS`。
-3. **本地优先。** 验收在用户自己的工作区执行。
-4. **双语原生支持。** 命令行帮助和可读报告支持英文与简体中文。
-5. **保持小而可靠。** 不依赖模型 API、不执行任意命令、不引入运行时第三方依赖。
-
-## 项目状态
-
-`v0.1.0` 是首个参考实现，演示一组有限的确定性交付物检查。浏览器行为、命令执行、Git diff 审计、语义评估、数字签名和企业策略管理均未实现。
-
-下一步计划见[路线图](docs/ROADMAP.md)。
-
-## 演示与推广素材
-
-- [演示字幕和配音稿](docs/demo/README.md)
-- [中英文推广素材与社区发布说明](docs/launch/LAUNCH-KIT.md)
-
-可下载的 30 秒视频是动画式 CLI 功能演示，不是实时屏幕录制。FAIL 和 INCOMPLETE 画面为说明性场景，并非另外录制的独立测试运行。
-
-## 技术文章
-
-**为什么 AI Agent 说“完成了”，不代表任务真正交付？**
-
-阅读[简体中文文章](docs/为什么Agent说完成不等于真正交付.md)，或查看[English version](docs/why-agent-done-is-not-delivery.md)，了解项目解决的问题、v0.1.0 已实现的检查，以及当前版本明确不承诺解决的边界。
-
-## 参与贡献
-
-欢迎提交问题、可复现的缺陷报告、文档改进和聚焦的 Pull Request。请先阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。
-
-## 许可证
-
-Apache-2.0，详见 [LICENSE](LICENSE)。
+[设计文章](docs/为什么Agent说完成不等于真正交付.md) · [路线图](docs/ROADMAP.md) · [贡献指南](CONTRIBUTING.md) · [CI](https://github.com/linzi1760/flowkit-verify/actions/workflows/ci.yml) · [Apache-2.0](LICENSE)

@@ -106,7 +106,7 @@ function isAllowed(relativePath, scopes) {
     : relativePath === scope.path);
 }
 
-function validateTask(task) {
+export function validateTask(task) {
   if (!task || typeof task !== "object" || Array.isArray(task)) {
     throw new TaskFormatError("Task must be a JSON object.");
   }

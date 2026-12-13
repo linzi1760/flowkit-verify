@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlowKit Verify · 交付验收回放</title>
+<style>
+:root{--ink:#13213c;--sub:#50627a;--line:#d2ddeb;--blue:#234cda;--paper:#f3f7fc;--mono:Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:white;color:var(--ink);font:16px/1.6 "Segoe UI",Arial,"Microsoft YaHei",sans-serif}
+main,header,footer{width:min(1080px,92%);margin:auto}
+header,nav,footer,.row,.logo,.decision,.node{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{height:78px;border-bottom:1px solid var(--line)}
+.logo{font-size:21px;font-weight:750;letter-spacing:-.5px;gap:9px}
+.logo svg{width:34px;height:34px}
+a,button{color:var(--blue);font:inherit;font-weight:600;text-underline-offset:4px}
+button{cursor:pointer;border:0;background:none;padding:10px 4px}
+a:focus-visible,button:focus-visible{outline:3px solid #945700;outline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+nav,footer{font-size:14px}
+h1{margin:36px 0 8px;font-size:clamp(30px,4.2vw,52px);line-height:1.22;letter-spacing:-.04em}
+p{margin:0;color:var(--sub)}
+.intro{font-size:18px;max-width:78ch}
+.switch{display:flex;gap:6px;margin:28px 0 16px}
+.switch button{display:flex;gap:9px;align-items:baseline;padding:10px 18px;border-radius:7px;color:var(--sub)}
+.switch button:hover{background:var(--paper);color:var(--blue)}
+.switch button[aria-pressed=true]{background:var(--blue);color:white}
+.switch small{font:14px var(--mono)}
+.deck{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.stage{display:grid;grid-template-columns:40% 60%;background:var(--paper)}
+.file{padding:28px 32px;background:#142445;color:#eef5ff}
+.row{font:15px var(--mono);margin-bottom:25px;flex-wrap:wrap;gap:8px}
+.row span{color:#c0d2ee;font-size:13px}
+.sample{font-size:14px;color:#bfcee6}
+code,output{font-family:var(--mono)}
+.sample code{display:block;font-size:clamp(18px,2vw,24px);color:#fff;margin:4px 0}
+.sample + .sample{border-top:1px solid #435575;margin-top:18px;padding-top:16px}
+.sample output{font-size:13px;letter-spacing:.03em}
+mark{background:#a6e9d7;color:#093c38;border-radius:4px;padding:1px 3px}
+mark.diff{color:#6d251c;background:#ffc4b0}
+.graph{padding:28px;display:grid;grid-template-columns:42% 16% 42%;position:relative;align-items:center;gap:0;background-image:radial-gradient(#d6deec .9px,transparent 1px);background-size:16px 16px}
+.inputs{display:grid;grid-template-rows:108px 108px;gap:32px}
+.node{display:block;background:white;border:1px solid var(--line);border-radius:9px;padding:13px 16px;height:108px;box-shadow:0 3px 6px #25366408}
+.node strong{display:block;font-size:17px;line-height:1.35}
+.node span{display:block;font:13px/1.8 var(--mono);color:var(--sub)}
+b{display:inline-flex;align-items:center;gap:7px;color:#475570;font:700 14px/1.5 var(--mono);letter-spacing:.02em}
+b:before{content:"";width:10px;height:10px;background:currentColor;border-radius:50%}
+[data-state=FAIL]{color:#b92217}
+[data-state=FAIL]:before{border-radius:1px;transform:rotate(45deg)}
+[data-state=PASS]{color:#007257}
+[data-state=INCOMPLETE]{color:#945100}
+[data-state=BLOCKED]:before{border-radius:0;background:linear-gradient(to right,currentColor 35%,transparent 35% 65%,currentColor 65%)}
+.node b{margin-top:6px}
+.wires{width:100%;height:140px;overflow:visible}
+.wires path{fill:none;stroke:currentColor;stroke-width:2;vector-effect:non-scaling-stroke}
+.wires [data-state=BLOCKED]{color:#6b7791;stroke-dasharray:4 3}
+.decision{background:#fff;padding:22px 32px;border-top:1px solid var(--line);justify-content:flex-start;gap:32px}
+.decision b{font-size:19px;min-width:130px}
+.decision strong{font-size:18px;display:block}
+.decision p{font-size:15px}
+footer{padding:22px 0 32px;align-items:baseline;flex-wrap:wrap}
+footer code{font-size:14px;background:var(--paper);padding:5px 8px}
+.author{margin-top:26px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;padding:20px 0;border-block:1px solid var(--line)}
+.author p{flex:1 1 450px}
+@media(max-width:920px){
+ .stage{grid-template-columns:1fr}
+ .file{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;padding:22px}
+ .row{grid-column:1/-1;margin-bottom:6px}
+ .sample + .sample{border:none;margin:0;padding:0}
+ .sample code{font-size:19px}
+ .graph{padding:22px 32px}
+ .switch button{font-size:14px;padding:10px}
+}
+@media(max-width:650px){
+ header{height:62px}nav{gap:8px}.logo{font-size:17px;gap:5px}.logo svg{width:27px}
+ h1{margin-top:24px}.intro{font-size:16px}
+ .switch{display:grid;grid-template-columns:1fr 1fr;margin:20px 0 14px}
+ .switch button{padding:9px 10px;border:1px solid var(--line)}
+ .file{display:block;padding:20px}.row{margin-bottom:16px}
+ .sample + .sample{margin-top:14px}.sample code{display:inline-block;margin:0 0 0 7px;font-size:16px}
+ .sample output{display:block;font-size:12px}
+ .graph{padding:20px 12px;grid-template-columns:44% 12% 44%}
+ .node{padding:11px 7px;display:grid;align-content:center}.node strong{font-size:14px}.node span{font-size:11px}.node b{font-size:12px}
+ .decision{display:block;padding:18px 20px}.decision strong{margin:4px 0}
+ footer{display:grid;gap:10px}footer code{font-size:12px}
+}
+</style>
+<header>
+  <div class="logo">
+    <svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#234cda"/><path d="M9 9h5c5 0 4 8 9 8h3M9 25h5c5 0 4-8 9-8" stroke="white" fill="none" stroke-width="2.5"/><g fill="white"><circle cx="9" cy="9" r="3"/><circle cx="9" cy="25" r="3"/><circle cx="25" cy="17" r="3"/></g></svg>
+    FlowKit Verify
+  </div>
+  <nav><button id="language">English</button><a href="https://github.com/linzi1760/flowkit-verify">GitHub ↗</a></nav>
+</header>
+<main>
+  <h1 id="heading"></h1><p class="intro" id="intro"></p>
+  <div role="group" class="switch" id="cases"></div>
+  <section class="deck">
+    <div class="stage">
+      <div class="file">
+        <div class="row">approval.json<span>UTF-8 · LF · 18 B</span></div>
+        <div class="sample"><span id="baseline"></span><code>{"approved":<mark>true</mark>}</code><output id="before"></output></div>
+        <div class="sample"><span id="candidate"></span><code>{"approved":<mark id="value"></mark>}</code><output id="after"></output></div>
+      </div>
+      <div class="graph">
+        <div class="inputs">
+          <div class="node"><strong id="approval"></strong><span>approval.json</span><b></b></div>
+          <div class="node"><strong id="page"></strong><span>index.html</span><b></b></div>
+        </div>
+        <svg class="wires" viewBox="0 0 100 140" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 0H30Q50 0 50 16V70"/><path d="M0 140H30Q50 140 50 124V70"/>
+          <path d="M50 70H98M87 64L98 70L87 76"/>
+        </svg>
+        <div class="node"><strong id="handoff"></strong><span>handoff.txt</span><b></b></div>
+      </div>
+    </div>
+    <div class="decision" role="status" aria-atomic="true"><b id="status"></b><div><strong id="verdict"></strong><p id="reason"></p></div></div>
+  </section>
+  <aside class="author">
+    <strong>FlowKit · <a href="https://github.com/linzi1760">@linzi1760</a></strong>
+    <p id="focus"></p>
+    <a id="contact" href="https://github.com/linzi1760/flowkit-verify/issues/new"></a>
+  </aside>
+</main>
+<footer><p id="caption"></p><code>node examples/delivery/demo.mjs --json</code></footer>
+<script type="application/json" id="runs">
+{
+  "reviewed":    ["PASS", "PASS", "PASS", "PASS", "e5db55f55a3c"],
+  "changed":     ["FAIL", "PASS", "BLOCKED", "FAIL", "561944be7d43"],
+  "restored":    ["PASS", "PASS", "PASS", "PASS", "e5db55f55a3c"],
+  "unsupported": ["PASS", "INCOMPLETE", "BLOCKED", "INCOMPLETE", "e5db55f55a3c"]
+}
+</script>
+<script>
+const runs = JSON.parse(document.querySelector("#runs").textContent);
+const labels = {
+  "zh-CN": {
+    focus:"我在做 Agent 工作流的交付验收。欢迎用合成文件一起复现一次误判。", contact:"提交案例 ↗",
+    language:"English", heading:"文件一样大，还能交付吗？",
+    intro:"把审批文件里的 true 换成 null，JSON 依然合法。切换四种情形，看看哪些检查能发现变化。",
+    baseline:"复核版", candidate:"待交付", approval:"版本核对", page:"页面检查", handoff:"交接检查",
+    caption:"合成案例回放。在仓库根目录运行下方命令，可重新生成四轮报告。",
+    choices:["复核原件","等长替换","恢复原件","增加点击检查"],
+    reviewed:["所有必需检查通过","文件摘要与复核版一致，页面包含指定文字，交接文件也写明了入口文件名。"],
+    changed:["同一份文件，两种验收结果","文件存在，JSON 语法也正确。核对复核版的 SHA-256 后，才发现文件已变。交接暂停，独立的页面检查继续。"],
+    restored:["恢复文件后，重新验收通过","使用原先的预期摘要重新检查。两个上游都通过，交接检查才会执行。"],
+    unsupported:["缺少点击证据，暂停交接","页面包含指定文字，但本地文件检查无法证明下载按钮可用。需要浏览器证据。"]
+  },
+  en: {
+    focus:"I work on agent handoffs. Bring a synthetic example of a check that missed a real error.", contact:"Share a case ↗",
+    language:"简体中文", heading:"Same file size. Safe to hand off?",
+    intro:"Swap true for null in an approval file. The JSON still parses. Try four cases to see which checks catch the change.",
+    baseline:"Reviewed", candidate:"Candidate", approval:"Version check", page:"Page check", handoff:"Handoff",
+    caption:"Synthetic replay. Regenerate the four reports in the repository with",
+    choices:["Reviewed","Same-size edit","Restore","Require a click"],
+    reviewed:["All required checks pass","The digest matches, the page contains the headline and the handoff names the expected file."],
+    changed:["One file, two verdicts","The file exists and parses as JSON. Checking the reviewed SHA-256 catches the change. The handoff waits while the independent page check runs."],
+    restored:["The original bytes pass a fresh check","The expected digest stayed fixed. Both prerequisites pass, so the handoff check runs again."],
+    unsupported:["Missing browser evidence holds the handoff","The headline matches. A file check cannot establish whether the button works. That requires browser evidence."]
+  }
+};
+let locale = location.hash === "#en" || (!location.hash && !navigator.language.startsWith("zh")) ? "en" : "zh-CN";
+let current = "changed";
+const byId = id => document.getElementById(id);
+const choices = Object.keys(runs).map((key, i) => {
+  const button = document.createElement("button");
+  const number = document.createElement("small");
+  number.textContent = "0" + (i + 1);
+  number.setAttribute("aria-hidden", "true");
+  button.append(number, document.createElement("span"));
+  button.onclick = () => { current = key; render(); };
+  byId("cases").append(button);
+  return button;
+});
+function render() {
+  const t = labels[locale];
+  document.documentElement.lang = locale;
+  document.title = "FlowKit Verify · " + t.heading;
+  for (const [key, label] of Object.entries(t)) {
+    if (typeof label === "string") byId(key).textContent = label;
+  }
+  byId("cases").setAttribute("aria-label", t.heading);
+  choices.forEach((button, i) => {
+    button.lastChild.textContent = t.choices[i];
+    button.setAttribute("aria-pressed", Object.keys(runs)[i] === current);
+  });
+  const row = runs[current];
+  byId("value").textContent = current === "changed" ? "null" : "true";
+  byId("value").classList.toggle("diff", current === "changed");
+  byId("before").textContent = "SHA-256  " + runs.reviewed[4] + "…";
+  byId("after").textContent = "SHA-256  " + row[4] + "…";
+  document.querySelectorAll(".deck b").forEach((badge, i) => {
+    badge.textContent = badge.dataset.state = row[i];
+  });
+  document.querySelectorAll(".wires path").forEach((wire, i) => { wire.dataset.state = row[i]; });
+  document.querySelector("footer code").textContent = "node examples/delivery/demo.mjs " +
+    (current === "changed" ? "--compare" : "--json") + (locale === "zh-CN" ? " --zh" : "");
+  if (current === "changed") byId("caption").textContent = locale === "zh-CN"
+    ? "合成案例回放。在仓库根目录运行这条命令，对同一份文件做两次检查。"
+    : "Synthetic replay. Compare both rules on the same file in the repository.";
+  byId("verdict").textContent = t[current][0];
+  byId("reason").textContent = t[current][1];
+}
+byId("language").onclick = () => {
+  locale = locale === "en" ? "zh-CN" : "en";
+  render();
+};
+render();
+</script>
+</html>

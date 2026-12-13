@@ -1,128 +1,67 @@
 # FlowKit Verify
 
-[![CI](https://github.com/linzi1760/flowkit-verify/actions/workflows/ci.yml/badge.svg)](https://github.com/linzi1760/flowkit-verify/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/linzi1760/flowkit-verify)](https://github.com/linzi1760/flowkit-verify/releases/latest)
-[![License](https://img.shields.io/github/license/linzi1760/flowkit-verify)](LICENSE)
-[![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
+**Did your AI agent deliver the file you reviewed?**
 
-**Evidence-first verification for AI agent task deliveries.**
+FlowKit Verify checks local files against a trusted plan. When an artifact changes, it tells you which downstream checks must wait and which can still run.
 
-FlowKit Verify checks whether declared delivery requirements are supported by files and evidence that can be inspected locally. It is a small, dependency-free Node.js CLI designed to sit after an AI agent has finished its work.
+[简体中文](README.zh-CN.md) · [Architecture](docs/ARCHITECTURE.md) · [Example plan](examples/delivery/plan.json) · [Share a case](https://github.com/linzi1760/flowkit-verify/issues/new?template=delivery_case.md)
 
-[简体中文文档](README.zh-CN.md) · [Specification](docs/SPEC.md) · [Security](SECURITY.md) · [Roadmap](docs/ROADMAP.md)
+[![Changing true to null fails the version check. The page passes independently and the handoff is blocked.](docs/demo/delivery-en.png)](docs/ARCHITECTURE.md)
 
-## Why
+*Synthetic example · Both files contain 18 bytes of valid JSON including a trailing LF. The image shows the first 12 hex digits. The verifier checks the full SHA-256 digest.*
 
-An agent saying "done" is not the same as a task being complete.
+## How a changed file passes review
 
-FlowKit Verify provides deterministic checks for:
-- Required files and artifact paths.
-- Declared allowed-path boundaries.
-- SHA-256 hashes of actual file bytes.
-- Exact text requirements.
-- JSON syntax validity.
+You approved `{"approved":true}`. A later step rewrites it as `{"approved":null}`. Run two sets of checks on that same edited file.
 
-It returns one of three machine-readable outcomes:
+| Rule | Approval file | Independent page | Handoff check |
+|---|---|---|---|
+| File exists and JSON parses | PASS | PASS | **PASS** |
+| Also match the digest saved at review | FAIL | PASS | **BLOCKED** |
 
-| Status | Meaning |
-|---|---|
-| `PASS` | Every required check supported by this version passed. |
-| `FAIL` | At least one required check failed. |
-| `INCOMPLETE` | Required evidence is missing or a check is not supported. |
+The first rule misses the change. The second catches it and blocks the handoff. The page check has no dependency on the approval file, so its result is still available. [Read the control test](test/demo.test.mjs)
 
-## Quick start
+## Try the comparison
 
-Requirements: Node.js 20 or newer.
+Use Node.js 20 or newer. After cloning, run offline without installing dependencies or setting a model key.
 
-```bash
+```sh
 git clone https://github.com/linzi1760/flowkit-verify.git
 cd flowkit-verify
-npm install -g .
-flowkit-verify verify ./examples/task.en.json \
-  --workspace ./examples/workspace \
-  --locale en
+node examples/delivery/demo.mjs --compare
 ```
 
-Chinese output:
-
-```bash
-flowkit-verify verify ./examples/task.zh-CN.json \
-  --workspace ./examples/workspace \
-  --locale zh-CN
+```text
+Scenario       approval      page          handoff       result
+basic          PASS          PASS          PASS          PASS
+pinned         FAIL          PASS          BLOCKED       FAIL
 ```
 
-Run the test suite:
+Drop `--compare` to try four cases including recovery and a missing browser check. Add `--json` for the underlying evidence. The demo uses a temporary directory. A successful exit only means the demo finished.
 
-```bash
-npm test
+**Prefer a visual walkthrough?** Open [delivery.html](docs/demo/delivery.html), choose **Download raw file** and open the saved HTML in your browser to replay all four cases offline.
+
+## Use it after your agent
+
+Keep the rules and expected digests outside the agent's write access. Stop writers and check a stable copy of the workspace.
+
+```sh
+node src/cli.mjs verify examples/task.en.json --workspace examples/workspace --json
 ```
 
-No model API key, database, network connection, or third-party package is required for local verification.
+- **One task.** Adapt the [task file](examples/task.en.json). Check regular files, SHA-256, exact substrings and JSON syntax. In CI, proceed only on exit code `0`. [Exit codes and reports](docs/SPEC.md)
+- **Dependent tasks.** Declare prerequisites in [verifyPlan](src/verify-plan.mjs). A node whose prerequisites did not pass gets `BLOCKED`. Its `blockedBy` list names the direct blockers. [Integration example](docs/ARCHITECTURE.md#integrate-with-an-existing-project)
 
-## What it does not claim
+### When do you need other evidence?
 
-FlowKit Verify is intentionally narrow in v0.1.0.
+A digest match establishes that the bytes match the baseline. A reviewer still has to decide if the baseline is correct. Finding “Download” in HTML cannot prove a button works. Require a click and this version returns `INCOMPLETE` so the host can seek browser evidence. [Security boundaries](SECURITY.md)
 
-- It does not execute shell commands or run an AI agent.
-- It does not independently validate a command result merely because that result is written in a JSON file.
-- It does not determine whether a deliverable is semantically correct.
-- It does not prove that no out-of-scope file was changed.
-- It is not an OS sandbox, access-control system, or digital-signature service.
+## Why I built FlowKit
 
-A `PASS` means the required checks defined in the task file passed. It is not a universal guarantee that the whole project is correct.
+I'm [@linzi1760](https://github.com/linzi1760). Designing multi-agent workflows kept bringing me back to the handoff. Once another model, a person or a build step touches the work, which review decisions still hold?
 
-## Supported checks
+I moved acceptance criteria out of the prompt and into a plan I could run again. This repository shares the [FlowKit architecture](docs/ARCHITECTURE.md) and the delivery verifier. The single-task CLI shipped in v0.1.0. The dependency checks and demos run from this source tree. The full console, model routing and automated repairs are outside this repository.
 
-| Type | What is checked |
-|---|---|
-| `file-exists` | The target is a regular file inside the workspace and allowed paths. |
-| `sha256` | The SHA-256 digest of actual file bytes matches `expectedSha256`. |
-| `text-contains` | UTF-8 text contains the exact `expectedText`. |
-| `json-valid` | The target is valid UTF-8 JSON. |
+**What slipped through your checks?** [Share a synthetic example](https://github.com/linzi1760/flowkit-verify/issues/new?template=delivery_case.md) with the error your checks missed and the next step you would have blocked. I'm especially interested in coding agent integrations and recovery.
 
-Unsupported check types return `INCOMPLETE`, never `PASS`.
-
-## Task file
-
-See [`examples/task.en.json`](examples/task.en.json) and [`examples/task.zh-CN.json`](examples/task.zh-CN.json).
-
-Every task declares:
-- `schemaVersion`: currently `flowkit.verify/v1`.
-- `taskId`: a stable task identifier.
-- `allowedPaths`: explicit relative paths or directory prefixes (a trailing `/` means prefix).
-- `criteria`: required or optional checks.
-
-## Design principles
-
-1. **Evidence before claims.** A model's self-reported success is not accepted as independent proof.
-2. **Fail closed.** Unsafe paths, symbolic links, missing files, and unsupported checks cannot produce a false `PASS`.
-3. **Local-first.** Verification runs against a workspace on the user's machine.
-4. **Bilingual by design.** CLI help and human-readable reports support English and Simplified Chinese.
-5. **Small surface area.** No model API, no arbitrary command execution, and no runtime dependencies.
-
-## Project status
-
-`v0.1.0` is an initial reference implementation. It demonstrates a small set of deterministic artifact checks. Browser behavior, command execution, Git diff auditing, semantic evaluation, signatures, and enterprise policy management are not implemented.
-
-See [Roadmap](docs/ROADMAP.md) for the next steps.
-
-## Demo and launch materials
-
-- [Demo subtitles and voiceover scripts](docs/demo/README.md)
-- [Bilingual launch kit and community guidance](docs/launch/LAUNCH-KIT.md)
-
-The downloadable 30-second video is an animated CLI walkthrough, not a live screen recording. The FAIL and INCOMPLETE scenes are illustrative scenarios, not separately recorded test runs.
-
-## Technical note
-
-**Why “Done” Is Not Delivery: Making AI Agent Work Verifiable**
-
-Read the [English article](docs/why-agent-done-is-not-delivery.md) or its [简体中文版本](docs/为什么Agent说完成不等于真正交付.md) to understand the design problem, the checks implemented in v0.1.0, and the limits the project deliberately does not claim to solve.
-
-## Contributing
-
-Issues, reproducible bug reports, documentation improvements, and focused pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first.
-
-## License
-
-Apache-2.0. See [LICENSE](LICENSE).
+[Design note](docs/why-agent-done-is-not-delivery.md) · [Roadmap](docs/ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [CI](https://github.com/linzi1760/flowkit-verify/actions/workflows/ci.yml) · [Apache-2.0](LICENSE)
