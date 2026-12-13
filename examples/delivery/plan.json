@@ -1,0 +1,62 @@
+[
+  {
+    "task": {
+      "schemaVersion": "flowkit.verify/v1",
+      "taskId": "approval",
+      "allowedPaths": [
+        "approval.json"
+      ],
+      "criteria": [
+        {
+          "id": "syntax",
+          "type": "json-valid",
+          "path": "approval.json"
+        },
+        {
+          "id": "reviewed-bytes",
+          "type": "sha256",
+          "path": "approval.json",
+          "expectedSha256": "e5db55f55a3c0df347361924eadc28687e254c48ffc27d21d371740765055f19"
+        }
+      ]
+    }
+  },
+  {
+    "task": {
+      "schemaVersion": "flowkit.verify/v1",
+      "taskId": "page",
+      "allowedPaths": [
+        "index.html"
+      ],
+      "criteria": [
+        {
+          "id": "headline",
+          "type": "text-contains",
+          "path": "index.html",
+          "expectedText": "Release notes"
+        }
+      ]
+    }
+  },
+  {
+    "dependsOn": [
+      "approval",
+      "page"
+    ],
+    "task": {
+      "schemaVersion": "flowkit.verify/v1",
+      "taskId": "handoff",
+      "allowedPaths": [
+        "handoff.txt"
+      ],
+      "criteria": [
+        {
+          "id": "entry",
+          "type": "text-contains",
+          "path": "handoff.txt",
+          "expectedText": "index.html"
+        }
+      ]
+    }
+  }
+]

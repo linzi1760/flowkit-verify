@@ -1,7 +1,7 @@
 {
   "name": "flowkit-verify",
   "version": "0.1.0",
-  "description": "Evidence-first verification for AI agent task deliveries.",
+  "description": "Verify AI agent deliverables against local files and trace which downstream checks can proceed.",
   "type": "module",
   "bin": {
     "flowkit-verify": "./src/cli.mjs"
@@ -11,6 +11,7 @@
   },
   "scripts": {
     "test": "node --test",
+    "demo": "node ./examples/delivery/demo.mjs",
     "verify:example:en": "node ./src/cli.mjs verify ./examples/task.en.json --workspace ./examples/workspace --locale en",
     "verify:example:zh": "node ./src/cli.mjs verify ./examples/task.zh-CN.json --workspace ./examples/workspace --locale zh-CN"
   },
