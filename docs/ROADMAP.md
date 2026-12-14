@@ -2,66 +2,36 @@
 
 ## English
 
-### Focus
-Make agent handoffs reproducible across tools, starting with evidence a reader can inspect on their own machine. Foundation model training, provider rankings and a hosted agent console are outside this repository.
+**The test for each change is what the next task can use.** In the [two-week support report](../examples/reuse/demo.mjs), the template and counting rule carry over, the count changes and the prior total remains available for comparison.
 
-### Current source tree
-- [Dependency-aware verification](ARCHITECTURE.md) checks a plan before reading artifacts and names the prerequisites that held up a handoff.
-- [Four reproducible cases](../examples/delivery/demo.mjs) cover a trusted baseline, a same-size change, recovery and a missing evaluator. This is a small fixture set. It does not measure agent performance.
+### Available in this source tree
 
-### Where a contribution would help most
-1. **A real handoff, reduced to synthetic files.** Supply a plausible failure and the evidence that should catch it. Include a case that should still pass.
-2. **One agent adapter.** Demonstrate an external runner checking a pinned snapshot after the worker exits. Show what happens when a check fails or cannot run.
-3. **Recovery with versioned evidence.** A changed upstream file must invalidate affected reports. An unrelated change should leave other branches reusable. Rechecking all eligible nodes remains the baseline.
+The [work ledger](ARCHITECTURE.md) records steps, reasons and assets within a project. The caller supplies version labels and verification decisions. [File and dependency checks](SPEC.md) support delivery when specific artifacts need checking.
 
-[Submit a case](https://github.com/linzi1760/flowkit-verify/issues/new?template=delivery_case.md) · [Earlier demo assets](demo/README.md) · [v0.1.0 launch materials](launch/LAUNCH-KIT.md)
+### Proposed next steps
 
-### v0.1.0 — Initial reference implementation
-- Bilingual CLI help and summaries.
-- Workspace and allowed-path checks.
-- File existence, SHA-256, exact text, and JSON validation.
-- Machine-readable JSON report.
-- No model API or arbitrary command execution.
+| Priority | What to add | A case that should work |
+|---|---|---|
+| 1. Source material | Link a result to the particular source revision and excerpt used. | A corrected export tells a reader which weekly total needs review. |
+| 2. Decisions | Track when a rule took effect, what it replaced and why. | If support switches from ticket counts to customer counts, show the change before comparing weeks. |
+| 3. Reuse across tasks | Show the chain from a source task to later uses of an asset. | A revised template identifies affected reports without discarding a still-valid counting rule. |
 
-### Further ideas under consideration
-1. Git diff scope checks with explicit repository-root binding.
-2. Signed evidence manifests and report verification.
-3. Pluggable validators with a strict, non-executable contract.
-4. Browser evidence adapters.
-5. Agent adapter examples for OpenCode and Codex.
-6. Benchmark fixtures for false-pass, scope-violation, and recovery scenarios.
-
-A roadmap item is not a shipped capability. Each item must have an implementation, tests, security review, and documentation before being marked complete.
+Have two tasks that share some work? [Share a synthetic example](https://github.com/linzi1760/flowkit-verify/issues/new) with the original decision, what changed and which result you would keep.
 
 ## 简体中文
 
-### 主线
-让不同工具之间的 Agent 交付可以复验，优先开放读者能在本机核对的证据。基础模型训练、模型排名和托管控制台不在本仓库范围内。
+**每项改动都要回答，下一次工作能用上什么？** 在[两周客服周报](../examples/reuse/demo.mjs)里，模板和统计口径可以继续用，工单数需要重算，上周的数字仍有对照价值。
 
 ### 当前源码
-- [依赖验收](ARCHITECTURE.zh-CN.md)先校验计划，再读取文件。交接暂停时能够指出直接阻断它的上游。
-- [四组可复现案例](../examples/delivery/demo.mjs)覆盖原始基准、等长替换、恢复和检查能力缺失。样例数量有限，不能用来评价 Agent 性能。
 
-### 优先邀请合作的方向
-1. **提供真实交接问题的合成样例。** 给出一个容易漏掉的错误和识别它所需的证据，再给出一个应当正常通过的例子。
-2. **接入一种 Agent 工具。** 演示执行者退出后，外部程序如何检查固定版本的文件。展示检查失败或无法执行时的处理。
-3. **按版本恢复。** 上游变化后，依赖它的旧报告应当失效，无关报告应能复用。当前所有可运行节点都会重新检查。
+[工作记录](ARCHITECTURE.zh-CN.md)按项目保存步骤、理由和资产。调用方提供版本标记与核对结论。交付时如需检查特定文件，可以使用[文件与依赖验收](SPEC.md)。
 
-[提交案例](https://github.com/linzi1760/flowkit-verify/issues/new?template=delivery_case.md) · [早期演示](demo/README.md) · [v0.1.0 推广素材](launch/LAUNCH-KIT.md)
+### 接下来希望验证的方向
 
-### v0.1.0 — 首个参考实现
-- CLI 帮助和摘要支持中英文。
-- 工作区及允许路径检查。
-- 文件存在性、SHA-256、精确文本和 JSON 检查。
-- 机器可读 JSON 报告。
-- 不调用模型 API，不执行任意命令。
+| 优先级 | 准备补充的能力 | 怎样判断它有用 |
+|---|---|---|
+| 1. 原始资料 | 将结果关联到实际使用的资料版本和具体片段 | 导出数据更正后，读者能找到需要复核的那一周工单数 |
+| 2. 决定 | 记录口径何时生效、替代了什么、为何改变 | 统计对象从工单变成客户时，先说明口径变化，再决定两周数字能否比较 |
+| 3. 跨任务复用 | 展示一项资产从来源任务到后续各次使用的关系 | 模板修订时，能找到受影响的周报，同时保留仍然适用的统计口径 |
 
-### 其他待评估方向
-1. 在明确绑定仓库根目录的前提下检查 Git diff 范围。
-2. 签名证据清单和报告验证。
-3. 采用严格、不可执行合同的可插拔验证器。
-4. 浏览器证据适配器。
-5. OpenCode 和 Codex 的 Agent 适配示例。
-6. 针对错误 PASS、范围越权和失败恢复的 Benchmark 测试夹具。
-
-路线图中的项目不代表已经交付。每项能力必须先具备实现、测试、安全审查和文档，才能标记为完成。
+欢迎用[两次相关工作的合成样例](https://github.com/linzi1760/flowkit-verify/issues/new)说明当初做了什么决定、后来什么变了、你希望保留哪项成果。

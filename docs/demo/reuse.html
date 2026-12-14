@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlowKit · Work reuse</title>
+<style>
+:root{--ink:#142b3a;--muted:#526779;--line:#cddae1;--teal:#006858;--orange:#99460b;--blue:#234cda;--mono:Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:#fcfdfd;color:var(--ink);font:16px/1.55 "Segoe UI",Arial,"Microsoft YaHei",sans-serif}
+body>header,main,footer{width:min(1100px,92%);margin:auto}
+body>header,nav,footer,.brand,.row,.stamp,.decision,.total,.lead{display:flex;align-items:center;justify-content:space-between;gap:14px}
+body>header{height:72px;border-bottom:1px solid var(--line)}
+.brand{gap:10px;font-size:22px;font-weight:740;letter-spacing:-.6px}
+.brand svg{width:32px}
+a,button{font:inherit;color:var(--blue);font-weight:600;text-underline-offset:4px}
+button{border:0;cursor:pointer;background:transparent;padding:10px 4px}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #b85410;outline-offset:3px}
+nav,footer{font-size:14px}nav a{text-decoration:none}
+h1{font-size:clamp(30px,4vw,49px);margin:32px 0 8px;line-height:1.2;letter-spacing:-.035em}
+p{margin:0;color:var(--muted)}
+.intro{font-size:18px;max-width:83ch}
+.select{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 14px}
+.select button{font-size:15px;padding:9px 17px;color:#38516a;background:#eef3f6;border-radius:7px;border:1px solid transparent}
+.select button:hover{border-color:var(--blue)}
+.select button[aria-pressed=true]{background:var(--blue);color:white}
+.spread{display:grid;grid-template-columns:37% 63%;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:white}
+.archive,.current{padding:28px 32px;display:flex;flex-direction:column}
+.archive{background:#132847;color:#f6faff}
+.stamp{justify-content:flex-start;gap:10px;font:600 14px var(--mono);letter-spacing:.02em}
+.stamp span{font:600 16px "Segoe UI","Microsoft YaHei",sans-serif;letter-spacing:0}
+.stamp b{font-weight:500;border-right:1px solid;padding-right:10px}
+.archive .stamp{color:#c7d9ef}
+.archive .stamp b{color:#9adfcf}
+.current .stamp b{color:var(--blue)}
+.history{display:flex;gap:7px;margin:25px 0 12px}
+.history span{font:600 19px/35px var(--mono);background:#eef6ff;color:#132847;width:36px;border-radius:6px;text-align:center}
+.history span.reply{background:transparent;border:1px dashed #94b2d6;line-height:33px;color:#c7d9ef}
+.archive p{color:#c0d4eb;font-size:15px}
+.archive h2{font-size:25px;line-height:1.28;margin:8px 0 18px}
+.decision{align-items:flex-start;justify-content:flex-start;margin-top:auto;gap:14px;padding-top:19px;border-top:1px solid #47607c}
+.decision svg{flex:none;margin-top:2px;width:21px}
+.decision strong{color:#a0ebd4}.decision p{margin-top:5px;line-height:1.6;color:#edf6ff}
+.lead{margin-bottom:13px;flex-wrap:wrap;gap:8px}
+#ids{font:600 14px var(--mono);color:#3e5874;letter-spacing:.12em}
+.row{padding:15px 0;border-top:1px solid #e1e8ed;gap:12px}
+.row strong{flex:0 0 24%;font-size:17px;line-height:1.35}
+.row span{flex:1;color:var(--muted);font-size:15px}
+.row b{display:inline-flex;align-items:center;gap:6px;line-height:1.4;color:var(--teal);background:#e1f5ee;border-radius:6px;padding:4px 10px;font-size:14px}
+.row b:before{content:"↳";font-family:var(--mono);font-size:16px}
+.row b[data-action=refresh]{background:#fff0dd;color:var(--orange)}
+.row b[data-action=refresh]:before{content:"↻"}
+.total{margin-top:auto;padding:15px 18px;background:#edf3fe;border-radius:7px;color:#163b89;gap:10px}
+.total strong{font-size:21px;line-height:1.28}
+.total span{font-size:15px;text-align:right}
+details{margin:22px 0 12px;border-bottom:1px solid var(--line);padding-bottom:16px}
+summary{font-weight:650;cursor:pointer;color:#234caa}
+details p{margin-top:10px;max-width:85ch}
+code{font:14px/1.5 var(--mono);overflow-wrap:anywhere}
+footer{flex-wrap:wrap;padding:12px 0 22px}
+footer p{flex:1 1 380px}
+@media(max-width:990px){
+ .archive,.current{padding:22px}.row strong{font-size:16px}.row span{font-size:14px}.total{flex-wrap:wrap}.total span{text-align:left}
+}
+@media(max-width:775px){
+ .spread{grid-template-columns:1fr}.archive,.current{padding:22px}
+ .history{margin:15px 0 6px}.archive h2{margin:5px 0 12px;font-size:22px}.decision{padding-top:14px}
+ h1{margin-top:22px}.intro{font-size:16px}.select{gap:6px;margin-top:18px}.select button{padding:9px 11px;font-size:14px}
+}
+@media(max-width:520px){
+ body>header{height:58px}.brand{font-size:19px;gap:7px}.brand svg{width:27px}
+ nav{gap:8px}.select{display:grid;grid-template-columns:repeat(3,1fr)}.select button{padding:9px 3px;font-size:13px}
+ .archive,.current{padding:18px}.row{display:grid;grid-template-columns:1fr auto;gap:4px;padding:10px 0}
+ .row b{grid-row:1;grid-column:2;font-size:13px}.row span{grid-column:1/-1}
+ .lead{margin-bottom:9px}.total{margin-top:5px;display:grid;gap:4px}.total span{font-size:14px}
+}
+</style>
+<header>
+  <div class="brand"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#234cda"/><path d="M9 9h5c5 0 4 8 9 8h3M9 25h5c5 0 4-8 9-8" stroke="white" fill="none" stroke-width="2.5"/><g fill="white"><circle cx="9" cy="9" r="3"/><circle cx="9" cy="25" r="3"/><circle cx="25" cy="17" r="3"/></g></svg>FlowKit</div>
+  <nav><button id="lang">English</button><a href="https://github.com/linzi1760/flowkit-verify">GitHub ↗</a></nav>
+</header>
+<main>
+  <h1 id="title"></h1><p id="intro" class="intro"></p>
+  <div class="select" role="group"><button></button><button></button><button></button></div>
+  <section class="spread">
+    <div class="archive">
+      <div class="stamp"><b>01</b><span id="old"></span></div>
+      <div class="history" aria-hidden="true"><span>A</span><span class="reply">A</span><span>B</span><span>C</span><span class="reply">C</span></div>
+      <p id="events"></p><h2 id="correction"></h2>
+      <div class="decision">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#a0ebd4" stroke-width="2" aria-hidden="true"><path d="M5 3h14v18l-7-4-7 4Z"/><path d="m9 10 2 2 4-5"/></svg>
+        <div><strong id="rule"></strong><p id="reason"></p></div>
+      </div>
+    </div>
+    <div class="current" aria-live="polite" aria-atomic="true">
+      <div class="lead"><div class="stamp"><b>02</b><span id="next"></span></div><div id="ids"></div></div>
+      <div class="row"><strong></strong><span></span><b></b></div>
+      <div class="row"><strong></strong><span></span><b></b></div>
+      <div class="row"><strong></strong><span></span><b></b></div>
+      <div class="total"><strong id="total"></strong><span id="delta"></span></div>
+    </div>
+  </section>
+  <details><summary id="trace"></summary><p id="explain"></p><p id="how"></p><code>node examples/reuse/demo.mjs --json</code></details>
+</main>
+<footer><p id="about"></p><a href="https://github.com/linzi1760">@linzi1760</a>
+<a id="submit" href="https://github.com/linzi1760/flowkit-verify/issues/new?template=reuse_case.md"></a></footer>
+<script>
+const copy = {
+  "zh-CN":{
+    lang:"English",title:"上周的工作，这周能用上多少？",
+    intro:"一份客服周报里，哪些可以沿用，哪些需要重算？换一批数据，或改变统计口径，看看上周的决定怎样影响下一次工作。",
+    old:"第一周 · 客服周报",events:"5 条消息，虚线框标出同一工单的追问。",
+    correction:"5 条消息，只有 3 张工单",rule:"留下决定和理由",reason:"每张工单只计一次。把追问也算进去，会高估客服收到的工单量。",
+    next:"第二周 · 先找已有成果",trace:"追溯这次决定",how:"这里是合成案例回放。在仓库根目录运行下方命令，可查看默认两周的工作记录。",
+    about:"FlowKit 把做过的工作、当时的判断和可复用的成果留给下一次任务。",submit:"分享一个重复工作案例 ↗",
+    tabs:["新数据","相同数据","口径变化"],names:["周报模板","统计口径","本周数量"],reuse:"沿用",refresh:"重算",review:"待确认",wait:"暂停",
+    scenarios:[
+      ["团队和版式没变","继续按工单 ID 去重","6 条消息，4 个不同 ID","本周 4 张工单","上周 3 张 · 增加 1 张","从第一周取回模板和去重规则。消息清单变了，旧数字只能用于对比。第二周保存新的 4 张，并在模板和规则里注明来源。"],
+      ["团队和版式没变","继续按工单 ID 去重","消息清单、口径均相同","仍为 3 张工单","同一批数据 · 无需重算","假设收到的是同一份导出。已核对的模板、规则和数字都满足本次条件，可以一起沿用。"],
+      ["团队和版式没变","改为按客户统计","需先确定客户识别方式","等待新口径","旧工单数不可直接比较","工单 ID 无法说明背后有多少名客户。旧模板仍适用，旧去重规则和数量都需更新。先明确新口径，再生成下一份报告。"]
+    ]
+  },
+  en:{
+    lang:"简体中文",title:"What can you reuse from last week?",
+    intro:"Two support reports. Keep the template, the counting rule or the total? Change the data or the definition to see which decisions still hold.",
+    old:"Week 1 · Support report",events:"Dashed boxes mark follow-up messages.",correction:"5 messages, only 3 tickets",
+    rule:"Keep the decision and the reason",reason:"Count each ticket ID once. Counting replies as new tickets inflates the total.",
+    next:"Week 2 · Find prior work",trace:"Trace the decision",how:"This is a synthetic replay. Run this command in the repository for the default two-week history.",
+    about:"FlowKit carries the work, the decisions and the results into the next task.",submit:"Share a recurring task ↗",
+    tabs:["New data","Same data","New metric"],names:["Template","Count rule","Total"],reuse:"Reuse",refresh:"Recount",review:"Review",wait:"Hold",
+    scenarios:[
+      ["Same team and layout","Count distinct ticket IDs","6 messages, 4 unique IDs","4 tickets this week","Up 1 from last week’s 3","The saved template and counting rule still apply. The messages changed, so the old total is useful only for comparison. The new report records four tickets and links back to both reused assets."],
+      ["Same team and layout","Count distinct ticket IDs","Same export and definition","Still 3 tickets","No recount needed","Suppose the export was identical. The reviewed template, rule and total match all declared inputs."],
+      ["Same team and layout","Count customers instead","Need a customer ID rule","Waiting for a definition","Ticket totals cannot be compared","The ticket IDs cannot tell us how many customers wrote in. The layout still fits, but we need a new counting rule before calculating a new total."]
+    ]
+  }
+};
+const id = key => document.getElementById(key);
+let locale = navigator.language.startsWith("zh") ? "zh-CN" : "en";
+let mode = 0;
+const buttons = [...document.querySelectorAll(".select button")];
+function draw(){
+  const t = copy[locale];
+  document.documentElement.lang = locale;
+  document.title = "FlowKit · " + t.title;
+  for (const [key, value] of Object.entries(t)) {
+    if (typeof value === "string" && id(key)) id(key).textContent = value;
+  }
+  document.querySelector(".select").setAttribute("aria-label",t.title);
+  buttons.forEach((button, i) => {
+    button.textContent = t.tabs[i];
+    button.setAttribute("aria-pressed",String(mode === i));
+  });
+  const states = [["reuse","reuse","refresh"],["reuse","reuse","reuse"],["reuse","review","wait"]][mode];
+  const scenario = t.scenarios[mode];
+  id("ids").textContent = mode === 1 ? "A A B C C" : "D E E F G G";
+  document.querySelectorAll(".row").forEach((row, i) => {
+    row.children[0].textContent = t.names[i];
+    row.children[1].textContent = scenario[i];
+    row.children[2].textContent = t[states[i]];
+    row.children[2].dataset.action = states[i] === "reuse" ? "reuse" : "refresh";
+  });
+  id("total").textContent = scenario[3];
+  id("delta").textContent = scenario[4];
+  id("explain").textContent = scenario[5];
+}
+buttons.forEach((button,i) => {button.onclick = () => {mode = i; draw();};});
+id("lang").onclick = () => {locale = locale === "en" ? "zh-CN" : "en"; draw();};
+draw();
+</script>
+</html>

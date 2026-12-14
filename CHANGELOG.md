@@ -2,6 +2,9 @@
 
 ## Unreleased / 尚未发布
 
+- Added a local work ledger, task history lookup, reuse planning and a two-week support report example. Existing verification commands still work.
+- 新增本地工作记录、历史查询、按条件复用和两周客服周报示例，保留原有验收命令。
+
 - Added a dependency-aware reference implementation, a four-case demo and a bilingual architecture guide. The single-task CLI and report schema are unchanged.
 - Restored the Chinese security policy from the intact documentation copy.
 - 新增按依赖关系验收的参考实现、四组可复现实验与双语架构说明。单任务命令和报告格式保持兼容。
