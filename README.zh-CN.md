@@ -1,67 +1,66 @@
-# FlowKit Verify
+# FlowKit
 
-**你复核过的文件，和 Agent 最后交付的，是同一版吗？**
+**让这次做过的工作，成为下次能用的资产。**
 
-FlowKit Verify 在本地检查交付文件。发现版本变化时，它会指出哪些后续检查必须暂停，哪些还可以继续。
+FlowKit 为 AI Agent 和人协作的项目保留工作过程、关键决定和成果。新任务开始时，先找出已有的模板、方法和结论，再根据这次的输入决定哪些能沿用、哪些要重做。
 
-[English](README.md) · [架构与设计取舍](docs/ARCHITECTURE.zh-CN.md) · [验收计划](examples/delivery/plan.json) · [提交案例](https://github.com/linzi1760/flowkit-verify/issues/new?template=delivery_case.md)
+[English](README.md) · [架构与接入](docs/ARCHITECTURE.zh-CN.md) · [工作记录源码](src/work-ledger.mjs) · [分享重复工作案例](https://github.com/linzi1760/flowkit-verify/issues/new?template=reuse_case.md)
 
-[![审批文件由 true 变成 null。版本核对失败，独立页面检查通过，交接检查被阻断。](docs/demo/delivery-zh-CN.png)](docs/ARCHITECTURE.zh-CN.md)
+## 上周做过的工作，这周能用上多少？
 
-*合成案例 · 两份文件都是 18 字节的合法 JSON，都以一个 LF 换行结尾。图中只显示摘要前 12 位，程序比较完整的 SHA-256。*
+第一次做客服周报，Agent 数了 5 条消息，报了 5 张工单。复核时发现，客户对同一张工单的追问被重复计算了。按工单 ID 去重，实际只有 **3 张**。
 
-## 同一个错误，为什么能通过检查？
+如果只留下最后一份周报，下一个接手的人能看到数字，却不知道为什么要这样算。
 
-假设你复核的是 `{"approved":true}`。交接前，另一个步骤把它改成了 `{"approved":null}`。现在，用两套规则检查这份改过的文件。
+[![第一周记下按工单 ID 去重的原因。第二周沿用模板和统计口径，用新数据重算出 4 张，比上周多 1 张。](docs/demo/reuse-zh-CN.png)](docs/ARCHITECTURE.zh-CN.md)
 
-| 验收规则 | 审批文件 | 独立页面 | 交接检查 |
-|---|---|---|---|
-| 文件存在，JSON 能解析 | 通过 | 通过 | **通过** |
-| 再核对复核时保存的摘要 | 失败 | 通过 | **暂停** |
+第二周有 6 条新消息。FlowKit 找回模板和去重规则，示例程序据此算出 **4 张工单**。上周的 3 张仍然有用。它不能填进本周的数字栏，却能告诉我们本周多了 1 张。
 
-第一套规则漏掉了变化。第二套规则发现版本不符，并沿着依赖关系暂停交接。页面检查不依赖审批文件，所以仍然可以给出结果。[查看对照测试](test/demo.test.mjs)
+[下载交互演示文件](docs/demo/reuse.html)，在 GitHub 文件页选择 **Download raw file**，用浏览器打开。试着把统计口径换成“按客户计数”，看看哪些工作还能保留。演示使用合成数据。
 
-## 亲手复现
+## 让两个进程接力
 
-有 Node.js 20 或更高版本就能跑。克隆后可以离线使用，无需安装依赖或配置模型密钥。
+需要 Node.js 20 或更高版本。克隆后可离线运行，无第三方依赖，无需模型密钥。
 
 ```sh
 git clone https://github.com/linzi1760/flowkit-verify.git
 cd flowkit-verify
-node examples/delivery/demo.mjs --compare --zh
+node examples/reuse/demo.mjs --zh
 ```
 
-```text
-Scenario       approval      page          handoff       result
-basic          PASS          PASS          PASS          PASS
-pinned         FAIL          PASS          BLOCKED       FAIL
-```
-
-想看恢复过程？去掉 `--compare`，再看原件、等长替换、恢复原件和增加点击检查四种情形。加 `--json` 可查看每项证据。演示在临时目录运行，正常退出只代表案例运行完毕。
-
-**只想看效果？** 打开 [交互演示文件](docs/demo/delivery.html)，选择 **Download raw file**，双击下载的 HTML 即可离线回放四种情形。
-
-## 接入你的 Agent
-
-将验收规则和预期摘要保存在执行者不能修改的位置。等写入停止，在固定的工作区副本上运行检查。
+想验证换一个会话能否接上？选用一个新目录，分别运行下面两条命令。第一条结束后可以关闭终端。第二条在仓库根目录启动，从磁盘读取第一周留下的工作。
 
 ```sh
-node src/cli.mjs verify examples/task.zh-CN.json --workspace examples/workspace --locale zh-CN --json
+node examples/reuse/demo.mjs --store .flowkit-demo --week 1 --zh
+node examples/reuse/demo.mjs --store .flowkit-demo --week 2 --zh
 ```
 
-- **单个任务**可从[任务样例](examples/task.zh-CN.json)改起。支持普通文件、SHA-256、精确子串和 JSON 语法。接入 CI 时只在退出码为 `0` 时继续。[退出码和报告格式](docs/SPEC.md)
-- **多个任务**可用 [verifyPlan](src/verify-plan.mjs) 声明依赖。上游未通过，下游标为 `BLOCKED`，`blockedBy` 列出直接原因。[接入示例](docs/ARCHITECTURE.zh-CN.md#接入已有项目)
+| 第一周留下的内容 | 第二周怎样使用 | 原因 |
+|---|---|---|
+| 周报模板 | `reuse` 沿用 | 读者和版式没变 |
+| 按工单 ID 去重的规则及理由 | `reuse` 沿用 | 仍然统计工单量 |
+| 3 张工单 | `refresh` 重算本周数量，保留历史值 | 消息清单变化了 |
 
-### 哪些问题还需要其他证据？
+不带 `--store` 时使用临时目录，结束后清理。加 `--json` 可查看每一步的结果、理由、输入版本和复用来源。[示例代码](examples/reuse/weekly.mjs) · [跨进程测试](test/reuse.test.mjs)
 
-摘要一致只能说明文件与基准相同。基准内容是否正确，需要复核人判断。HTML 里写着“下载”，也无法证明按钮可用。把点击行为列为必需条件时，当前版本会返回 `INCOMPLETE`，调用方需要补充浏览器证据。[安全边界](SECURITY.md)
+## 怎样把过程变成资产
+
+1. **做的时候记下取舍。** `recordRun` 保存目标、尝试、结果和理由。第一次把消息数当作工单数的错误也能保留。调用方单独选出适合以后使用的成果。
+2. **下次开始时先查。** `planReuse` 在同一项目里按资产名查找，比较数据和规则版本。最近一版未经核对时，不会悄悄退回更早的版本。
+3. **带着出处继续做。** `readRun` 可以查阅当时的完整记录。沿用的资产通过 `reusedFrom` 指回来源，新结果随这次工作保存，旧版依然可查。
+
+[架构设计](docs/ARCHITECTURE.zh-CN.md) · [下一步计划](docs/ROADMAP.md) · [本地存储边界](SECURITY.md)
+
+这个公开参考实现使用可信的本地目录，按项目、资产名和显式输入匹配。项目方负责提供记录、版本和核对结论。它不会自动读取历史对话、提炼经验或训练模型。
+
+### 原有验收工具
+
+仓库地址和 `flowkit-verify` 命令保持不变。需要检查交付文件时，可以独立运行 [FlowKit Verify](docs/DELIVERY.zh-CN.md)。[文件验收规范](docs/SPEC.md) · [交付对照实验](examples/delivery/demo.mjs)
 
 ## 我为什么做 FlowKit
 
-我是 [@linzi1760](https://github.com/linzi1760)。在设计多 Agent 工作流时，我最在意的是交接。换一个模型、让人接手，或把成果交给下一道工序，之前的复核结论还能用吗？
+我是 [@linzi1760](https://github.com/linzi1760)。我想解决的是换了会话、工具或协作者之后，又要解释一次背景、再找一遍资料、重新踩一次坑的问题。
 
-我把验收条件从模型提示词里单独拿出来，写进可以重复运行的计划。这里公开了 [FlowKit 的架构设计](docs/ARCHITECTURE.zh-CN.md)和交付验收代码。单任务 CLI 已随 v0.1.0 发布，依赖验收与演示可在当前源码中运行。完整控制台、模型调度和自动返工不在这个仓库内。
+**你最近有哪些工作，每次都得从头解释？** 欢迎[用虚构数据描述前后两次任务](https://github.com/linzi1760/flowkit-verify/issues/new?template=reuse_case.md)。告诉我上次留下了什么、这次变了什么，以及最希望省掉哪一步。
 
-**你遇到过哪种能通过检查、却不该交付的结果？** [用合成数据提交一个例子](https://github.com/linzi1760/flowkit-verify/issues/new?template=delivery_case.md)，写下漏掉的错误和应该暂停的下一步。尤其欢迎一起验证编码 Agent 接入与失败恢复。
-
-[设计文章](docs/为什么Agent说完成不等于真正交付.md) · [路线图](docs/ROADMAP.md) · [贡献指南](CONTRIBUTING.md) · [CI](https://github.com/linzi1760/flowkit-verify/actions/workflows/ci.yml) · [Apache-2.0](LICENSE)
+[贡献指南](CONTRIBUTING.md) · [CI](https://github.com/linzi1760/flowkit-verify/actions/workflows/ci.yml) · [Apache-2.0](LICENSE)

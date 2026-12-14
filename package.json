@@ -1,7 +1,7 @@
 {
   "name": "flowkit-verify",
   "version": "0.1.0",
-  "description": "Verify AI agent deliverables against local files and trace which downstream checks can proceed.",
+  "description": "Keep work history, reuse reviewed assets across tasks and verify local deliverables with FlowKit.",
   "type": "module",
   "bin": {
     "flowkit-verify": "./src/cli.mjs"
@@ -12,6 +12,7 @@
   "scripts": {
     "test": "node --test",
     "demo": "node ./examples/delivery/demo.mjs",
+    "demo:reuse": "node ./examples/reuse/demo.mjs",
     "verify:example:en": "node ./src/cli.mjs verify ./examples/task.en.json --workspace ./examples/workspace --locale en",
     "verify:example:zh": "node ./src/cli.mjs verify ./examples/task.zh-CN.json --workspace ./examples/workspace --locale zh-CN"
   },

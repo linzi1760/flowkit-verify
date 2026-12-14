@@ -2,6 +2,9 @@
 
 ## English
 
+### Local work records
+Keep the ledger in a trusted, single-writer directory with hard-link support. The host chooses the inputs, review flags and content. Project names separate lookups only. Stored JSON includes plain text, rejected attempts and decisions. Use synthetic examples for public issues and keep real records outside source control.
+
 ### Supported security boundary in v0.1.0
 - The verifier does not execute shell commands.
 - The verifier does not call model APIs or access the network.
@@ -19,6 +22,9 @@ A command result copied into a task file is a declaration, not independent proof
 Please do not publish secrets, private customer data, or exploit details in a public issue. Use the repository's private vulnerability reporting feature when enabled. Until then, contact the maintainers privately before disclosure.
 
 ## 简体中文
+
+### 本地工作记录
+请使用可信、支持硬链接的本地目录，同一时间只由一个写入者维护。输入版本、核对标记和记录内容由调用方决定。项目名称只区分查询范围。工作记录会明文保存，包括失败尝试和决策理由。请勿将实际记录提交到源码仓库，公开讨论时只使用虚构案例。
 
 ### v0.1.0 已实现的安全边界
 - 验收器不会执行 Shell 命令。

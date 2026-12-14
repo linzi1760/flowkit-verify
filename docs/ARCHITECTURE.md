@@ -1,99 +1,80 @@
-# How FlowKit decides whether a handoff can proceed
+# What can you reuse next week?
 
-[Home](../README.md) · [简体中文](ARCHITECTURE.zh-CN.md) · [Source](../src/verify-plan.mjs) · [Runnable plan](../examples/delivery/plan.json)
+[Home](../README.md) · [简体中文](ARCHITECTURE.zh-CN.md) · [Work ledger](../src/work-ledger.mjs) · [Two-week example](../examples/reuse/demo.mjs)
 
-I split an agent task into two decisions. **Orchestration** assigns work. **Verification** establishes which version of an artifact meets which conditions. Switching the model or handing work to a person should leave the acceptance criteria intact.
+Five support messages came in during week one, covering three tickets. Week two brings six messages. **Keep the report template and counting rule. Use last week's three only for comparison.** Applying the rule to the new data gives four tickets, up one from last week.
 
-## System boundary
+Run `node examples/reuse/demo.mjs` from the repository root to follow both weeks with synthetic data. The default run cleans up its temporary records. To see a second process use the first week's work, choose a fresh directory and run the weeks separately.
 
-```mermaid
-flowchart TB
-  G["User goal and permissions"] --> P["Plan artifacts, dependencies and checks"]
-  P --> W["Worker · human, tool or agent"]
-  W --> S["Hold a stable candidate snapshot"]
-  P --> T["Keep checks and reviewed digests independent"]
-  subgraph V["FlowKit Verify · this repository"]
-    D["Validate tasks and dependencies"] --> F["Read artifacts and evaluate criteria"]
-    F --> R["Aggregate reports and name blockers"]
-  end
-  T --> D
-  S --> F
-  R --> H{"Host decision"}
-  H -->|"Pass"| A["Hand off the same snapshot with evidence"]
-  H -->|"Fail"| B["Repair and recheck"]
-  H -->|"Incomplete"| C["Obtain evidence or request review"]
-  B --> S
+```sh
+node examples/reuse/demo.mjs --store .flowkit-demo --week 1
+node examples/reuse/demo.mjs --store .flowkit-demo --week 2
 ```
 
-The host owns everything outside the box. It can turn coding, writing, research or office tasks into artifact contracts and assign workers and reviewers. **The public code starts with a plan and a workspace and stops at a report.** It does not dispatch agents, freeze a live workspace, edit deliverables or publish them.
+## Week one · Capture the work, the decision and the result
 
-## How a host can compose a real task
-
-Suppose a user wants to change a download page, preserve the copy and verify the download button. This reference design places the verifier inside a broader FlowKit workflow. A host can adopt one layer at a time.
-
-| Layer | Decision for the host | Evidence for the next step |
+| What to keep | Support report example | Where it lives |
 |---|---|---|
-| Goal and permissions | Allow edits only to the page. Separate preserving text from verifying a click. | Task ID, plan revision and authorized scope |
-| Planning | Let copy review and page checks proceed independently. Require both before handoff. | Dependency graph, input versions and node owners |
-| Execution | Pick a capable tool, bound the call budget and obtain permission for external transfers. | Attempt ID, outcome and candidate files |
-| Review | Have a reviewer approve content, a verifier check file versions and a browser check the download. | Reports tied to the candidate, outstanding checks |
-| Repair and handoff | Bound repairs and recheck before delivering the same version. | Artifact snapshot, evidence and unresolved items |
+| Process | Check five messages and find multiple replies on the same ticket. | Ordered `steps` record each `action` and `outcome`. |
+| Decision | Count distinct ticket IDs because the number of replies can overstate ticket volume. | A step's `reason` explains the choice. Save the rule separately for reuse. |
+| Assets | Keep the template, counting rule and weekly total separate so each can be assessed on its own. | Each asset has a `key`, text `content`, declared `inputs` and a `step` index pointing to its source. |
 
-**Why avoid a universal retry loop?** A changed file can be restored and rechecked locally. A disconnected external request might already have taken effect. Look up the original attempt before resending. If browser evidence is missing, rereading HTML cannot supply it. These recovery decisions belong to the host.
+The caller uses `recordRun(root, run)` to save the goal, steps and assets, marking reviewed assets with `verified`. A failed approach can stay in the history without becoming a reusable asset.
 
-## A failure cheap checks can miss
+## Week two · Bring prior work into a new task
 
-The reviewed file contains `{"approved":true}`. The candidate contains `{"approved":null}`. Both have one trailing LF. Run `node examples/delivery/demo.mjs --json` to reproduce the comparison.
+```mermaid
+flowchart LR
+  A["Week one record"] --> B["Count distinct ticket IDs"]
+  A --> C["3 tickets last week"]
+  A --> T["Report template"]
+  B -->|"Reuse rule"| E["4 tickets this week"]
+  D["6 new messages"] -->|"Recount"| E
+  T -->|"Reuse format"| F["Report · Up 1 ticket"]
+  C -->|"Historical comparison"| F
+  E --> F
+```
 
-| Observation | Reviewed | Replaced |
-|---|---|---|
-| Name | approval.json | approval.json |
-| UTF-8 bytes | 18 | 18 |
-| JSON syntax | Valid | Valid |
-| SHA-256 prefix | `e5db55f55a3c` | `561944be7d43` |
-| Can the handoff check run? | Yes, if the page passes too | No, `HASH_MISMATCH` |
+1. **Request the assets.** `planReuse(root, { project, needs })` looks up the most recent record containing each key in the project. The [example](../examples/reuse/weekly.mjs) defines different `inputs` for each asset. The template depends on the audience, the rule on the policy version, and the count on both the policy version and a SHA-256 digest of the message list.
+2. **Decide separately for each asset.** A verified asset with identical inputs returns `reuse` and its content. New data gives the count a `refresh` status. The caller can inspect `changed` and recompute it. An absent key returns `missing`. If the latest revision is `unverified`, the ledger never falls back to an older verified copy. Only `reuse` returns content.
+3. **Keep historical values in context.** Read week one with `readRun(root, { project, runId })`. Check that the count was verified and both weeks use the same policy before comparing against three. The template and rule saved in week two point back to `week-1` through `reusedFrom`. The ledger checks that the source is the latest record for the key, is verified and matches the content and inputs. This week's four is a new result.
 
-The verifier compares all 64 hexadecimal characters. Matching bytes say nothing about the reviewer's authority or the quality of the baseline. If the worker can replace the trusted digest, the check loses its independence.
-
-## Design decisions
-
-1. **Validate before reading artifacts.** [verifyPlan](../src/verify-plan.mjs) checks every task's format, duplicate IDs, duplicate edges, missing parents and cycles. A sequential topological traversal makes decisions reproducible. Independent branches still run after a failed prerequisite elsewhere.
-2. **Read local evidence.** [verifyTask](../src/verify.mjs) inspects scoped files for regular-file existence, substrings, syntax or a digest. A worker's success report cannot supply a passing check. Optional checks affect the counts only.
-3. **Separate failures, gaps and skipped work.** A mismatch is `FAIL`. A required check with no evaluator can produce `INCOMPLETE`. A dependent node gets `BLOCKED`, a null report and the immediate prerequisite IDs in `blockedBy`. A plan fails on any failure, passes only if every node passes and is incomplete otherwise.
-4. **Re-read on recovery.** Each invocation checks all eligible nodes again. There is no persistent cache or cross-process resume. Safe reuse would require binding rules, inputs, upstream versions and verifier versions, then invalidating all affected descendants.
-
-Exact byte comparison also catches changes to line endings. Use it for frozen artifacts and review any intentional update to the baseline. A substring check can find a headline, even in an HTML comment. A working button requires browser evidence.
+**Operating assumptions.** Use a trusted local directory with one writer at a time. The caller supplies the steps, verification decisions and input versions. A changed dataset with an unchanged version label can lead to stale reuse.
 
 ## Integrate with an existing project
 
-Save this as `check.mjs` at the repository root and run `node check.mjs`. It checks the example page before inspecting the summary file.
+Consider a research task. A team comparing sources notices that an older article describes a superseded rule. They add a date column. A later reviewer can reuse the header and see why the team chose it. Save the example as `check.mjs` at the repository root and run `node check.mjs`.
 
 ```js
-import { verifyPlan } from "./src/verify-plan.mjs";
+import { mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { recordRun, planReuse, readRun } from "./src/work-ledger.mjs";
 
-const page = {
-  schemaVersion: "flowkit.verify/v1", taskId: "page",
-  allowedPaths: ["dist/index.html"],
-  criteria: [{ id: "title", type: "text-contains", path: "dist/index.html",
-    expectedText: "Welcome to the demo" }]
-};
-const summary = {
-  schemaVersion: "flowkit.verify/v1", taskId: "summary",
-  allowedPaths: ["reports/summary.json"],
-  criteria: [{ id: "format", type: "json-valid", path: "reports/summary.json" }]
-};
-const result = await verifyPlan(
-  [{ task: page }, { task: summary, dependsOn: ["page"] }],
-  { workspace: "examples/workspace", locale: "en" }
-);
-console.log(JSON.stringify(result, null, 2));
-process.exitCode = result.status === "PASS" ? 0 : 1;
+const root = await mkdtemp(join(tmpdir(), "flowkit-notes-"));
+const project = "research";
+const need = { key: "comparison-columns", inputs: { audience: "editors" } };
+try {
+  await recordRun(root, {
+    project, runId: "first-review", goal: "Compare two sources",
+    steps: [{
+      action: "Add a publication date column",
+      outcome: "Both sources can be placed in time",
+      reason: "An older source described a superseded rule."
+    }],
+    assets: [{ ...need, content: "Source | Date | Claim", step: 0, verified: true }]
+  });
+  const [columns] = await planReuse(root, { project, needs: [need] });
+  if (columns.status !== "reuse") throw new Error("Review the columns first.");
+  const prior = await readRun(root, { project, runId: columns.sourceRun });
+  console.log(JSON.stringify({ columns: columns.content, why: columns.step.reason, goal: prior.goal }));
+} finally {
+  await rm(root, { recursive: true, force: true });
+}
 ```
 
-This example maps both non-passing outcomes to exit code 1. The single-task CLI has [distinct exit codes](SPEC.md). An edge controls evaluation order. Proving that the summary was generated from this page requires a separate input-output binding.
+The example cleans up its temporary directory. For persistent use, choose a trusted local directory with hard-link support. The API refuses duplicate run IDs. The JSON files remain readable and editable, with no tamper protection. Keep sensitive material within the project's authorized scope. Each lookup currently reads the whole project history, so start with small projects.
 
-For real integrations, stop writers and pin the candidate snapshot first. The verifier reads per criterion and cannot guarantee an atomic view during concurrent writes. Retain the report with the exact files checked. Hold delivery on errors.
+## Verify files at handoff
 
-## Contribute a counterexample
-
-Run `node --test test/demo.test.mjs`. The first [control experiment](../test/demo.test.mjs) checks the same file twice in a temporary workspace. The same-size edit passes existence and JSON checks. Adding the reviewed digest catches it. [Share a case](https://github.com/linzi1760/flowkit-verify/issues/new?template=delivery_case.md) where another check would miss a change, especially across tools.
+For tasks that also require version and dependency checks, [FlowKit Verify](DELIVERY.md) provides both single-task and dependency-aware verification. File checks can inform a host's review decision. The validity of a reporting definition or research conclusion still needs its own review.
