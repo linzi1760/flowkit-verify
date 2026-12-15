@@ -4,13 +4,13 @@
 
 ## English
 
-**I've used many language models. Even on the same task, the model I want can change as the work progresses.**
+I've used many language models, each with its own strengths. Switching models halfway through a task often means explaining the project all over again, including the reasons behind earlier decisions.
 
-One model asks good questions, another is quick to implement a change, and a third spots what the others missed. I want to combine those strengths without repeatedly explaining the goal, moving files between chats or checking who has the latest version.
+**I started FlowKit because I wanted to spend less time coordinating models and get better results from them.**
 
-That's why I started FlowKit, a multi-agent architecture built on general-purpose language models. I want you to work with one agent, explain your goal once and make the key decisions. Behind the scenes, the design lets multiple agents choose tools and models for each step and check the result against the original request.
+FlowKit is a multi-agent architecture built on general-purpose language models. The goal is to give you one agent to work with. It chooses models and tools, coordinates the work and checks the result against your request.
 
-What I most want to keep is the method that took several tries to get right. Once it becomes a skill or workflow, you can call it again. You can reuse past work, revisit earlier decisions and carry your methods across projects, models and platforms.
+I want the methods we work out through trial and error to become skills and workflows we can call again. That way we can reuse past work, revisit decisions and carry our methods across projects, models and platforms.
 
 File lookup starts in the current folder, then checks this project's shared folder. Other projects require an explicit request and permission.
 
@@ -20,13 +20,13 @@ The design covers goal clarification, agent handoffs, resource budgets, progress
 
 ## 简体中文
 
-**我用过很多大模型。哪怕做的是同一件事，到了不同阶段，我想用的模型也可能不一样。**
+我用过不少大模型，发现它们各有所长。可每次换个模型继续做同一件事，我都得重新交代背景，解释之前为什么这么做。
 
-有的模型擅长把需求问清楚，有的擅长动手实现，还有的能发现前面漏掉的细节。我想把它们的长处用在一起，又不用总在几个窗口之间转述需求、传递文件、核对版本。
+我想让不同的模型配合起来，既能省去反复沟通的麻烦，也能把事情做得更好。**这就是我开始做 FlowKit 的原因。**
 
-所以我开始做 FlowKit，一套基于通用大模型的多 Agent 协作架构。我希望你只需要和一个智能体打交道。你说清目标，做关键决定，背后的多个 Agent 按需选用模型和工具，交付前再按最初的要求逐项检查。
+FlowKit 是一套基于通用大模型的多 Agent 协作架构。我希望你只需要和一个智能体打交道。它负责选择模型和工具，协调分工，最后按你提出的要求检查结果。
 
-我尤其想把反复磨合才做对的那套方法留下来，变成下次可以直接调用的 Skill 或工作流。成果可以复用，经历可以复盘，做事方法可以跨项目、跨模型、跨平台延续。
+有些方法要经过反复试错才能掌握。我希望把它们整理成可以直接调用的 Skill 和工作流。这样，过去的成果可以复用，做过的决定有据可查，积累的方法也能跨项目、跨模型、跨平台延续。
 
 每个项目都有自己的共享文件夹。默认先查当前文件夹，再查本项目的共享文件夹。跨项目取文件需要用户明确提出并具备相应权限。
 

@@ -14,17 +14,15 @@ FlowKit is a multi-agent architecture built on general-purpose language models. 
 
 ## Background
 
-**Why did I want to build my own agent?**
+**Why I started FlowKit**
 
-I've used a lot of language models. Ask me which one I prefer and my answer depends on how far I've gotten with the task.
+I've worked with many language models. Some help me think through an idea, some are good at writing code, and others catch details I've missed.
 
-Take a simple request like adding an Export button to a table. One model might start by asking whether I want every row or just the ones that match my filters. Another might read the code and build the feature quickly, yet miss a detail. Suppose 37 rows match and the table shows 10 per page. If I click Export on page two, how many rows end up in the file?
+Getting them to work together takes effort. Say I settle on a design with one model and ask another to implement it. Handing over the design alone rarely works. I have to explain the project again, including what we've already tried and why it didn't work.
 
-I want to draw on the strengths of different models. But if every switch means explaining the goal again, passing files around and retracing earlier decisions, I'm still doing all the coordination.
+That's why I started FlowKit. I want to work with one agent. I set the goal and make the key decisions. The agent chooses models, coordinates their work and checks the result against my request. Switching models shouldn't mean starting the conversation over.
 
-**I started FlowKit to build an agent that's easier to work with and more reliable.** I want one place to explain the goal and make the key decisions. The agent should choose suitable models and tools and check the result against what we agreed. If I asked for all matching rows, it should open the file and verify that all 37 are there.
-
-The next time I build something similar, I don't want to have to say “Remember to try page two.” I want to keep that check and run it again, even if I switch models.
+If I spend three days working out a reliable method with AI, I want to keep the steps that mattered, the reasons behind them and the results of our checks. **The next time I face a similar problem, I can start with a method I've already tested.**
 
 ## Where work gets stuck
 
