@@ -12,9 +12,59 @@ This page describes the full design. The last section identifies what you can ru
 
 ### Reuse past work
 
-When a new task arrives, use its goal to find relevant documents, code, proposals, data and versions across authorized projects. For each candidate, check which task produced it, what evidence it relied on and which conditions have changed.
+Start with relevant documents, code, proposals, data and versions in the active task folder. Check the same project's shared folder for missing material. For each candidate, check which task produced it, what evidence it relied on and which conditions have changed.
 
 Consider a software purchase. The headings, formulas and prices in an old comparison table have different lifetimes. The headings may still fit. The formulas depend on the billing model. Expired quotes can serve as a historical comparison. An old project can save work even when only one part applies.
+
+### Shared project assets
+
+Each project has one `shared/` folder at its root for authorized tasks and agents. Put common templates, terminology, data definitions and approved plans here. Keep each task's inputs, drafts and temporary outputs in its own working folder. Share files deliberately.
+
+```text
+A/
+├── analysis/quote.csv    The analysis task's own quote
+├── review/               The review task's working folder
+└── shared/quote.csv      Project A's shared quote
+B/
+└── shared/
+    ├── quote.csv         A different quote with the same name
+    └── template.md       Project B's template
+```
+
+**The default lookup checks two places.** Start in the current task's folder. If the file is missing there, try `shared/` at the root of the same project. If both miss, report the missing file. Other task folders and other projects stay out of this search.
+
+**A named source applies to one call.** A user may ask for the current project's shared copy or explicitly request a file from another authorized project. Clarify an ambiguous source. If the requested file is missing or inaccessible, report that outcome without substituting another file.
+
+| Request | Selected source |
+| --- | --- |
+| “Use the quote” in analysis | `A/analysis/quote.csv`, even when a newer shared version exists |
+| “Use the quote” in review | The current folder has no copy, so use `A/shared/quote.csv` |
+| “Use the project's shared quote” in analysis | Go directly to `A/shared/quote.csv` |
+| “Find the template” in review | Stop after both locations in A miss |
+| “Use the template shared by project B” | Select `B/shared/template.md` only if B is authorized |
+
+Using a method on another project and reading its source files are separate decisions. Reusing a purchasing checklist need not expose prior quotes. A shared file still needs permission before it can be sent elsewhere.
+
+#### Run the example
+
+Run `node examples/project-files/demo.mjs` from the repository root or download the [offline interactive demo](demo/project-files.html). The command creates two temporary projects and cleans them up afterward. The interactive demo uses simulated selections and never opens your project folders.
+
+The host supplies authorized project roots and the active folder for the task. In this snippet, `rootA` and `rootB` are trusted absolute paths to existing projects.
+
+```js
+import { openProjectFiles } from "./examples/project-files/project-files.mjs";
+
+const projects = new Map([["A", rootA], ["B", rootB]]);
+const files = await openProjectFiles({ projects, project: "A", current: "analysis" });
+
+await files.find("quote.csv");                       // Prefer the current folder
+await files.find("quote.csv", { sharedFrom: "A" });  // Specifically request A's shared copy
+await files.find("template.md", { sharedFrom: "B" }); // Explicit, authorized request for B
+```
+
+The [reference code](../examples/project-files/project-files.mjs) creates or reuses `shared/` when a task is bound. Supply an existing project-relative folder as `current` (`.` for the root). Lookup takes a single filename and returns the project, source and relative path, or `null` for a miss. Unknown project IDs, invalid paths and unexpected file types raise errors. Lookup returns no file contents and never copies, uploads or overwrites a file.
+
+Use trusted, non-overlapping project directories. The host checks user intent and permissions and supplies `sharedFrom` only for an explicit request. Check the file's version and relevance before reading it. Folder selection does not enforce OS access controls or isolation.
 
 ### Build reusable skills
 
@@ -42,7 +92,7 @@ Deliverables, skills, experience and collaboration practices become a system you
 
 | Change | What can travel | What to check again |
 | --- | --- | --- |
-| New project | General templates, tested methods and checks from earlier reviews | Project facts, access, audience and acceptance criteria |
+| New project | Independently documented methods, roles and review checks | Current facts and criteria. Using another project's files requires an explicit request and access. |
 | New model | Goal, roles, skills, workflow and review evidence | Whether this model can handle the step given quality, cost and tool requirements |
 | New platform | Authorized outputs, progress, methods and handoff notes | Available material, permitted operations and the point at which work can resume |
 
@@ -66,7 +116,7 @@ The same principle applies to research. When sources disagree, check publication
 | Stage | Responsibility | What moves forward |
 | --- | --- | --- |
 | Intake | Register a new request or resume authorized work. Development, writing, research and office tasks share a registry. | Task identity, sources and state |
-| Goal definition | Consult prior decisions, methods and work products. Ask only about gaps that affect the outcome. | Versioned goal, authorized scope and acceptance criteria |
+| Goal definition | Look in the current folder first. Consult relevant decisions, methods and work products. Ask only about gaps that affect the outcome. | Versioned goal, authorized scope and acceptance criteria |
 | Planning | Handle simple requests directly. Break complex goals into deliverables with dependencies and opportunities for parallel work. | Inputs, owners, outputs and checks per step |
 | Scheduling and execution | Select roles, skills, models, tools and channels. Use existing sessions, local projects or collaboration tools as appropriate. | Actions, artifacts, status and observed usage |
 | Review and delivery | Check outputs before handoff. Return defects to their owners, revise a flawed plan and check the overall result against the goal. | Deliverables, evidence, limits and unfinished work |
@@ -94,15 +144,17 @@ This separation lets an effective check survive a change of model or tool. One a
 | Runnable component | What it demonstrates | What the caller supplies |
 | --- | --- | --- |
 | [Method reuse](../examples/reuse/method.mjs) · [Test](../test/method.test.mjs) | Keep an action sequence, replay it on another task and stop when a condition changes. | Action selection, review, execution logic and checks |
+| [Project files](../examples/project-files/project-files.mjs) · [Test](../test/project-files.test.mjs) | Create a single project share, prefer local files and honor a specific source. | Bind the task's folder and project. Verify explicit requests and permission for external sources. |
 | [Work ledger](../src/work-ledger.mjs) · [Integration guide](LEDGER.md) | Save steps and reasons, match named assets and explicit inputs within one project, and retain provenance. | Task history, dependency versions and verification decisions |
 | [Delivery verification](DELIVERY.md) · [Specification](SPEC.md) | Check declared files and block dependent steps when required checks do not pass. | Acceptance criteria and business judgment |
 
 ```sh
 node examples/reuse/method.mjs
 node examples/reuse/demo.mjs
+node examples/project-files/demo.mjs
 node examples/delivery/demo.mjs --compare
 ```
 
-Use the ledger in a trusted local directory with one writer at a time. Cross-project discovery, automatic skill extraction, analysis of patterns across tasks, cross-platform transfer and the full multi-agent scheduler and monitoring UI are design goals. Reusing a method with an existing model requires no new foundation model training.
+Use the ledger in a trusted local directory with one writer at a time. Semantic search within a project, automatic skill extraction, analysis of patterns across tasks, cross-platform transfer and the full multi-agent scheduler and monitoring UI are design goals. Reusing a method with an existing model requires no new foundation model training.
 
 [Roadmap](ROADMAP.md) · [Data boundaries](../SECURITY.md) · [Contact](../README.md#contact)

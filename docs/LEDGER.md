@@ -15,6 +15,8 @@ node examples/reuse/demo.mjs --store .flowkit-demo --week 1
 node examples/reuse/demo.mjs --store .flowkit-demo --week 2
 ```
 
+The ledger matches asset keys and versions within one project. For file lookup, see [shared project assets](ARCHITECTURE.md#shared-project-assets). The default lookup checks the current folder before that project's `shared/` directory.
+
 ## Week one · Capture the work, the decision and the result
 
 | What to keep | Support report example | Where it lives |

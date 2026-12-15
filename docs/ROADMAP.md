@@ -10,7 +10,8 @@
 
 | Design goal | A test for future work |
 | --- | --- |
-| Discover useful past work | Give the system a new goal without naming the old file. It should find an authorized comparison table, explain the match, reuse the headings and flag stale prices. |
+| Discover useful past work | Give the system a new goal without naming the old file. It should look for a comparison table in the current folder first, then the project share. Explain the match and flag stale prices. |
+| Keep shared files consistent | When a team revises a shared template, show which tasks used the previous version. Keep local edits intact. Even an authorized second project must remain untouched unless the user requests it. |
 | Turn corrections into skills | Trace a proposed method to the correction that mattered. It should catch a known error on a different task, pass after the fix and decline a counterexample. |
 | Review experience | Reconstruct a month from recorded tasks. Distinguish delivered work, experiments and blockers. Link each proposed lesson to specific decisions and outcomes. |
 | Carry a personal system across tools | Start a different project with a new model and platform. Reuse an approved method, handoff order and checks. Keep restricted inputs in the original project. |
@@ -34,7 +35,8 @@ The [ledger](LEDGER.md) and [file checks](DELIVERY.md) support parts of these te
 
 | 设计目标 | 接下来怎样验证 |
 | --- | --- |
-| 成果复用 | 只给新目标，不说旧文件名。能否在授权范围内主动找出相关比较表，解释推荐理由，沿用表头并指出过期报价？ |
+| 成果复用 | 只给新目标，不说旧文件名。能否先在当前文件夹、再在本项目共享目录查找相关比较表，解释推荐理由并指出过期报价？ |
+| 项目级共享资产管理 | 共享模板更新后，能否指出哪些任务用了旧版，并保留各自的本地修改？用户没有点名时，即使另一项目已获授权，也不去那里找文件。 |
 | 能力沉淀 | 候选方法能否追溯到起作用的那次纠正？换个任务后，能否发现已知错误、在修复后通过，并识别不适用的反例？ |
 | 经历沉淀与复盘 | 盘点一个月的任务，能否分清已交付成果、试验和阻塞？每条经验能否追溯到具体决定和结果？ |
 | 个人工作体系的积累 | 换项目、模型和平台后，能否沿用已核对的方法、分工顺序和检查标准，同时让受限资料留在原项目？ |
