@@ -14,13 +14,17 @@ FlowKit is a multi-agent architecture built on general-purpose language models. 
 
 ## Background
 
-**After ten projects, where should the eleventh one start?**
+**Why did I want to build my own agent?**
 
-Imagine spending three days with an AI assistant comparing software quotes. One vendor bills monthly, another annually, and a third requires at least ten seats. You finally get the annual cost for the same team into a single table.
+I've used a lot of language models. Ask me which one I prefer and my answer depends on how far I've gotten with the task.
 
-Place the comparison template in the project's `shared/` folder so analysis and review tasks can use it. When the next shortlist arrives, rerun the pricing checks on fresh quotes. A task with its own copy uses that one first, leaving the shared template intact.
+Take a simple request like adding an Export button to a table. One model might start by asking whether I want every row or just the ones that match my filters. Another might read the code and build the feature quickly, yet miss a detail. Suppose 37 rows match and the table shows 10 per page. If I click Export on page two, how many rows end up in the file?
 
-Six months later, you look back at several purchases. Minimums kept coming up at the last minute. You decide to ask about them in the first email to each vendor. The checklist, division of work and review criteria can all travel to the next project, even if it uses a different model or platform.
+I want to draw on the strengths of different models. But if every switch means explaining the goal again, passing files around and retracing earlier decisions, I'm still doing all the coordination.
+
+**I started FlowKit to build an agent that's easier to work with and more reliable.** I want one place to explain the goal and make the key decisions. The agent should choose suitable models and tools and check the result against what we agreed. If I asked for all matching rows, it should open the file and verify that all 37 are there.
+
+The next time I build something similar, I don't want to have to say “Remember to try page two.” I want to keep that check and run it again, even if I switch models.
 
 ## Where work gets stuck
 

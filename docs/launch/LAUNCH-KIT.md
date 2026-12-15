@@ -4,9 +4,15 @@
 
 ## English
 
-**After ten projects with AI, where should the eleventh one start?**
+**I've used many language models. Even on the same task, the model I want can change as the work progresses.**
 
-FlowKit is a multi-agent architecture built on general-purpose language models. Its goal is to turn methods that took repeated trial and error into skills and workflows you can call again. Revisit past decisions and carry your methods across projects, models and platforms. File lookup starts in the current folder, then checks this project's shared folder. Other projects require an explicit request and permission.
+One model asks good questions, another is quick to implement a change, and a third spots what the others missed. I want to combine those strengths without repeatedly explaining the goal, moving files between chats or checking who has the latest version.
+
+That's why I started FlowKit, a multi-agent architecture built on general-purpose language models. I want you to work with one agent, explain your goal once and make the key decisions. Behind the scenes, the design lets multiple agents choose tools and models for each step and check the result against the original request.
+
+What I most want to keep is the method that took several tries to get right. Once it becomes a skill or workflow, you can call it again. You can reuse past work, revisit earlier decisions and carry your methods across projects, models and platforms.
+
+File lookup starts in the current folder, then checks this project's shared folder. Other projects require an explicit request and permission.
 
 The design covers goal clarification, agent handoffs, resource budgets, progress tracking and review. The [offline example](../../examples/reuse/method.mjs) demonstrates one method that works on two tasks and a third case where it should stop. The public repository includes the design and selected reference implementations.
 
@@ -14,9 +20,15 @@ The design covers goal clarification, agent handoffs, resource budgets, progress
 
 ## 简体中文
 
-**和 AI 一起做完十个项目，第十一个项目能从哪里开始？**
+**我用过很多大模型。哪怕做的是同一件事，到了不同阶段，我想用的模型也可能不一样。**
 
-FlowKit 是一套基于通用大模型的多 Agent 协作架构。它以能力沉淀为核心，目标是把反复磨合才掌握的做法变成可以直接调用的 Skill 和工作流。成果可以复用，经历可以复盘，做事方法可以跨项目、跨模型、跨平台延续。每个项目有自己的共享文件夹，查找文件时优先使用当前文件夹。跨项目调用文件需要用户明确提出并具备相应权限。
+有的模型擅长把需求问清楚，有的擅长动手实现，还有的能发现前面漏掉的细节。我想把它们的长处用在一起，又不用总在几个窗口之间转述需求、传递文件、核对版本。
+
+所以我开始做 FlowKit，一套基于通用大模型的多 Agent 协作架构。我希望你只需要和一个智能体打交道。你说清目标，做关键决定，背后的多个 Agent 按需选用模型和工具，交付前再按最初的要求逐项检查。
+
+我尤其想把反复磨合才做对的那套方法留下来，变成下次可以直接调用的 Skill 或工作流。成果可以复用，经历可以复盘，做事方法可以跨项目、跨模型、跨平台延续。
+
+每个项目都有自己的共享文件夹。默认先查当前文件夹，再查本项目的共享文件夹。跨项目取文件需要用户明确提出并具备相应权限。
 
 整体设计覆盖需求确认、任务编排、协作交接、资源与预算管理、进度跟踪和验收纠错。[离线示例](../../examples/reuse/method.mjs)展示同一套方法如何用在两项任务里，又在什么条件下应当停用。仓库公开整体设计和部分参考实现。
 
