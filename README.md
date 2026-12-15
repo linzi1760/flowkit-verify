@@ -10,7 +10,7 @@ FlowKit is a multi-agent architecture built on general-purpose language models. 
 - **Learn from experience.** Revisit what you did, how you did it, where you got stuck and why you made each decision. Spot patterns across tasks and use them to make better decisions.
 - **Build a personal work system.** Keep your deliverables, experience, skills and collaboration practices together as you move across projects, models and platforms.
 
-[简体中文](README.zh-CN.md) · [Architecture](docs/ARCHITECTURE.md) · [Run the examples](#what-we-built) · [Contact](#contact)
+[简体中文](README.zh-CN.md) · [Compare agents](#how-flowkit-compares-with-general-purpose-agents) · [Architecture](docs/ARCHITECTURE.md) · [Run the examples](#what-we-built) · [Contact](#contact)
 
 ## Background
 
@@ -24,6 +24,26 @@ Six months later, you look back at several purchases. Minimums kept coming up at
 
 ## Where work gets stuck
 
+General-purpose agents can already keep project materials and turn successful workflows into skills. **When the next task has different requirements, which parts of that workflow still apply?**
+
+### How FlowKit compares with general-purpose agents
+
+**FlowKit keeps the method, the reason for each correction and the conditions for reuse together.** A new reviewer or a different model can use the same record to check what to keep and what to redo.
+
+| Question | What existing agents offer | What you can verify in FlowKit |
+| --- | --- | --- |
+| Will a hard-won fix work in a new task? | [Manus](https://manus.im/features/agent-skills) can package a successful workflow as a skill. | **Test the method on another task** and keep the failure and correction. Use a counterexample to show when to stop. |
+| How much of an old comparison table can I use? | [ChatGPT Projects](https://help.openai.com/en/articles/10169521-projects-in-chatgpt) lets you save answers as project sources for future chats. | **Redo only the affected work** by checking the columns, pricing rule and total separately. Trace the rule to the step that explains it. |
+| Which copy of a file should a task use? | [Claude Cowork](https://support.claude.com/en/articles/14116274-organize-your-tasks-with-projects-in-claude-cowork) organizes related tasks, local folders and instructions in projects. | **Check the current folder first**, then this project's `shared/` folder. Another project requires an explicit request and permission. |
+| How do agents hand off the right version? | [OpenClaw](https://docs.openclaw.ai/concepts/multi-agent) supports separate agent workspaces and sessions with shared skills. | **Check against the reviewed version** using a configured hash. Changes block dependent checks even if the file name and size stay the same. |
+
+For eight users with a ten-seat minimum, dropping the monthly price per seat from 100 to 90 takes the annual cost from 12,000 to 10,800 using the same method. A switch to usage billing keeps the column headings but rules out both the old formula and the old total.
+
+The product examples come from official documentation. FlowKit's [three quote tests](test/quote-reuse.test.mjs) use conditions supplied by the caller. [See the comparison, sources and reproducible checks](docs/COMPARISON.md).
+
+<details>
+<summary>Explore the collaboration problems FlowKit addresses from intake through delivery</summary>
+
 Files live in project folders. Decisions sit in separate chats. With several agents at work, you can end up relaying instructions, checking progress and stitching the results together yourself.
 
 | Problem | How the design addresses it |
@@ -36,6 +56,8 @@ Files live in project folders. Decisions sit in separate chats. With several age
 | Work stalls across windows and sessions. | **Track progress in one view** with blockers and next actions. Resume delegated tasks from the last confirmed state. |
 | An agent reports success but the result is incomplete. | **Check each step and the final result** against the goal. Send failures back to the step that caused them. |
 | You want agents to keep working while you retain control. | **Control access and actions** by limiting what agents can share. Pause work, redirect it or take over. |
+
+</details>
 
 ## What we built
 
