@@ -1,6 +1,6 @@
 ---
 name: Reuse across tasks / 跨任务复用
-about: Show which part of a recurring task could carry over / 描述一项希望保留下来的工作
+about: Share a result, method or lesson that should travel to another task / 分享希望带到下一次工作的成果、做法或经验
 title: "[Reuse] "
 ---
 
@@ -22,12 +22,18 @@ Which correction made the difference? What would you ask a different agent to re
 
 ### Next task / 第二次要做什么
 
-What changed in the inputs, audience or rules?
+What changed in the goal, materials, rules, model or platform?
 
-资料、受众或规则变了什么？
+目标、材料、规则、模型或平台有哪些变化？
 
 ### Reuse boundary / 哪些内容可以沿用
 
 Which step would you skip? What would you recompute? What would make an older result unsafe to reuse?
 
 希望省掉哪一步？哪些需要重做？出现什么情况时，旧成果就不该直接使用？
+
+### Looking back (optional) / 回看多次经历（选填）
+
+Did the same obstacle recur? What would you change about the method or the handoff next time? Which details should stay in the original project?
+
+有没有反复出现的困难？下次想改变哪一步做法或分工？哪些信息应该留在原项目？
