@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="546" viewBox="0 0 1040 546" role="img" aria-labelledby="title description" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" fill="#122B44">
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="716" viewBox="0 0 1040 716" role="img" aria-labelledby="title description" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" fill="#122B44">
   <title id="title">FlowKit 目标架构</title>
-  <desc id="description">上排展示一项任务如何完成。下排从右向左展示如何从工作中提炼方法、核对适用条件，并在新的任务中调用。</desc>
+  <desc id="description">从目标确认、编排执行到验收交付，过程可以复盘，方法可以验证和复用。成果、能力、经历和协作方式构成可跨项目、模型和平台使用的个人工作体系。</desc>
   <defs>
     <marker id="next" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
       <path d="M0 0 8 4 0 8Z" fill="#2457BB"/>
@@ -9,7 +9,7 @@
       <path d="M0 0 8 4 0 8Z" fill="#00816C"/>
     </marker>
   </defs>
-  <rect width="1040" height="546" rx="20" fill="#F3F7FC"/>
+  <rect width="1040" height="716" rx="20" fill="#F3F7FC"/>
   <path d="M57 28V55" stroke="#2457BB" stroke-width="6"/>
   <text x="74" y="51" font-weight="700" font-size="26">完成这次任务</text>
   <text x="984" y="48" text-anchor="end" font-weight="600" font-size="17" fill="#47617D">FlowKit   /   目标架构</text>
@@ -44,16 +44,16 @@
   </g>
   <g transform="translate(700 300)">
     <rect width="284" height="140" rx="13" fill="#E3F6F1" stroke="#96D3C5" stroke-width="1.5"/>
-    <text x="20" y="40" font-size="24" font-weight="700">复盘过程</text>
+    <text x="20" y="40" font-size="24" font-weight="700">复盘经历</text>
     <text x="261" y="39" text-anchor="end" font-size="16" font-weight="700" fill="#006A59">04</text>
     <g font-size="18" fill="#30475D">
-      <text x="20" y="81">对照错误与修正结果</text>
-      <text x="20" y="110">找出起作用的那一步</text>
+      <text x="20" y="81">回看做法、难点和判断</text>
+      <text x="20" y="110">比较多次经历，发现规律</text>
     </g>
   </g>
   <g transform="translate(378 300)">
     <rect width="284" height="140" rx="13" fill="#E3F6F1" stroke="#96D3C5" stroke-width="1.5"/>
-    <text x="20" y="40" font-size="24" font-weight="700">提炼方法</text>
+    <text x="20" y="40" font-size="24" font-weight="700">沉淀能力</text>
     <text x="261" y="39" text-anchor="end" font-size="16" font-weight="700" fill="#006A59">05</text>
     <g font-size="18" fill="#30475D">
       <text x="20" y="81">保留步骤、条件与例外</text>
@@ -62,10 +62,10 @@
   </g>
   <g transform="translate(56 300)">
     <rect width="284" height="140" rx="13" fill="#E3F6F1" stroke="#96D3C5" stroke-width="1.5"/>
-    <text x="20" y="40" font-size="24" font-weight="700">按需复用</text>
+    <text x="20" y="40" font-size="24" font-weight="700">复用成果和方法</text>
     <text x="261" y="39" text-anchor="end" font-size="16" font-weight="700" fill="#006A59">06</text>
     <g font-size="18" fill="#30475D">
-      <text x="20" y="81">调用适用的 Skill 或工作流</text>
+      <text x="20" y="81">找回成果，调用适用的方法</text>
       <text x="20" y="110">用新资料生成本次结果</text>
     </g>
   </g>
@@ -81,4 +81,18 @@
   <text x="76" y="502" fill="#FFFFFF" font-size="19" font-weight="700">全局监控</text>
   <path d="M190 481V509" stroke="#53718C" stroke-width="1.5"/>
   <text x="214" y="502" fill="#E6EFF7" font-size="18">任务进度　 /　资源与权限　 /　阻塞与恢复　 /　人工决策　 /　过程记录</text>
+  <g transform="translate(56 548)">
+    <rect x="0" y="0" width="928" height="144" rx="14" fill="#FFFFFF" stroke="#B8CAE0" stroke-width="1.5"/>
+    <text x="22" y="37" font-weight="700" font-size="24">个人工作体系</text>
+    <text x="904" y="36" text-anchor="end" font-size="18" font-weight="600" fill="#006A59">跨项目　·　跨模型　·　跨平台</text>
+    <path d="M22 55H906M232 71V126M464 71V126M696 71V126" stroke="#D6E2EE" stroke-width="1.5"/>
+    <text x="116" y="90" font-weight="700" font-size="20" text-anchor="middle" fill="#163858">成果复用</text>
+    <text x="116" y="119" font-size="17" text-anchor="middle" fill="#314E67">文档、代码、方案</text>
+    <text x="348" y="90" font-weight="700" font-size="20" text-anchor="middle" fill="#006A59">能力沉淀</text>
+    <text x="348" y="119" font-size="17" text-anchor="middle" fill="#314E67">方法、Skill 和工作流</text>
+    <text x="580" y="90" font-weight="700" font-size="20" text-anchor="middle" fill="#163858">经历沉淀与复盘</text>
+    <text x="580" y="119" font-size="17" text-anchor="middle" fill="#314E67">尝试、判断与依据</text>
+    <text x="812" y="90" font-weight="700" font-size="20" text-anchor="middle" fill="#163858">协作方式</text>
+    <text x="812" y="119" font-size="17" text-anchor="middle" fill="#314E67">分工、交接与验收标准</text>
+  </g>
 </svg>

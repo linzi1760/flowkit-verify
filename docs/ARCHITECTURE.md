@@ -2,23 +2,53 @@
 
 [Home](../README.md) · [简体中文](ARCHITECTURE.zh-CN.md) · [Runnable example](../examples/reuse/method.mjs) · [Ledger API](LEDGER.md)
 
-FlowKit brings general-purpose language models, agents, skills and tools together around a user goal. **The test of a reusable capability is whether a different task can run the method and check the result.**
+FlowKit organizes language models, agents, skills and tools around a user's goal. **How will this task reach delivery? What will the next task be able to use?**
 
-![FlowKit design. The top row follows a task to delivery. Read the bottom row right to left to see how a tested method enters the next plan.](flowkit.svg)
+![FlowKit design. Each task contributes deliverables, methods and experience to a personal system that can span projects, models and platforms.](flowkit.svg)
 
 This page describes the full design. The last section identifies what you can run in this repository.
 
-## Three things a task can leave behind
+## What you keep from the work
 
-| What survives | What it answers | Example from a stale view |
+### Reuse past work
+
+When a new task arrives, use its goal to find relevant documents, code, proposals, data and versions across authorized projects. For each candidate, check which task produced it, what evidence it relied on and which conditions have changed.
+
+Consider a software purchase. The headings, formulas and prices in an old comparison table have different lifetimes. The headings may still fit. The formulas depend on the billing model. Expired quotes can serve as a historical comparison. An old project can save work even when only one part applies.
+
+### Build reusable skills
+
+**The method that produced a deliverable can become something another agent can run.** Find the step that changed the outcome. Record its inputs, conditions, actions, exceptions and checks. Then test it on another task.
+
+- A **method** captures the approach. For example, fix the team size and billing period before comparing costs.
+- A **skill** gives an agent the instructions for a specific operation. Check for a minimum purchase and flag missing evidence for review.
+- A **workflow** orders and assigns those operations. Collect quotes, normalize prices, then have another agent check exceptions.
+
+A method needs clear conditions and a review before reuse. Failed attempts can stay in the history as evidence for later analysis.
+
+### Learn from experience
+
+| Scope | Questions to answer | How it informs future work |
 | --- | --- | --- |
-| Deliverable | What can I use directly? | A patch, a regression test and its results |
-| History | Why did we do it this way? | The view worked when requests completed in order. Delaying the first response reproduced the defect. |
-| Capability | Which step can another agent perform on a new task? | Replay two operations in a controlled order and check that a view meant to show the latest state never rolls back. |
+| One task | What happened? What failed, and what prompted a change of direction? | Reconstruct the decision and its constraints so another person or agent can pick up the task. |
+| A week or month | Which projects progressed? What was delivered? What is blocked? | Review actual results and identify recurring obstacles. |
+| Several projects | What repeatedly caused rework? Which methods held up in a different setting? | Propose a change, observe the next outcome and decide whether to revise the workflow. |
 
-A **skill** describes when to use a method, how to perform it and how to check the outcome. A **workflow** assigns steps, orders them and defines handoffs. Different models can participate in the same method, subject to the tools and permissions available to them.
+Keep confirmed decisions, model suggestions and observed results distinct. Make gaps in the records visible. If several purchases required a follow-up question about minimum seats, try adding it to the initial request and see whether it reduces back-and-forth.
 
-### From one correction to a reusable check
+### Build a personal work system
+
+Deliverables, skills, experience and collaboration practices become a system you can take with you. At each transition, decide what travels and what needs a fresh check.
+
+| Change | What can travel | What to check again |
+| --- | --- | --- |
+| New project | General templates, tested methods and checks from earlier reviews | Project facts, access, audience and acceptance criteria |
+| New model | Goal, roles, skills, workflow and review evidence | Whether this model can handle the step given quality, cost and tool requirements |
+| New platform | Authorized outputs, progress, methods and handoff notes | Available material, permitted operations and the point at which work can resume |
+
+When moving from a research platform to an office tool, a writing agent could receive a reviewed comparison table and its calculation rules. Restricted source quotes stay with the original project. Another project can use the same approach with its own prices and permissions.
+
+## Testing whether a method transfers
 
 Switch workspaces quickly and the previous list sometimes appears. Clicking faster is a poor way to reproduce the problem. Hold the first request until the newer list is visible, and you control the order in which the two results arrive.
 
@@ -73,6 +103,6 @@ node examples/reuse/demo.mjs
 node examples/delivery/demo.mjs --compare
 ```
 
-Use the ledger in a trusted local directory with one writer at a time. Cross-project recommendations, automatic skill creation and publication, and the full multi-agent scheduler and monitoring UI are design goals. Reusing a method with an existing model requires no new foundation model training.
+Use the ledger in a trusted local directory with one writer at a time. Cross-project discovery, automatic skill extraction, analysis of patterns across tasks, cross-platform transfer and the full multi-agent scheduler and monitoring UI are design goals. Reusing a method with an existing model requires no new foundation model training.
 
 [Roadmap](ROADMAP.md) · [Data boundaries](../SECURITY.md) · [Contact](../README.md#contact)

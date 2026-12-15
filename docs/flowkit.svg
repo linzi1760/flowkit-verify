@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="546" viewBox="0 0 1040 546" role="img" aria-labelledby="title description" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" fill="#122B44">
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="716" viewBox="0 0 1040 716" role="img" aria-labelledby="title description" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" fill="#122B44">
   <title id="title">FlowKit architecture</title>
-  <desc id="description">Follow the top row to deliver a task, then read right to left to see how a correction becomes a method the next task can call.</desc>
+  <desc id="description">Complete a task, review the experience and test the method on another task. Keep deliverables, skills, decisions and collaboration practices across projects, models and platforms.</desc>
   <defs>
     <marker id="next" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
       <path d="M0 0 8 4 0 8Z" fill="#2457BB"/>
@@ -9,7 +9,7 @@
       <path d="M0 0 8 4 0 8Z" fill="#00816C"/>
     </marker>
   </defs>
-  <rect width="1040" height="546" rx="20" fill="#F3F7FC"/>
+  <rect width="1040" height="716" rx="20" fill="#F3F7FC"/>
   <path d="M57 28V55" stroke="#2457BB" stroke-width="6"/>
   <text x="74" y="51" font-weight="700" font-size="26">Complete the task</text>
   <text x="984" y="48" text-anchor="end" font-weight="600" font-size="17" fill="#47617D">FlowKit   /   Architecture design</text>
@@ -44,16 +44,16 @@
   </g>
   <g transform="translate(700 300)">
     <rect width="284" height="140" rx="13" fill="#E3F6F1" stroke="#96D3C5" stroke-width="1.5"/>
-    <text x="20" y="40" font-size="22" font-weight="700">Review the process</text>
+    <text x="20" y="40" font-size="22" font-weight="700">Review experience</text>
     <text x="261" y="39" text-anchor="end" font-size="16" font-weight="700" fill="#006A59">04</text>
     <g font-size="16" fill="#30475D">
-      <text x="20" y="81">Compare failure and success.</text>
-      <text x="20" y="110">Identify the decisive step.</text>
+      <text x="20" y="81">Trace setbacks and decisions.</text>
+      <text x="20" y="110">Spot patterns across tasks.</text>
     </g>
   </g>
   <g transform="translate(378 300)">
     <rect width="284" height="140" rx="13" fill="#E3F6F1" stroke="#96D3C5" stroke-width="1.5"/>
-    <text x="20" y="40" font-size="22" font-weight="700">Extract the method</text>
+    <text x="20" y="40" font-size="22" font-weight="700">Build a skill</text>
     <text x="261" y="39" text-anchor="end" font-size="16" font-weight="700" fill="#006A59">05</text>
     <g font-size="16" fill="#30475D">
       <text x="20" y="81">Keep steps, limits and checks.</text>
@@ -65,7 +65,7 @@
     <text x="20" y="40" font-size="22" font-weight="700">Reuse what fits</text>
     <text x="261" y="39" text-anchor="end" font-size="16" font-weight="700" fill="#006A59">06</text>
     <g font-size="16" fill="#30475D">
-      <text x="20" y="81">Call a matching skill or workflow.</text>
+      <text x="20" y="81">Find prior work and run a skill.</text>
       <text x="20" y="110">Apply it to fresh inputs.</text>
     </g>
   </g>
@@ -81,4 +81,18 @@
   <text x="76" y="502" fill="#FFFFFF" font-size="19" font-weight="700">Oversight</text>
   <path d="M190 481V509" stroke="#53718C" stroke-width="1.5"/>
   <text x="214" y="502" fill="#E6EFF7" font-size="17">Progress    /    Access &amp; budget    /    Recovery    /    Human decisions    /    History</text>
+  <g transform="translate(56 548)">
+    <rect x="0" y="0" width="928" height="144" rx="14" fill="#FFFFFF" stroke="#B8CAE0" stroke-width="1.5"/>
+    <text x="22" y="37" font-weight="700" font-size="24">Your personal work system</text>
+    <text x="904" y="36" text-anchor="end" font-size="18" font-weight="600" fill="#006A59">Across projects, models and platforms</text>
+    <path d="M22 55H906M232 71V126M464 71V126M696 71V126" stroke="#D6E2EE" stroke-width="1.5"/>
+    <text x="116" y="90" font-weight="700" font-size="19" text-anchor="middle" fill="#163858">Past work</text>
+    <text x="116" y="119" font-size="16" text-anchor="middle" fill="#314E67">Documents, code, plans</text>
+    <text x="348" y="90" font-weight="700" font-size="19" text-anchor="middle" fill="#006A59">Reusable skills</text>
+    <text x="348" y="119" font-size="16" text-anchor="middle" fill="#314E67">Methods and workflows</text>
+    <text x="580" y="90" font-weight="700" font-size="19" text-anchor="middle" fill="#163858">Experience</text>
+    <text x="580" y="119" font-size="16" text-anchor="middle" fill="#314E67">Decisions and evidence</text>
+    <text x="812" y="90" font-weight="700" font-size="19" text-anchor="middle" fill="#163858">Collaboration</text>
+    <text x="812" y="119" font-size="16" text-anchor="middle" fill="#314E67">Roles, handoffs, checks</text>
+  </g>
 </svg>
