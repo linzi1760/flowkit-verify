@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1040" height="716" viewBox="0 0 1040 716" role="img" aria-labelledby="title description" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" fill="#122B44">
   <title id="title">FlowKit 目标架构</title>
-  <desc id="description">从目标确认、编排执行到验收交付，过程可以复盘，方法可以验证和复用。成果、能力、经历和协作方式构成可跨项目、模型和平台使用的个人工作体系。</desc>
+  <desc id="description">集中查看不同模型上每项并行任务的进展和受阻原因。从目标确认、编排执行到验收交付，过程可以复盘，方法可以验证和复用。成果、能力、经历和协作方式构成可跨项目、模型和平台使用的个人工作体系。</desc>
   <defs>
     <marker id="next" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
       <path d="M0 0 8 4 0 8Z" fill="#2457BB"/>
@@ -78,9 +78,9 @@
     <path d="M56 370H38Q26 370 26 358V160Q26 148 38 148H50" stroke="#00816C" marker-end="url(#reuse)"/>
   </g>
   <rect x="56" y="467" width="928" height="56" rx="12" fill="#142F49"/>
-  <text x="76" y="502" fill="#FFFFFF" font-size="19" font-weight="700">全局监控</text>
-  <path d="M190 481V509" stroke="#53718C" stroke-width="1.5"/>
-  <text x="214" y="502" fill="#E6EFF7" font-size="18">任务进度　 /　资源与权限　 /　阻塞与恢复　 /　人工决策　 /　过程记录</text>
+  <text x="76" y="502" fill="#FFFFFF" font-size="19" font-weight="700">跨模型任务监控</text>
+  <path d="M235 481V509" stroke="#53718C" stroke-width="1.5"/>
+  <text x="256" y="502" fill="#E6EFF7" font-size="18">任务进度　/　阻塞与恢复　/　等待确认　/　资源与权限　/　过程记录</text>
   <g transform="translate(56 548)">
     <rect x="0" y="0" width="928" height="144" rx="14" fill="#FFFFFF" stroke="#B8CAE0" stroke-width="1.5"/>
     <text x="22" y="37" font-weight="700" font-size="24">个人工作体系</text>

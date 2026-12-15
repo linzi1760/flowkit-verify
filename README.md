@@ -2,8 +2,9 @@
 
 **Turn a hard-won solution into a skill you can use again.**
 
-FlowKit is a multi-agent architecture built on general-purpose language models. Its aim is to give you one place to coordinate agents and keep the work and methods you develop with them.
+FlowKit is a multi-agent architecture built on general-purpose language models. Its aim is to give you one place to coordinate work, track tasks across models and keep the results and methods you develop.
 
+- **Track tasks across models.** See progress, blockers and pending decisions for each task, even when the same model handles several at once. [See a sample task overview](docs/ARCHITECTURE.md#tracking-tasks-across-models).
 - **Reuse past work.** Organize documents, code, proposals and data by project. Surface relevant work within the current project when a task starts.
 - **Share assets within a project.** Each project has one shared folder. Look in the current folder first, then the project's shared folder. Only an explicit request can use files from another authorized project.
 - **Build reusable skills.** Turn a process that took several attempts to get right into a tested method, skill or workflow you can call directly.
@@ -18,9 +19,11 @@ FlowKit is a multi-agent architecture built on general-purpose language models. 
 
 I've worked with many language models. Some help me think through an idea, some are good at writing code, and others catch details I've missed.
 
-Getting them to work together takes effort. Say I settle on a design with one model and ask another to implement it. Handing over the design alone rarely works. I have to explain the project again, including what we've already tried and why it didn't work.
+I often use several models at once, each working on multiple tasks in separate conversations. The same model might be editing code in one window while waiting for me to approve a plan in another. I have to check each window to find out what's moving, what's blocked and what needs my attention.
 
-That's why I started FlowKit. I want to work with one agent. I set the goal and make the key decisions. The agent chooses models, coordinates their work and checks the result against my request. Switching models shouldn't mean starting the conversation over.
+A single task can also move between models. If I work out a design with one model and ask another to implement it, I often have to explain the project again, including what we've tried and why we made those choices.
+
+That's why I started FlowKit. **I want one place to see how every task is going and decide what needs my attention first.** I set the goals and make the key decisions. The agent should select models, pass along the relevant work and check the results against my request.
 
 If I spend three days working out a reliable method with AI, I want to keep the steps that mattered, the reasons behind them and the results of our checks. **The next time I face a similar problem, I can start with a method I've already tested.**
 
@@ -55,7 +58,7 @@ Files live in project folders. Decisions sit in separate chats. With several age
 | Every step calls for another model or tool choice. | **Choose roles, skills, models, tools and channels** that meet quality and budget requirements, using existing resources first. |
 | Several tasks share a template but need separate drafts. | **Share one project copy and keep local variants.** If neither the current folder nor the project share has the file, report it missing. Never search another project as a fallback. |
 | People copy information between agents. | **Coordinate handoffs** so the next agent gets checked results, sources and relevant context. |
-| Work stalls across windows and sessions. | **Track progress in one view** with blockers and next actions. Resume delegated tasks from the last confirmed state. |
+| One task needs input while the same model is busy on another. | **Track each task separately.** Keep its history when it changes models. Pausing one task leaves independent tasks running. |
 | An agent reports success but the result is incomplete. | **Check each step and the final result** against the goal. Send failures back to the step that caused them. |
 | You want agents to keep working while you retain control. | **Control access and actions** by limiting what agents can share. Pause work, redirect it or take over. |
 
@@ -85,7 +88,7 @@ Requires Node.js 20 or later. No dependencies or model keys are required. In the
 
 ## Architecture and key choices
 
-[![FlowKit design. A shared task process supports a personal system of deliverables, reusable skills, experience and collaboration practices.](docs/flowkit.svg)](docs/ARCHITECTURE.md)
+[![FlowKit design. Track parallel tasks across models. A shared task process supports a personal system of deliverables, reusable skills, experience and collaboration practices.](docs/flowkit.svg)](docs/ARCHITECTURE.md)
 
 - Development, writing, research and office work share **one task entry point**. Simple requests take a short path. Complex ones can involve several agents.
 - The design **separates a skill from the model** chosen to use it. The skill describes the method, when it applies and how to check the result. A workflow assigns roles and handoffs. The same criteria can travel to a different model.
@@ -95,7 +98,7 @@ Requires Node.js 20 or later. No dependencies or model keys are required. In the
 
 This repository contains the design and selected reference implementations. The code looks up named assets within one project, reads recorded steps and reasons, reuses reviewed content and checks files. The [project files example](examples/project-files/project-files.mjs) creates or reuses a `shared/` directory at the project root and resolves exact filenames. The host checks user intent, permissions and version suitability.
 
-Semantic search within a project, automatic skill extraction, retrospective analysis across tasks, cross-platform scheduling and the complete workbench are design goals.
+Semantic search within a project, automatic skill extraction, retrospective analysis across tasks, live monitoring across models, cross-platform scheduling and the complete workbench are design goals.
 
 [Design details](docs/ARCHITECTURE.md) · [Ledger API](docs/LEDGER.md) · [Roadmap](docs/ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [Apache-2.0](LICENSE)
 

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1040" height="716" viewBox="0 0 1040 716" role="img" aria-labelledby="title description" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" fill="#122B44">
   <title id="title">FlowKit architecture</title>
-  <desc id="description">Complete a task, review the experience and test the method on another task. Keep deliverables, skills, decisions and collaboration practices across projects, models and platforms.</desc>
+  <desc id="description">Track parallel tasks across models. Complete a task, review the experience and test the method on another task. Keep deliverables, skills, decisions and collaboration practices across projects, models and platforms.</desc>
   <defs>
     <marker id="next" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
       <path d="M0 0 8 4 0 8Z" fill="#2457BB"/>
@@ -78,9 +78,9 @@
     <path d="M56 370H38Q26 370 26 358V160Q26 148 38 148H50" stroke="#00816C" marker-end="url(#reuse)"/>
   </g>
   <rect x="56" y="467" width="928" height="56" rx="12" fill="#142F49"/>
-  <text x="76" y="502" fill="#FFFFFF" font-size="19" font-weight="700">Oversight</text>
-  <path d="M190 481V509" stroke="#53718C" stroke-width="1.5"/>
-  <text x="214" y="502" fill="#E6EFF7" font-size="17">Progress    /    Access &amp; budget    /    Recovery    /    Human decisions    /    History</text>
+  <text x="76" y="502" fill="#FFFFFF" font-size="19" font-weight="700">Tasks across models</text>
+  <path d="M282 481V509" stroke="#53718C" stroke-width="1.5"/>
+  <text x="304" y="502" fill="#E6EFF7" font-size="17">Progress  /  Blockers  /  Decisions  /  Access &amp; budget  /  History</text>
   <g transform="translate(56 548)">
     <rect x="0" y="0" width="928" height="144" rx="14" fill="#FFFFFF" stroke="#B8CAE0" stroke-width="1.5"/>
     <text x="22" y="37" font-weight="700" font-size="24">Your personal work system</text>

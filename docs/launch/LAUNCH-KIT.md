@@ -4,33 +4,33 @@
 
 ## English
 
-I've used many language models, each with its own strengths. Switching models halfway through a task often means explaining the project all over again, including the reasons behind earlier decisions.
+I often work with several language models at once, each handling multiple tasks. One conversation may be moving along while another has been waiting for my approval. I have to check several windows to see what needs me first. When a task changes hands, I often have to explain earlier decisions all over again.
 
-**I started FlowKit because I wanted to spend less time coordinating models and get better results from them.**
+**I started FlowKit to track each task in one place and let different models pick up where others left off.**
 
-FlowKit is a multi-agent architecture built on general-purpose language models. The goal is to give you one agent to work with. It chooses models and tools, coordinates the work and checks the result against your request.
+FlowKit is a multi-agent architecture built on general-purpose language models. The goal is to let you coordinate work through one agent and see the latest progress, blockers and pending decisions for each task in a single view.
 
 I want the methods we work out through trial and error to become skills and workflows we can call again. That way we can reuse past work, revisit decisions and carry our methods across projects, models and platforms.
 
 File lookup starts in the current folder, then checks this project's shared folder. Other projects require an explicit request and permission.
 
-The design covers goal clarification, agent handoffs, resource budgets, progress tracking and review. The [offline example](../../examples/reuse/method.mjs) demonstrates one method that works on two tasks and a third case where it should stop. The public repository includes the design and selected reference implementations.
+The design covers goal clarification, agent handoffs, resource budgets, cross-model task monitoring and review. The [offline example](../../examples/reuse/method.mjs) demonstrates one method that works on two tasks and a third case where it should stop. The public repository includes the design and selected reference implementations.
 
 [How FlowKit compares with general-purpose agents](../COMPARISON.md) · See why a price change calls for a new total while a change in billing terms can invalidate the method itself.
 
 ## 简体中文
 
-我用过不少大模型，发现它们各有所长。可每次换个模型继续做同一件事，我都得重新交代背景，解释之前为什么这么做。
+我经常同时用几个大模型，每个模型又在处理好几项任务。比如，同一个模型还在改代码，另一边的方案却已写好，正等我确认。要弄清楚哪件事需要我先处理，我得在几个窗口之间来回切换。换个模型接手时，还得把之前的决定再解释一遍。
 
-我想让不同的模型配合起来，既能省去反复沟通的麻烦，也能把事情做得更好。**这就是我开始做 FlowKit 的原因。**
+**这就是我开始做 FlowKit 的原因。** 我想在一个地方跟进每项任务，让不同模型各自发挥长处，也让下一个模型能接着之前的工作往下做。
 
-FlowKit 是一套基于通用大模型的多 Agent 协作架构。我希望你只需要和一个智能体打交道。它负责选择模型和工具，协调分工，最后按你提出的要求检查结果。
+FlowKit 是一套基于通用大模型的多 Agent 协作架构。它的设计目标是让你通过一个智能体安排工作，在同一个工作台上查看各项任务的最新进展、受阻原因和需要你确认的事项。
 
 有些方法要经过反复试错才能掌握。我希望把它们整理成可以直接调用的 Skill 和工作流。这样，过去的成果可以复用，做过的决定有据可查，积累的方法也能跨项目、跨模型、跨平台延续。
 
 每个项目都有自己的共享文件夹。默认先查当前文件夹，再查本项目的共享文件夹。跨项目取文件需要用户明确提出并具备相应权限。
 
-整体设计覆盖需求确认、任务编排、协作交接、资源与预算管理、进度跟踪和验收纠错。[离线示例](../../examples/reuse/method.mjs)展示同一套方法如何用在两项任务里，又在什么条件下应当停用。仓库公开整体设计和部分参考实现。
+整体设计覆盖需求确认、任务编排、协作交接、资源与预算管理、跨模型任务监控和验收纠错。[离线示例](../../examples/reuse/method.mjs)展示同一套方法如何用在两项任务里，又在什么条件下应当停用。仓库公开整体设计和部分参考实现。
 
 [与现有通用智能体的对比](../COMPARISON.zh-CN.md) · 用一张报价表看懂，为什么改了单价只需重算，改了计费方式连方法都要换。
 
