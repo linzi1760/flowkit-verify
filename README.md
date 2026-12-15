@@ -4,7 +4,8 @@
 
 FlowKit is a multi-agent architecture built on general-purpose language models. Its aim is to give you one place to coordinate agents and keep the work and methods you develop with them.
 
-- **Reuse past work.** Organize documents, code, proposals and data by project. Surface relevant work automatically when a new task starts.
+- **Reuse past work.** Organize documents, code, proposals and data by project. Surface relevant work within the current project when a task starts.
+- **Share assets within a project.** Each project has one shared folder. Look in the current folder first, then the project's shared folder. Only an explicit request can use files from another authorized project.
 - **Build reusable skills.** Turn a process that took several attempts to get right into a tested method, skill or workflow you can call directly.
 - **Learn from experience.** Revisit what you did, how you did it, where you got stuck and why you made each decision. Spot patterns across tasks and use them to make better decisions.
 - **Build a personal work system.** Keep your deliverables, experience, skills and collaboration practices together as you move across projects, models and platforms.
@@ -17,7 +18,7 @@ FlowKit is a multi-agent architecture built on general-purpose language models. 
 
 Imagine spending three days with an AI assistant comparing software quotes. One vendor bills monthly, another annually, and a third requires at least ten seats. You finally get the annual cost for the same team into a single table.
 
-When the next shortlist arrives, you'd like the agent to find that table, run the same checks on billing periods and minimum seats, and recalculate the totals from fresh quotes.
+Place the comparison template in the project's `shared/` folder so analysis and review tasks can use it. When the next shortlist arrives, rerun the pricing checks on fresh quotes. A task with its own copy uses that one first, leaving the shared template intact.
 
 Six months later, you look back at several purchases. Minimums kept coming up at the last minute. You decide to ask about them in the first email to each vendor. The checklist, division of work and review criteria can all travel to the next project, even if it uses a different model or platform.
 
@@ -30,6 +31,7 @@ Files live in project folders. Decisions sit in separate chats. With several age
 | A new session loses the original goal. | **Clarify the goal and acceptance criteria** using prior decisions and materials. Ask only about gaps that affect the outcome. |
 | A complex task has no obvious starting point. | **Plan around deliverables**, respect dependencies, prioritize ready steps and run independent ones in parallel. |
 | Every step calls for another model or tool choice. | **Choose roles, skills, models, tools and channels** that meet quality and budget requirements, using existing resources first. |
+| Several tasks share a template but need separate drafts. | **Share one project copy and keep local variants.** If neither the current folder nor the project share has the file, report it missing. Never search another project as a fallback. |
 | People copy information between agents. | **Coordinate handoffs** so the next agent gets checked results, sources and relevant context. |
 | Work stalls across windows and sessions. | **Track progress in one view** with blockers and next actions. Resume delegated tasks from the last confirmed state. |
 | An agent reports success but the result is incomplete. | **Check each step and the final result** against the goal. Send failures back to the step that caused them. |
@@ -37,12 +39,13 @@ Files live in project folders. Decisions sit in separate chats. With several age
 
 ## What we built
 
-We record deliverables, task history and reusable methods separately. In the workbench prototype, diagnosis, implementation and review can each use a different skill. This repository includes three offline examples.
+We record deliverables, task history and reusable methods separately. In the workbench prototype, diagnosis, implementation and review can each use a different skill. This repository includes four offline examples.
 
 | Example | What it demonstrates |
 | --- | --- |
 | [Turn a debugging session into a reusable check](examples/reuse/method.mjs) | A late response can show a stale task list or an older document version on screen. The same check catches both errors and stops when a message stream requires merging. |
 | [Reuse a result and revisit a decision](docs/LEDGER.md) | A second report uses the same template and counting rule, preserves the reason for a correction and computes a fresh total. |
+| [Share project files](docs/ARCHITECTURE.md#shared-project-assets) · [Interactive demo](docs/demo/project-files.html) | Two tasks use one shared folder. A local file wins a name conflict. A named external source is checked only on explicit request. |
 | [Check a handoff](docs/DELIVERY.md) | A file still exists but its contents have changed. A version check blocks the step that depends on it. |
 
 ```sh
@@ -50,10 +53,11 @@ git clone https://github.com/linzi1760/flowkit-verify.git
 cd flowkit-verify
 node examples/reuse/method.mjs
 node examples/reuse/demo.mjs
+node examples/project-files/demo.mjs
 node examples/delivery/demo.mjs --compare
 ```
 
-Requires Node.js 20 or later. No dependencies or model keys are required. In the first example, `FAIL → PASS` compares a bug with its fix, and `refresh` flags a change in the conditions for reuse. The third example deliberately swaps a file to show a dependent step being blocked.
+Requires Node.js 20 or later. No dependencies or model keys are required. In the first example, `FAIL → PASS` compares a bug with its fix, and `refresh` flags a change in the conditions for reuse. The project files example runs in a temporary directory. Download the [interactive demo](docs/demo/project-files.html) to open it locally.
 
 ## Architecture and key choices
 
@@ -61,13 +65,13 @@ Requires Node.js 20 or later. No dependencies or model keys are required. In the
 
 - Development, writing, research and office work share **one task entry point**. Simple requests take a short path. Complex ones can involve several agents.
 - The design **separates a skill from the model** chosen to use it. The skill describes the method, when it applies and how to check the result. A workflow assigns roles and handoffs. The same criteria can travel to a different model.
-- **Check past work before planning** to decide what still applies and what needs updating. Test lessons from repeated experience before incorporating them into a skill or workflow.
+- **Check the active project's work before planning** to decide what still applies and what needs updating. Test lessons from repeated experience before incorporating them into a skill or workflow.
 
 ### Open-source scope
 
-This repository contains the design and selected reference implementations. The code looks up named assets within one project, reads recorded steps and reasons, reuses reviewed content and checks files. The caller selects and reviews the method in the examples.
+This repository contains the design and selected reference implementations. The code looks up named assets within one project, reads recorded steps and reasons, reuses reviewed content and checks files. The [project files example](examples/project-files/project-files.mjs) creates or reuses a `shared/` directory at the project root and resolves exact filenames. The host checks user intent, permissions and version suitability.
 
-Automatic discovery across projects, skill extraction, retrospective analysis across tasks, cross-platform scheduling and the complete workbench are design goals.
+Semantic search within a project, automatic skill extraction, retrospective analysis across tasks, cross-platform scheduling and the complete workbench are design goals.
 
 [Design details](docs/ARCHITECTURE.md) · [Ledger API](docs/LEDGER.md) · [Roadmap](docs/ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [Apache-2.0](LICENSE)
 

@@ -6,7 +6,7 @@
 
 **After ten projects with AI, where should the eleventh one start?**
 
-FlowKit is a multi-agent architecture built on general-purpose language models. Its goal is to turn methods that took repeated trial and error into skills and workflows you can call again. Find prior work, revisit decisions and carry your way of working across projects, models and platforms.
+FlowKit is a multi-agent architecture built on general-purpose language models. Its goal is to turn methods that took repeated trial and error into skills and workflows you can call again. Revisit past decisions and carry your methods across projects, models and platforms. File lookup starts in the current folder, then checks this project's shared folder. Other projects require an explicit request and permission.
 
 The design covers goal clarification, agent handoffs, resource budgets, progress tracking and review. The [offline example](../../examples/reuse/method.mjs) demonstrates one method that works on two tasks and a third case where it should stop. The public repository includes the design and selected reference implementations.
 
@@ -14,7 +14,7 @@ The design covers goal clarification, agent handoffs, resource budgets, progress
 
 **和 AI 一起做完十个项目，第十一个项目能从哪里开始？**
 
-FlowKit 是一套基于通用大模型的多 Agent 协作架构。它以能力沉淀为核心，目标是把反复磨合才掌握的做法变成可以直接调用的 Skill 和工作流。过去的成果可以复用，经历可以复盘，逐渐形成一套能跨项目、跨模型、跨平台持续使用的个人工作体系。
+FlowKit 是一套基于通用大模型的多 Agent 协作架构。它以能力沉淀为核心，目标是把反复磨合才掌握的做法变成可以直接调用的 Skill 和工作流。成果可以复用，经历可以复盘，做事方法可以跨项目、跨模型、跨平台延续。每个项目有自己的共享文件夹，查找文件时优先使用当前文件夹。跨项目调用文件需要用户明确提出并具备相应权限。
 
 整体设计覆盖需求确认、任务编排、协作交接、资源与预算管理、进度跟踪和验收纠错。[离线示例](../../examples/reuse/method.mjs)展示同一套方法如何用在两项任务里，又在什么条件下应当停用。仓库公开整体设计和部分参考实现。
 

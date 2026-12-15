@@ -1,5 +1,13 @@
 # Demo Assets / 演示素材
 
+## Project files / 项目共享文件
+
+[Download the offline demo](project-files.html) and open it in a browser. Compare the five requests to see when the local copy wins, when the project share is used and when lookup stops. The replay uses synthetic results from `node examples/project-files/demo.mjs --json`. It never reads the files on your device.
+
+[下载离线演示](project-files.html)后在浏览器中打开。切换五个请求，观察当前文件、项目共享文件和明确指定的其他项目文件各自何时生效。演示只使用命令行示例生成的模拟结果，不读取设备上的项目文件。
+
+[Source](../../examples/project-files/project-files.mjs) · [使用规则](../ARCHITECTURE.zh-CN.md#项目级共享资产管理)
+
 ## English
 
 The 30-second FlowKit Verify video is an **animated CLI walkthrough**, not a live screen recording. It uses the documented v0.1.0 command shape and the existing passing example. The FAIL and INCOMPLETE panels are illustrative scenarios based on the verifier's supported result states; they are not presented as separately recorded test runs.

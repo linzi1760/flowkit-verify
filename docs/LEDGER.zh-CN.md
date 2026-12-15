@@ -15,6 +15,8 @@ node examples/reuse/demo.mjs --store .flowkit-demo --week 1 --zh
 node examples/reuse/demo.mjs --store .flowkit-demo --week 2 --zh
 ```
 
+这里演示同一项目内按资产标识和版本复用工作记录。文件查找另见[项目级共享资产管理](ARCHITECTURE.zh-CN.md#项目级共享资产管理)，默认先查当前文件夹，再查本项目的 `shared/`。
+
 ## 第一周，留下过程、决定和成果
 
 | 要留下什么 | 周报中的例子 | 保存位置 |

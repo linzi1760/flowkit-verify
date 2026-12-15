@@ -20,7 +20,7 @@
     <text x="20" y="40" font-size="24" font-weight="700">明确目标</text>
     <text x="261" y="39" text-anchor="end" font-size="16" font-weight="700" fill="#2457BB">01</text>
     <g font-size="18" fill="#30475D">
-      <text x="20" y="81">查找相关成果与做法</text>
+      <text x="20" y="81">先查当前目录，再查项目共享</text>
       <text x="20" y="110">确认范围和完成标准</text>
     </g>
   </g>
@@ -87,7 +87,7 @@
     <text x="904" y="36" text-anchor="end" font-size="18" font-weight="600" fill="#006A59">跨项目　·　跨模型　·　跨平台</text>
     <path d="M22 55H906M232 71V126M464 71V126M696 71V126" stroke="#D6E2EE" stroke-width="1.5"/>
     <text x="116" y="90" font-weight="700" font-size="20" text-anchor="middle" fill="#163858">成果复用</text>
-    <text x="116" y="119" font-size="17" text-anchor="middle" fill="#314E67">文档、代码、方案</text>
+    <text x="116" y="119" font-size="17" text-anchor="middle" fill="#314E67">当前文件夹与项目共享目录</text>
     <text x="348" y="90" font-weight="700" font-size="20" text-anchor="middle" fill="#006A59">能力沉淀</text>
     <text x="348" y="119" font-size="17" text-anchor="middle" fill="#314E67">方法、Skill 和工作流</text>
     <text x="580" y="90" font-weight="700" font-size="20" text-anchor="middle" fill="#163858">经历沉淀与复盘</text>

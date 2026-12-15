@@ -32,6 +32,12 @@ Which step would you skip? What would you recompute? What would make an older re
 
 希望省掉哪一步？哪些需要重做？出现什么情况时，旧成果就不该直接使用？
 
+### File scope, if relevant / 文件范围（如涉及）
+
+Should the file come from the current folder, the project share or another explicitly requested project? Use fictional names only.
+
+这份文件应该来自当前文件夹、本项目共享文件夹，还是明确指定的其他项目？请只用虚构名称。
+
 ### Looking back (optional) / 回看多次经历（选填）
 
 Did the same obstacle recur? What would you change about the method or the handoff next time? Which details should stay in the original project?
