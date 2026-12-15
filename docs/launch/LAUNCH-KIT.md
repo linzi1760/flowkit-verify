@@ -1,4 +1,18 @@
-# FlowKit Verify Launch Kit / 开源推广素材
+# FlowKit / 项目介绍
+
+[Project](https://github.com/linzi1760/flowkit-verify) · [中文首页](../../README.zh-CN.md) · [Architecture](../ARCHITECTURE.md) · [Contact](https://github.com/linzi1760)
+
+## English
+
+What did you have to teach your AI assistant twice? FlowKit is a multi-agent architecture for turning tested methods into reusable skills and workflows. The [offline example](../../examples/reuse/method.mjs) shows one check working across two tasks and a third case where it should stop. The design covers the full workbench. The code demonstrates selected parts.
+
+## 简体中文
+
+你和 AI 反复磨合过的哪一步，最希望以后能直接调用？FlowKit 是一套基于通用大模型的多 Agent 协作架构，目标是把验证过的做法沉淀为可复用的 Skill 和工作流。[离线示例](../../examples/reuse/method.mjs)展示同一套方法如何用在两项任务里，又在什么条件下应当停用。仓库公开整体设计和部分参考实现。
+
+<details>
+<summary>FlowKit Verify v0.1.0 · Historical release material / 早期验收模块发布资料</summary>
+
 
 Repository: https://github.com/linzi1760/flowkit-verify
 
@@ -119,3 +133,5 @@ Track real usage rather than only launch impressions:
 - substantive technical discussions.
 
 Do not buy stars, coordinate votes, spam multiple communities, or imply that planned capabilities are already implemented.
+
+</details>

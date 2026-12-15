@@ -14,6 +14,12 @@ What did you produce? What did you try, change or rule out, and why?
 
 留下了什么成果？尝试过哪些方法？为什么放弃或选择其中一种？
 
+### Method / 最想保留的做法
+
+Which correction made the difference? What would you ask a different agent to repeat, and how would you check it?
+
+哪一次纠正最关键？换一个 Agent，你希望它沿用哪些步骤？怎样检查它做对了？
+
 ### Next task / 第二次要做什么
 
 What changed in the inputs, audience or rules?

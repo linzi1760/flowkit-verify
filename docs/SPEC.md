@@ -7,7 +7,7 @@
 - `FAIL`: at least one required criterion failed.
 - `INCOMPLETE` applies when nothing required failed, but there are only optional checks or a required check could not be evaluated.
 
-A missing file fails a supported required check. A required unsupported check on an allowed path or a file over the size limit yields incomplete evidence. Optional checks contribute to counts only. A task must have at least one check. See the [reference plan](ARCHITECTURE.md) for dependency handling. `BLOCKED` only appears on plan nodes.
+A missing file fails a supported required check. A required unsupported check on an allowed path or a file over the size limit yields incomplete evidence. Optional checks contribute to counts only. A task must have at least one check. See the [reference plan](DELIVERY.md) for dependency handling. `BLOCKED` only appears on plan nodes.
 
 ### Scope rules
 - Artifact paths must be relative.
@@ -40,7 +40,7 @@ The JSON report is a local evaluation record. v0.1.0 does not sign reports, atte
 - `FAIL`：至少一项必需检查失败。
 - `INCOMPLETE` 适用于没有必需项失败，但只有可选项或有必需项无法评估的情况。
 
-对支持的必需检查，文件缺失会判失败。路径合规但检查类型不支持，或文件超出检查上限，视为证据不足。可选项只计入统计。一个任务至少要有一项检查。依赖处理见[参考架构](ARCHITECTURE.zh-CN.md)，只有计划中的节点会标为 `BLOCKED`。
+对支持的必需检查，文件缺失会判失败。路径合规但检查类型不支持，或文件超出检查上限，视为证据不足。可选项只计入统计。一个任务至少要有一项检查。依赖处理见[交付验收](DELIVERY.zh-CN.md)，只有计划中的节点会标为 `BLOCKED`。
 
 ### 范围规则
 - 交付物路径必须是相对路径。

@@ -1,37 +1,35 @@
 # Roadmap / 路线图
 
+[English overview](../README.md) · [中文首页](../README.zh-CN.md) · [Architecture](ARCHITECTURE.md) · [架构](ARCHITECTURE.zh-CN.md)
+
 ## English
 
-**The test for each change is what the next task can use.** In the [two-week support report](../examples/reuse/demo.mjs), the template and counting rule carry over, the count changes and the prior total remains available for comparison.
+**Can a second task use a method learned on the first?** The [local example](../examples/reuse/method.mjs) runs a reviewed action sequence on two simulated tasks. A third task changes the requirements and stops reuse. The caller still identifies the sequence and supplies the conditions.
 
-### Available in this source tree
+### Questions to test next
 
-The [work ledger](ARCHITECTURE.md) records steps, reasons and assets within a project. The caller supplies version labels and verification decisions. [File and dependency checks](SPEC.md) support delivery when specific artifacts need checking.
+| Question | A useful test |
+| --- | --- |
+| Which part of the process deserves to become a skill? | Compare the failure with the correction. Can a reviewer trace the proposed method back to the exact action and evidence? |
+| Does it work beyond the first case? | Replay the candidate on a different input. It should expose a known fault, pass on the fix and decline a counterexample. |
+| Can another agent use it without the original chat? | Give the agent only the goal, method, allowed tools and new materials. Inspect which step still needs explanation. |
+| When should a method change or retire? | Revise one rule. Identify the affected tasks, retain the old rationale and check a replacement before using it. |
+| Can a person follow the work across sessions? | Pause one task while another runs. Check whether the owner, blocker and next action stay visible without resuming paused work. |
 
-### Proposed next steps
-
-| Priority | What to add | A case that should work |
-|---|---|---|
-| 1. Source material | Link a result to the particular source revision and excerpt used. | A corrected export tells a reader which weekly total needs review. |
-| 2. Decisions | Track when a rule took effect, what it replaced and why. | If support switches from ticket counts to customer counts, show the change before comparing weeks. |
-| 3. Reuse across tasks | Show the chain from a source task to later uses of an asset. | A revised template identifies affected reports without discarding a still-valid counting rule. |
-
-Have two tasks that share some work? [Share a synthetic example](https://github.com/linzi1760/flowkit-verify/issues/new) with the original decision, what changed and which result you would keep.
+The [ledger](LEDGER.md) and [file checks](DELIVERY.md) support these experiments. The broader [architecture](ARCHITECTURE.md) describes the intended workbench.
 
 ## 简体中文
 
-**每项改动都要回答，下一次工作能用上什么？** 在[两周客服周报](../examples/reuse/demo.mjs)里，模板和统计口径可以继续用，工单数需要重算，上周的数字仍有对照价值。
+**换一个任务，还能不能用上次验证过的方法？** [本地示例](../examples/reuse/method.mjs)在两个模拟任务中运行同一套检查，第三个任务条件变化时停止复用。目前由调用方选定步骤并写明适用条件。
 
-### 当前源码
+### 接下来要验证的问题
 
-[工作记录](ARCHITECTURE.zh-CN.md)按项目保存步骤、理由和资产。调用方提供版本标记与核对结论。交付时如需检查特定文件，可以使用[文件与依赖验收](SPEC.md)。
+| 问题 | 如何验证 |
+| --- | --- |
+| 过程里哪一步值得沉淀为 Skill？ | 对比错误和修正，检查复核者能否从候选方法追溯到具体动作和证据 |
+| 换个场景，方法还有效吗？ | 更换输入。方法应能发现已知错误、在修复后通过，并识别不适用的反例 |
+| 换个 Agent，能接手吗？ | 只提供目标、做法、允许使用的工具和新材料，观察哪些步骤仍需重新解释 |
+| 方法何时需要修改或停用？ | 改变一项规则，找出受影响的任务，保留旧依据，核对新方法后再采用 |
+| 跨会话协作时，用户能否掌握进度？ | 暂停一项任务，让另一项继续。检查能否看清各自的负责人、阻塞原因和下一步，同时保持暂停状态 |
 
-### 接下来希望验证的方向
-
-| 优先级 | 准备补充的能力 | 怎样判断它有用 |
-|---|---|---|
-| 1. 原始资料 | 将结果关联到实际使用的资料版本和具体片段 | 导出数据更正后，读者能找到需要复核的那一周工单数 |
-| 2. 决定 | 记录口径何时生效、替代了什么、为何改变 | 统计对象从工单变成客户时，先说明口径变化，再决定两周数字能否比较 |
-| 3. 跨任务复用 | 展示一项资产从来源任务到后续各次使用的关系 | 模板修订时，能找到受影响的周报，同时保留仍然适用的统计口径 |
-
-欢迎用[两次相关工作的合成样例](https://github.com/linzi1760/flowkit-verify/issues/new)说明当初做了什么决定、后来什么变了、你希望保留哪项成果。
+现有的[工作记录](LEDGER.zh-CN.md)和[文件验收](DELIVERY.zh-CN.md)为这些试验提供基础。[整体架构](ARCHITECTURE.zh-CN.md)说明工作台的设计方向。

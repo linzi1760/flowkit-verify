@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="546" viewBox="0 0 1040 546" role="img" aria-labelledby="title description" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" fill="#122B44">
+  <title id="title">FlowKit architecture</title>
+  <desc id="description">Follow the top row to deliver a task, then read right to left to see how a correction becomes a method the next task can call.</desc>
+  <defs>
+    <marker id="next" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8Z" fill="#2457BB"/>
+    </marker>
+    <marker id="reuse" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8Z" fill="#00816C"/>
+    </marker>
+  </defs>
+  <rect width="1040" height="546" rx="20" fill="#F3F7FC"/>
+  <path d="M57 28V55" stroke="#2457BB" stroke-width="6"/>
+  <text x="74" y="51" font-weight="700" font-size="26">Complete the task</text>
+  <text x="984" y="48" text-anchor="end" font-weight="600" font-size="17" fill="#47617D">FlowKit   /   Architecture design</text>
+  <path d="M57 250V277" stroke="#00816C" stroke-width="6"/>
+  <text x="74" y="273" font-weight="700" font-size="26" fill="#005E51">Carry the method forward</text>
+  <g transform="translate(56 78)">
+    <rect width="284" height="140" rx="13" fill="#FFFFFF" stroke="#C5D3E7" stroke-width="1.5"/>
+    <text x="20" y="40" font-size="22" font-weight="700">Define the goal</text>
+    <text x="261" y="39" text-anchor="end" font-size="16" font-weight="700" fill="#2457BB">01</text>
+    <g font-size="16" fill="#30475D">
+      <text x="20" y="81">Check prior work and skills.</text>
+      <text x="20" y="110">Agree on scope and success.</text>
+    </g>
+  </g>
+  <g transform="translate(378 78)">
+    <rect width="284" height="140" rx="13" fill="#FFFFFF" stroke="#C5D3E7" stroke-width="1.5"/>
+    <text x="20" y="40" font-size="22" font-weight="700">Plan and execute</text>
+    <text x="261" y="39" text-anchor="end" font-size="16" font-weight="700" fill="#2457BB">02</text>
+    <g font-size="16" fill="#30475D">
+      <text x="20" y="81">Order steps and assign roles.</text>
+      <text x="20" y="110">Choose skills, models and tools.</text>
+    </g>
+  </g>
+  <g transform="translate(700 78)">
+    <rect width="284" height="140" rx="13" fill="#FFFFFF" stroke="#C5D3E7" stroke-width="1.5"/>
+    <text x="20" y="40" font-size="22" font-weight="700">Review and deliver</text>
+    <text x="261" y="39" text-anchor="end" font-size="16" font-weight="700" fill="#2457BB">03</text>
+    <g font-size="16" fill="#30475D">
+      <text x="20" y="81">Check each step and fix gaps.</text>
+      <text x="20" y="110">Deliver results with evidence.</text>
+    </g>
+  </g>
+  <g transform="translate(700 300)">
+    <rect width="284" height="140" rx="13" fill="#E3F6F1" stroke="#96D3C5" stroke-width="1.5"/>
+    <text x="20" y="40" font-size="22" font-weight="700">Review the process</text>
+    <text x="261" y="39" text-anchor="end" font-size="16" font-weight="700" fill="#006A59">04</text>
+    <g font-size="16" fill="#30475D">
+      <text x="20" y="81">Compare failure and success.</text>
+      <text x="20" y="110">Identify the decisive step.</text>
+    </g>
+  </g>
+  <g transform="translate(378 300)">
+    <rect width="284" height="140" rx="13" fill="#E3F6F1" stroke="#96D3C5" stroke-width="1.5"/>
+    <text x="20" y="40" font-size="22" font-weight="700">Extract the method</text>
+    <text x="261" y="39" text-anchor="end" font-size="16" font-weight="700" fill="#006A59">05</text>
+    <g font-size="16" fill="#30475D">
+      <text x="20" y="81">Keep steps, limits and checks.</text>
+      <text x="20" y="110">Test on another task.</text>
+    </g>
+  </g>
+  <g transform="translate(56 300)">
+    <rect width="284" height="140" rx="13" fill="#E3F6F1" stroke="#96D3C5" stroke-width="1.5"/>
+    <text x="20" y="40" font-size="22" font-weight="700">Reuse what fits</text>
+    <text x="261" y="39" text-anchor="end" font-size="16" font-weight="700" fill="#006A59">06</text>
+    <g font-size="16" fill="#30475D">
+      <text x="20" y="81">Call a matching skill or workflow.</text>
+      <text x="20" y="110">Apply it to fresh inputs.</text>
+    </g>
+  </g>
+  <g fill="none" stroke-width="2.5" stroke-linecap="round">
+    <path d="M346 148H371" stroke="#2457BB" marker-end="url(#next)"/>
+    <path d="M668 148H693" stroke="#2457BB" marker-end="url(#next)"/>
+    <path d="M694 370H669" stroke="#00816C" marker-end="url(#reuse)"/>
+    <path d="M372 370H347" stroke="#00816C" marker-end="url(#reuse)"/>
+    <path d="M984 148H1002Q1014 148 1014 160V358Q1014 370 1002 370H990" stroke="#00816C" marker-end="url(#reuse)"/>
+    <path d="M56 370H38Q26 370 26 358V160Q26 148 38 148H50" stroke="#00816C" marker-end="url(#reuse)"/>
+  </g>
+  <rect x="56" y="467" width="928" height="56" rx="12" fill="#142F49"/>
+  <text x="76" y="502" fill="#FFFFFF" font-size="19" font-weight="700">Oversight</text>
+  <path d="M190 481V509" stroke="#53718C" stroke-width="1.5"/>
+  <text x="214" y="502" fill="#E6EFF7" font-size="17">Progress    /    Access &amp; budget    /    Recovery    /    Human decisions    /    History</text>
+</svg>
