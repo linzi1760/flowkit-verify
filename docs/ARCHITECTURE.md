@@ -132,9 +132,24 @@ In a bug fix, the investigator needs to reproduce the failure, the implementer n
 
 This separation lets an effective check survive a change of model or tool. One agent can complete a simple task. When multiple agents collaborate, each receives the materials needed for its step.
 
-### Oversight throughout the task
+### Tracking tasks across models
 
-- **Progress and control.** The task view shows dependencies, the last material change, blockers and conditions for resuming. The user can pause, redirect or take over.
+**Each task has its own progress.** One model may work on several tasks in separate sessions. One task may also pass through several models. The proposed overview keeps one row per task with its handoff history. A busy model tells you little about which of its tasks needs attention.
+
+This design example uses two models with two tasks each. The tasks and times are illustrative.
+
+| Task | Current model | Status | Last confirmed progress | Next step |
+| --- | --- | --- | --- | --- |
+| Choose how to compare quotes | A | **Needs my decision** | 10:08 Listed both tax-inclusive and pre-tax options | I choose the basis for comparison |
+| Fix an import error | A | In progress | 10:14 Reproduced the error and started editing | Rerun the tests after the fix |
+| Compare annual vendor costs | B | Waiting on another task | 10:10 Collected the quotes, pending a decision on tax | Calculate costs once the basis is set |
+| Prepare meeting notes | B | Complete | 10:12 Saved and checked the notes | Read the final document |
+
+**The tax decision is worth making first.** Model A is still editing code, but another task on the same model needs my answer. That answer also unblocks the cost comparison on model B. Neither independent task needs to wait.
+
+- **Keep simultaneous runs separate.** Associate each update with its task and current run. A late reply from a previous model stays in the history without replacing newer progress.
+- **Show the last confirmed progress.** Track when the task was last checked separately from when it last advanced. If updates stop, show that status needs confirmation alongside the last reliable observation.
+- **Control one task at a time.** Pause, redirect or take over the selected task. Dependent steps show why they are waiting, while independent tasks continue.
 - **History and authorization.** Finding old work helps reconstruct context. Only delegated tasks may proceed. Paused tasks stay paused.
 - **Execution, acceptance and reuse.** A response tells us a call returned. Acceptance depends on checking the artifact against the goal. Reuse requires a further decision about whether the method fits new conditions.
 - **Scope of changes.** When a goal, source version or rule changes, review affected steps. Preserve the original evidence and decisions for later review.
@@ -155,6 +170,6 @@ node examples/project-files/demo.mjs
 node examples/delivery/demo.mjs --compare
 ```
 
-Use the ledger in a trusted local directory with one writer at a time. Semantic search within a project, automatic skill extraction, analysis of patterns across tasks, cross-platform transfer and the full multi-agent scheduler and monitoring UI are design goals. Reusing a method with an existing model requires no new foundation model training.
+Use the ledger in a trusted local directory with one writer at a time. Semantic search within a project, automatic skill extraction, analysis of patterns across tasks, cross-platform transfer, live monitoring across models and full multi-agent scheduling are design goals. Reusing a method with an existing model requires no new foundation model training.
 
 [Roadmap](ROADMAP.md) · [Data boundaries](../SECURITY.md) · [Contact](../README.md#contact)
