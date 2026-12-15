@@ -1,66 +1,63 @@
 # FlowKit
 
-**Turn the work you do today into assets your next task can use.**
+**Turn a hard-won solution into a skill you can use again.**
 
-FlowKit keeps the steps, decisions and results of work shared by people and AI agents. When the next task starts, it finds prior templates, methods and results, then checks which ones still apply.
+FlowKit is a multi-agent application architecture built on general-purpose language models. It gives agents a way to reuse tested methods and prior work, and gives people a way to follow progress and trace decisions across sessions.
 
-[简体中文](README.zh-CN.md) · [Architecture](docs/ARCHITECTURE.md) · [Work ledger](src/work-ledger.mjs) · [Share a recurring task](https://github.com/linzi1760/flowkit-verify/issues/new?template=reuse_case.md)
+[简体中文](README.zh-CN.md) · [Architecture](docs/ARCHITECTURE.md) · [Example code](examples/reuse/method.mjs) · [Contact](#contact)
 
-## What can you reuse from last week?
+## Background
 
-An agent counts five messages and reports five support tickets. A reviewer spots two follow-ups on existing tickets. Counting distinct ticket IDs gives **three tickets**.
+When I work with AI, it often takes several attempts to get something right. I come away with a document, a patch or a spreadsheet. What helps on the next project is often the correction we made along the way.
 
-Save only the finished report and the next person sees the number. They have to rediscover the counting rule.
+I want to give an agent a new goal and have it start with the methods we've tested together, then check what has changed.
 
-[![Week one captures why follow-ups do not count as new tickets. Week two reuses the template and rule, then counts four tickets in the new data.](docs/demo/reuse-en.png)](docs/ARCHITECTURE.md)
+## Where work gets lost
 
-Six new messages arrive in week two. FlowKit retrieves the template and the rule. The example applies them and reports **four tickets**. Last week's three still matters. It tells us volume went up by one, even though it cannot supply this week's total.
+| What happens today | What would help next time |
+| --- | --- |
+| A new session needs the same coaching. | A callable skill or workflow with steps, checks and conditions for use |
+| An old deliverable looks useful, but parts are out of date. | Separate sources, templates, rules and results, each with its own dependencies |
+| People relay progress between agents and chase unfinished tasks. | One view of ownership, dependencies, blockers and next steps |
+| A conclusion survives but the reason for it disappears. | A record of the evidence, failed attempts and decisions behind it |
 
-[Open the interactive example](docs/demo/reuse.html), select **Download raw file** on GitHub and open the saved HTML in a browser. Try switching from counting tickets to counting customers. The replay uses synthetic data.
+## What we've built
 
-## Run it across two processes
+We keep attempts and their rationale alongside the deliverable so a later task can use the reviewed method independently. In the workbench prototype, diagnosis, implementation and review can each use a different skill. When a check fails, the reviewer records the step, the evidence, an owner and a way to check the fix.
 
-Node.js 20 or newer. After cloning, run offline with no third-party packages or model keys.
+**How does one method carry over to a different task?** Two regression checks from FlowKit illustrate the idea.
+
+- **Switch workspaces.** A delayed task list from the previous workspace could replace the current list.
+- **Save a document.** An earlier read could arrive after the save and put the old version back on screen.
+
+The same method catches both problems. **Hold the old response, complete the new action, release the old response and check that the view stays current.** Once those steps and their conditions are recorded, the second task can run the check against both a broken implementation and its fix.
+
+The [offline example](examples/reuse/method.mjs) simulates both cases. It also shows where the method stops applying. A conversation that must keep every message needs a different rule.
 
 ```sh
 git clone https://github.com/linzi1760/flowkit-verify.git
 cd flowkit-verify
-node examples/reuse/demo.mjs
+node examples/reuse/method.mjs
 ```
 
-To test a session change, use a fresh directory and run the commands separately. Close the terminal after week one if you like. Run the second command from the same repository. It reads week one's work from disk.
+Requires Node.js 20 or later. No dependencies or model keys are required. Each `FAIL → PASS` compares the bug with its fix. The final `refresh` means the method needs review under a new condition.
 
-```sh
-node examples/reuse/demo.mjs --store .flowkit-demo --week 1
-node examples/reuse/demo.mjs --store .flowkit-demo --week 2
-```
+## Architecture and key choices
 
-| Saved in week one | Used in week two | Why |
-|---|---|---|
-| Report template | `reuse` | Same audience and layout |
-| Counting rule and rationale | `reuse` | Still counting distinct ticket IDs |
-| Three tickets | `refresh` the count, retain the baseline | The messages changed |
+[![FlowKit design. Start with a goal, look up prior methods, plan and run the work, check the result and bring reviewed methods into the next task.](docs/flowkit.svg)](docs/ARCHITECTURE.md)
 
-Without `--store`, the demo cleans up its temporary directory. Add `--json` to inspect decisions, inputs and reuse links. [Example code](examples/reuse/weekly.mjs) · [Cross-process test](test/reuse.test.mjs)
+- **Organize around a goal.** Development, writing, research and office work share a task model. Simple requests take a short path. Dependencies shape more complex work, with key decisions left to the user.
+- **Separate the method from the model.** A skill describes how to do something. A workflow orders the steps and handoffs. Each step can use a different model, tool and channel within quality, permission and cost constraints.
+- **Bring experience into planning.** Each task starts by checking for useful methods and deliverables. Progress, exceptions and review evidence inform the next decision to reuse them.
 
-## How work becomes reusable
+### Open-source scope
 
-1. **Capture the reasoning.** `recordRun` keeps the goal, attempts, outcomes and reasons, including the rejected row count. The host selects which results to keep as reusable assets.
-2. **Look up prior work first.** `planReuse` matches asset keys in the same project and checks input versions. An unreviewed revision prevents silent fallback to an older copy.
-3. **Carry the source forward.** `readRun` retrieves the full history of a task. A reused asset links back through `reusedFrom`. New results belong to a new record, leaving the previous one intact.
+This repository contains the architecture design and selected reference implementations. The [work ledger](docs/LEDGER.md) and [file verification tools](docs/DELIVERY.md) run locally. In the example, the caller selects and reviews the method. Automatic skill extraction from conversations, cross-platform scheduling and global monitoring are parts of the design. The full workbench is outside this release.
 
-[Design decisions](docs/ARCHITECTURE.md) · [Roadmap](docs/ROADMAP.md) · [Storage boundaries](SECURITY.md)
+[Design details](docs/ARCHITECTURE.md) · [Asset reuse demo](docs/LEDGER.md) · [Roadmap](docs/ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [Apache-2.0](LICENSE)
 
-This reference implementation uses a trusted local directory and explicit project, key and input matches. The host supplies the history, input versions and review decisions. FlowKit does not ingest chat history, infer lessons or train models automatically.
+## Contact
 
-### Existing verification tools
+I'm [@linzi1760](https://github.com/linzi1760), the author of FlowKit. Use [GitHub Issues](https://github.com/linzi1760/flowkit-verify/issues) to discuss the architecture, use cases or collaboration.
 
-The repository URL and `flowkit-verify` command are unchanged. Use [FlowKit Verify](docs/DELIVERY.md) independently when a handoff requires file checks. [Specification](docs/SPEC.md) · [Delivery comparison](examples/delivery/demo.mjs)
-
-## Why I built FlowKit
-
-I'm [@linzi1760](https://github.com/linzi1760). When a project changes hands, tools or sessions, I want the next person to know where to look, which decisions still hold and what already failed.
-
-**What do you keep having to explain from scratch?** [Share two related tasks using synthetic data](https://github.com/linzi1760/flowkit-verify/issues/new?template=reuse_case.md). Include what you kept, what changed and the step you wish you could skip.
-
-[Contributing](CONTRIBUTING.md) · [CI](https://github.com/linzi1760/flowkit-verify/actions/workflows/ci.yml) · [Apache-2.0](LICENSE)
+**Which step did you have to teach an agent several times before it got it right?** [Share an example with synthetic data](https://github.com/linzi1760/flowkit-verify/issues/new?template=reuse_case.md).

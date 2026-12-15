@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="546" viewBox="0 0 1040 546" role="img" aria-labelledby="title description" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" fill="#122B44">
+  <title id="title">FlowKit 目标架构</title>
+  <desc id="description">上排展示一项任务如何完成。下排从右向左展示如何从工作中提炼方法、核对适用条件，并在新的任务中调用。</desc>
+  <defs>
+    <marker id="next" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8Z" fill="#2457BB"/>
+    </marker>
+    <marker id="reuse" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8Z" fill="#00816C"/>
+    </marker>
+  </defs>
+  <rect width="1040" height="546" rx="20" fill="#F3F7FC"/>
+  <path d="M57 28V55" stroke="#2457BB" stroke-width="6"/>
+  <text x="74" y="51" font-weight="700" font-size="26">完成这次任务</text>
+  <text x="984" y="48" text-anchor="end" font-weight="600" font-size="17" fill="#47617D">FlowKit   /   目标架构</text>
+  <path d="M57 250V277" stroke="#00816C" stroke-width="6"/>
+  <text x="74" y="273" font-weight="700" font-size="26" fill="#005E51">把经验带到下一次任务</text>
+  <g transform="translate(56 78)">
+    <rect width="284" height="140" rx="13" fill="#FFFFFF" stroke="#C5D3E7" stroke-width="1.5"/>
+    <text x="20" y="40" font-size="24" font-weight="700">明确目标</text>
+    <text x="261" y="39" text-anchor="end" font-size="16" font-weight="700" fill="#2457BB">01</text>
+    <g font-size="18" fill="#30475D">
+      <text x="20" y="81">查找相关成果与做法</text>
+      <text x="20" y="110">确认范围和完成标准</text>
+    </g>
+  </g>
+  <g transform="translate(378 78)">
+    <rect width="284" height="140" rx="13" fill="#FFFFFF" stroke="#C5D3E7" stroke-width="1.5"/>
+    <text x="20" y="40" font-size="24" font-weight="700">编排与执行</text>
+    <text x="261" y="39" text-anchor="end" font-size="16" font-weight="700" fill="#2457BB">02</text>
+    <g font-size="18" fill="#30475D">
+      <text x="20" y="81">拆解依赖，分配角色</text>
+      <text x="20" y="110">选择 Skill、模型和工具</text>
+    </g>
+  </g>
+  <g transform="translate(700 78)">
+    <rect width="284" height="140" rx="13" fill="#FFFFFF" stroke="#C5D3E7" stroke-width="1.5"/>
+    <text x="20" y="40" font-size="24" font-weight="700">验收与交付</text>
+    <text x="261" y="39" text-anchor="end" font-size="16" font-weight="700" fill="#2457BB">03</text>
+    <g font-size="18" fill="#30475D">
+      <text x="20" y="81">逐步核对，必要时返工</text>
+      <text x="20" y="110">交付成果和验证依据</text>
+    </g>
+  </g>
+  <g transform="translate(700 300)">
+    <rect width="284" height="140" rx="13" fill="#E3F6F1" stroke="#96D3C5" stroke-width="1.5"/>
+    <text x="20" y="40" font-size="24" font-weight="700">复盘过程</text>
+    <text x="261" y="39" text-anchor="end" font-size="16" font-weight="700" fill="#006A59">04</text>
+    <g font-size="18" fill="#30475D">
+      <text x="20" y="81">对照错误与修正结果</text>
+      <text x="20" y="110">找出起作用的那一步</text>
+    </g>
+  </g>
+  <g transform="translate(378 300)">
+    <rect width="284" height="140" rx="13" fill="#E3F6F1" stroke="#96D3C5" stroke-width="1.5"/>
+    <text x="20" y="40" font-size="24" font-weight="700">提炼方法</text>
+    <text x="261" y="39" text-anchor="end" font-size="16" font-weight="700" fill="#006A59">05</text>
+    <g font-size="18" fill="#30475D">
+      <text x="20" y="81">保留步骤、条件与例外</text>
+      <text x="20" y="110">在另一项任务中验证</text>
+    </g>
+  </g>
+  <g transform="translate(56 300)">
+    <rect width="284" height="140" rx="13" fill="#E3F6F1" stroke="#96D3C5" stroke-width="1.5"/>
+    <text x="20" y="40" font-size="24" font-weight="700">按需复用</text>
+    <text x="261" y="39" text-anchor="end" font-size="16" font-weight="700" fill="#006A59">06</text>
+    <g font-size="18" fill="#30475D">
+      <text x="20" y="81">调用适用的 Skill 或工作流</text>
+      <text x="20" y="110">用新资料生成本次结果</text>
+    </g>
+  </g>
+  <g fill="none" stroke-width="2.5" stroke-linecap="round">
+    <path d="M346 148H371" stroke="#2457BB" marker-end="url(#next)"/>
+    <path d="M668 148H693" stroke="#2457BB" marker-end="url(#next)"/>
+    <path d="M694 370H669" stroke="#00816C" marker-end="url(#reuse)"/>
+    <path d="M372 370H347" stroke="#00816C" marker-end="url(#reuse)"/>
+    <path d="M984 148H1002Q1014 148 1014 160V358Q1014 370 1002 370H990" stroke="#00816C" marker-end="url(#reuse)"/>
+    <path d="M56 370H38Q26 370 26 358V160Q26 148 38 148H50" stroke="#00816C" marker-end="url(#reuse)"/>
+  </g>
+  <rect x="56" y="467" width="928" height="56" rx="12" fill="#142F49"/>
+  <text x="76" y="502" fill="#FFFFFF" font-size="19" font-weight="700">全局监控</text>
+  <path d="M190 481V509" stroke="#53718C" stroke-width="1.5"/>
+  <text x="214" y="502" fill="#E6EFF7" font-size="18">任务进度　 /　资源与权限　 /　阻塞与恢复　 /　人工决策　 /　过程记录</text>
+</svg>
