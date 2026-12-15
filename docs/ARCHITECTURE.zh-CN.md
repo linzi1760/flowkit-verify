@@ -1,6 +1,6 @@
 # FlowKit 整体架构
 
-[首页](../README.zh-CN.md) · [English](ARCHITECTURE.md) · [运行方法复用示例](../examples/reuse/method.mjs) · [工作记录接口](LEDGER.zh-CN.md)
+[首页](../README.zh-CN.md) · [English](ARCHITECTURE.md) · [智能体对比](COMPARISON.zh-CN.md) · [运行方法复用示例](../examples/reuse/method.mjs) · [工作记录接口](LEDGER.zh-CN.md)
 
 FlowKit 把通用大模型、Agent、Skill 和工具组织在同一项工作里。**这次工作如何推进到交付？这次积累的哪些成果和方法，能用在下一项任务里？**
 

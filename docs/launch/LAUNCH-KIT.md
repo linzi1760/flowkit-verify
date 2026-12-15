@@ -10,6 +10,8 @@ FlowKit is a multi-agent architecture built on general-purpose language models. 
 
 The design covers goal clarification, agent handoffs, resource budgets, progress tracking and review. The [offline example](../../examples/reuse/method.mjs) demonstrates one method that works on two tasks and a third case where it should stop. The public repository includes the design and selected reference implementations.
 
+[How FlowKit compares with general-purpose agents](../COMPARISON.md) · See why a price change calls for a new total while a change in billing terms can invalidate the method itself.
+
 ## 简体中文
 
 **和 AI 一起做完十个项目，第十一个项目能从哪里开始？**
@@ -17,6 +19,8 @@ The design covers goal clarification, agent handoffs, resource budgets, progress
 FlowKit 是一套基于通用大模型的多 Agent 协作架构。它以能力沉淀为核心，目标是把反复磨合才掌握的做法变成可以直接调用的 Skill 和工作流。成果可以复用，经历可以复盘，做事方法可以跨项目、跨模型、跨平台延续。每个项目有自己的共享文件夹，查找文件时优先使用当前文件夹。跨项目调用文件需要用户明确提出并具备相应权限。
 
 整体设计覆盖需求确认、任务编排、协作交接、资源与预算管理、进度跟踪和验收纠错。[离线示例](../../examples/reuse/method.mjs)展示同一套方法如何用在两项任务里，又在什么条件下应当停用。仓库公开整体设计和部分参考实现。
+
+[与现有通用智能体的对比](../COMPARISON.zh-CN.md) · 用一张报价表看懂，为什么改了单价只需重算，改了计费方式连方法都要换。
 
 <details>
 <summary>FlowKit Verify v0.1.0 · Historical release material / 早期验收模块发布资料</summary>

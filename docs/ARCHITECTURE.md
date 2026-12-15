@@ -1,6 +1,6 @@
 # FlowKit architecture
 
-[Home](../README.md) · [简体中文](ARCHITECTURE.zh-CN.md) · [Runnable example](../examples/reuse/method.mjs) · [Ledger API](LEDGER.md)
+[Home](../README.md) · [简体中文](ARCHITECTURE.zh-CN.md) · [Agent comparison](COMPARISON.md) · [Runnable example](../examples/reuse/method.mjs) · [Ledger API](LEDGER.md)
 
 FlowKit organizes language models, agents, skills and tools around a user's goal. **How will this task reach delivery? What will the next task be able to use?**
 
