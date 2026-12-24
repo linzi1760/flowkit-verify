@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>FlowKit · 跨模型任务监控</title>
+<style>
+:root{--ink:#122b44;--muted:#516680;--blue:#204eb0;--paper:#f3f7fc;--green:#006954;--amber:#914606;--edge:#d8e2ef}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 "Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+button{color:inherit;cursor:pointer;background:none;border:0;border-radius:8px;font:inherit;line-height:1.35;padding:0;text-align:inherit}
+button:focus-visible,summary:focus-visible,a:focus-visible,h2:focus-visible{outline:3px solid #2567de;outline-offset:3px}
+button:disabled{opacity:.55;cursor:progress}button:hover{color:var(--blue)}
+h1,h2,h3,p{margin:0}svg{display:block;flex:none}
+.shell{width:min(1120px,93%);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--edge)}
+.bar,.brand,.controls,.title,.filters,.line,.meta,.state,.actions,.step,.pair,.source,.foot,.switch{display:flex;align-items:center}
+.bar,.title,.line,.pair,.foot{justify-content:space-between;gap:12px}
+.bar{min-height:70px}.brand{gap:10px;font-size:23px;font-weight:720;letter-spacing:-.7px}
+.source{font-size:13px;font-weight:600;letter-spacing:0;border-radius:6px;padding:3px 9px;color:var(--blue);background:#eaf1ff}
+.controls{gap:9px}
+.tool,.tab,.action{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;text-align:center;font-size:14px;font-weight:600;padding:7px 13px}
+.tool{background:white;border:1px solid #cdd9e7}
+.tool:hover,.action:hover,.tab:hover{background:#edf4ff;border-color:#94afd8}
+.title{padding:30px 0 23px}.title>div{min-width:0}
+h1{font-size:clamp(25px,3vw,33px);line-height:1.24;letter-spacing:-.025em}
+#summary{margin-top:7px;color:var(--muted);font-size:15px;overflow-wrap:anywhere}
+#reset{flex:none;color:var(--blue);background:transparent;border-color:transparent}
+#reset:hover{background:#e3edff}
+#issue{border-left:4px solid #b2472d;color:#782b12;padding:11px 14px;background:#fff0eb;margin-bottom:18px;font-size:15px}
+.workspace{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(355px,1fr);gap:22px;align-items:start}
+section,aside{min-width:0;background:#fff;border:1px solid var(--edge);border-radius:16px;box-shadow:0 6px 18px #213c5c05}
+.filters{max-height:180px;overflow:auto;gap:6px;padding:15px 20px;flex-wrap:wrap;border-bottom:1px solid var(--edge)}
+.tab{gap:9px;color:var(--muted);padding:8px 14px;min-height:36px;max-width:100%;overflow-wrap:anywhere}
+.tab[aria-pressed=true]{color:var(--blue);background:#e9f1ff}
+.tab span{font-size:13px;font-weight:600}
+.row{width:100%;padding:20px 21px;display:grid;grid-template-columns:42px minmax(0,1fr) 16px;gap:14px;align-items:center;border-radius:0;text-align:left;position:relative}
+.row+.row{border-top:1px solid #e4ebf3}.row:last-child{border-radius:0 0 15px 15px}
+.row:hover{background:#f5f9ff}
+.row[aria-pressed=true]{background:#edf4ff;box-shadow:inset 4px 0 var(--blue);color:var(--ink)}
+.row:focus-visible{outline-offset:-4px;z-index:1}
+.glyph,.node{display:grid;place-items:center;flex:none}
+.glyph{background:#eff3f9;border-radius:11px;width:42px;height:42px;color:#475f7b}
+.row[aria-pressed=true] .glyph{background:#d9e8ff;color:var(--blue)}
+.arrow{color:#7d91ab}.row[aria-pressed=true] .arrow{color:var(--blue)}
+.line{flex-wrap:wrap;gap:6px 10px}.line strong{font-size:17px;font-weight:650;overflow-wrap:anywhere}
+.meta{gap:9px;flex-wrap:wrap;margin-top:8px;color:var(--muted);font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.meta .model{font-weight:600;color:#2d4967}
+.meta time{font-size:13px}.meta .note{border-left:1px solid #c6d3e2;padding-left:10px}
+.state{display:inline-flex;gap:5px;border-radius:6px;font-size:13px;font-weight:650;padding:4px 8px;white-space:nowrap;color:#4b5c77;background:#edf1f7}
+.decision,.unknown{color:var(--amber);background:#ffefd6}.running{background:#e0ecff;color:#1547a4}
+.done,.ready{color:var(--green);background:#dcf6ec}.review{color:#68409a;background:#f0eafa}
+.failed{background:#fee6df;color:#963519}
+aside{padding:24px 25px;scroll-margin-top:15px;overflow-wrap:anywhere}
+.pair{flex-wrap:wrap;font-size:14px;color:var(--muted)}
+h2{font-size:clamp(20px,2vw,24px);line-height:1.45;letter-spacing:-.022em;margin:19px 0 0;text-wrap:pretty}
+aside p{color:#445e78;margin:10px 0 0;font-size:15px}
+.flow{background:#f4f7fc;border-radius:12px;padding:17px 18px;margin:20px 0 0}
+.step{font-size:15px;gap:11px;line-height:1.4;font-weight:620}
+.step small{font-size:13px;color:var(--muted);font-weight:500;display:block;margin-bottom:2px}
+.node{border:1px solid #c6d7ef;background:#fff;width:34px;height:34px;font-size:16px;font-weight:700;color:var(--blue);border-radius:10px}
+.step:last-child .node{color:var(--green);border-color:#b4d9d4}
+.link{display:flex;gap:15px;color:var(--muted);align-items:center;margin:5px 0 5px 9px;font-size:13px}
+.actions,.switch{flex-wrap:wrap;gap:9px;margin-top:20px}
+.action{flex:1 1 auto;padding:10px 12px;border:1px solid #c6d6ee;min-height:43px;background:#fff;color:var(--blue);font-size:15px}
+.primary,.action[aria-pressed=true]{color:white;border-color:var(--blue);background:var(--blue)}
+.primary:hover,.action[aria-pressed=true]:hover{color:white;background:#163e94}
+.switch .action{font-size:14px;padding:8px;min-height:36px}
+.costs{background:#f0f7f6;color:#0a5b4b;padding:12px 15px;border-radius:9px;margin-top:14px;font-size:14px}
+.costs div{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;padding:4px 0}
+details{border-top:1px solid var(--edge);padding-top:15px;margin-top:22px;color:var(--muted);font-size:14px}
+summary{cursor:pointer;color:#395471;font-weight:600}
+.log{margin:13px 0 0;padding-left:15px;border-left:2px solid #c8d7e9}
+.log p{margin:3px 0;color:var(--ink);font-size:14px}
+.log b{color:var(--amber);font-size:13px}
+.foot{padding:19px 0 28px;color:var(--muted);font-size:13px;flex-wrap:wrap}
+.foot button{color:var(--blue);font-weight:600;display:flex;align-items:center;gap:6px;min-height:32px}
+.foot button:hover{text-decoration:underline}
+[hidden]{display:none!important}
+@media(min-width:901px){
+  #rows{max-height:min(65vh,710px);min-height:0;overflow-y:auto;border-radius:0 0 15px 15px}
+}
+@media(max-width:1050px){
+  .workspace{gap:15px}.row{padding:17px 14px;gap:9px}.filters{padding:13px}.tab{padding:8px 10px}
+  aside{padding:20px}.meta{gap:5px 8px}.glyph{width:38px;height:38px}
+}
+@media(max-width:900px){
+  .workspace{grid-template-columns:1fr}.shell{width:min(94%,710px)}.bar{min-height:62px}
+  .title{padding:21px 0 17px}.row{padding:15px 19px;gap:12px}.flow{margin-top:16px}
+  #rows{max-height:62vh;overflow-y:auto;border-radius:0 0 15px 15px}
+  .foot{gap:5px}.actions{margin-top:15px}
+}
+@media(max-width:600px){
+  .brand{font-size:19px;gap:6px}.brand svg{width:26px;height:26px}.source{font-size:11px;padding:3px 6px}
+  .tool{padding:7px 9px;font-size:13px;gap:4px}.controls{gap:6px}
+  .title{gap:3px;align-items:flex-start}#summary{font-size:13px;margin-top:6px}
+  .filters{padding:10px 9px;gap:4px}.tab{padding:7px 9px;gap:6px;font-size:14px;min-height:34px}
+  .row{grid-template-columns:1fr;gap:0;padding:14px 15px}.glyph,.arrow{display:none}
+  .line strong{font-size:16px}.state{font-size:12px;padding:3px 6px}.meta{font-size:13px;gap:4px 7px;margin-top:6px}
+  .meta .note{padding-left:7px}.meta time{font-size:12px}
+  aside{padding:18px}h2{margin-top:12px}.flow{padding:14px}.foot{padding-top:15px}
+  #reset{padding:4px 2px;min-height:31px}
+}
+@media(max-width:420px){#open svg,#reset svg{display:none}.brand{letter-spacing:-.4px}.tab{padding:6px}.controls .tool{padding:6px}.bar{min-height:56px}}
+@media(max-width:370px){.brand svg{display:none}h1{font-size:22px}.source{font-size:10px}.tab{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="shell bar">
+  <div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#204eb0"/><path d="M9 24V9H23M9 16.5h8l6 6" fill="none" stroke="white" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="22.5" r="3" fill="#7be5cf"/></svg>FlowKit<span class="source" id="source"></span></div>
+  <div class="controls">
+    <input type="file" id="file" accept=".jsonl,.ndjson" hidden>
+    <button class="tool" id="open"></button>
+    <button class="tool" id="lang">English</button>
+  </div>
+</div></header>
+<main class="shell">
+  <div class="title">
+    <div><h1></h1><p id="summary" aria-live="polite"></p></div>
+    <button class="tool" id="reset"></button>
+  </div>
+  <p id="issue" role="alert" hidden></p>
+  <div class="workspace">
+    <section>
+      <div class="filters" id="filters" role="group"></div>
+      <div id="rows"></div>
+    </section>
+    <aside id="detail"></aside>
+  </div>
+  <div class="foot"><span id="scope"></span><button id="save"></button></div>
+  <noscript>需要启用 JavaScript 才能查看任务。Enable JavaScript to view tasks.</noscript>
+</main>
+<script type="module">
+// BEGIN SHARED SOURCE
+// Observe one trusted project. No model calls, writes or scheduling.
+const states = ["running", "decision", "waiting", "review", "paused", "done", "failed", "unknown"];
+
+function label(value, limit = 100) {
+  if (typeof value !== "string" || !value || value !== value.trim() || value.length > limit ||
+      /[\u0000-\u001f\u007f-\u009f\u2028\u2029\u202a-\u202e\u2066-\u2069]/u.test(value)) {
+    throw new TypeError("Invalid text field.");
+  }
+  return value;
+}
+
+function normalize(input, project) {
+  const { task, title, run, seq, model, state, at, note, after } = input;
+  if (input.project !== project) throw new Error("Project mismatch.");
+  if (![run, seq].every(n => Number.isSafeInteger(n) && n > 0)) throw new TypeError("Invalid run or sequence.");
+  if (!states.includes(state)) throw new TypeError("Invalid task state.");
+  if (typeof at !== "string" || !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(at) ||
+      !Number.isFinite(Date.parse(at)) || new Date(at).toISOString() !== at.slice(0, -1) + ".000Z") {
+    throw new TypeError("Expected a UTC timestamp with second precision.");
+  }
+  if (state === "waiting") {
+    if (label(after) === task) throw new Error("A task cannot wait for itself.");
+  } else if (after !== undefined) {
+    throw new Error("Only a waiting task can name a prerequisite.");
+  }
+  return { project, task: label(task), title: label(title, 200), run, seq, model: label(model),
+    state, at, note: label(note, 500), ...(after === undefined ? {} : { after }) };
+}
+
+export function createMonitor(project) {
+  label(project);
+  const tasks = new Map();
+
+  function observe(input) {
+    const event = normalize(input, project);
+    const { task, model, run, seq } = event;
+    const entry = tasks.get(task) ?? { models: new Map(), events: new Map() };
+    if (entry.models.has(run) && entry.models.get(run) !== model) {
+      throw new Error("A model change requires a new run.");
+    }
+
+    const key = run + "/" + seq;
+    const seen = entry.events.get(key);
+    if (seen) {
+      if (JSON.stringify(seen.event) !== JSON.stringify(event)) throw new Error("Conflicting event.");
+      return false;
+    }
+
+    // The host assigns the run and sequence. A delayed reply may have a later clock time.
+    const prev = entry.current;
+    const applied = !prev || run > prev.run || (run === prev.run && seq > prev.seq);
+    entry.models.set(run, model);
+    entry.events.set(key, { event, applied });
+    if (applied) {
+      entry.current = event;
+      if (event.state !== "unknown") entry.progress = event;
+      else if (run !== prev?.run) entry.progress = undefined;
+    }
+    tasks.set(task, entry);
+    return applied;
+  }
+
+  function snapshot() {
+    const rows = new Map();
+    for (const [id, { current, progress }] of tasks) {
+      rows.set(id, { ...current, progressAt: progress?.at ?? null, progress: progress?.note ?? null, unblocks: [] });
+    }
+    for (const row of rows.values()) {
+      if (row.state !== "waiting") continue;
+      const upstream = rows.get(row.after);
+      // A satisfied dependency allows a start. Only a source event can confirm that work started.
+      if (upstream?.state === "done") row.state = "ready";
+      else if (upstream) upstream.unblocks.push(row.task);
+    }
+    return [...rows.values()];
+  }
+
+  function history(task) {
+    const events = tasks.get(task)?.events;
+    return events ? [...events.values()].map(({ event, applied }) => ({ ...event, applied })) : [];
+  }
+
+  return { observe, snapshot, history };
+}
+
+export function stateLabel(state, zh) {
+  const labels = {
+    decision: ["Needs input", "等我确认"], running: ["In progress", "进行中"],
+    waiting: ["Blocked", "等待前置任务"], ready: ["Ready", "可继续"],
+    review: ["Needs review", "待验收"], paused: ["Paused", "已暂停"],
+    done: ["Complete", "已完成"], failed: ["Failed", "执行失败"], unknown: ["Check status", "待核实"]
+  };
+  return labels[state][zh ? 1 : 0];
+}
+
+// Fictional monthly quotes, in whole yuan. Only the inputs change between comparisons.
+export function compareCosts(basis, users, billing = "seat") {
+  if (!["gross", "net"].includes(basis) || !Number.isSafeInteger(users) || users < 1 || users > 10000) {
+    throw new TypeError("Pick a quoted price and a team size.");
+  }
+  if (billing !== "seat") return null;
+  const quotes = [
+    { gross: 100, net: 90, minimum: 10 },
+    { gross: 120, net: 108, minimum: 1 }
+  ];
+  return quotes.map(quote => {
+    const seats = Math.max(users, quote.minimum);
+    return { seats, price: quote[basis], annual: seats * quote[basis] * 12 };
+  });
+}
+
+// Rebuild from chosen actions so changing languages preserves the same observations.
+export function exampleEvents(zh, actions = []) {
+  const events = [];
+  const text = (cn, en) => zh ? cn : en;
+  const titles = {
+    tax: text("选择含税价或未税价", "Choose a price basis"),
+    fix: text("修复导入错误", "Fix an import error"),
+    fees: text("比较供应商年费", "Compare annual costs"),
+    notes: text("整理会议纪要", "Prepare meeting notes")
+  };
+  const a = text("模型甲", "Model A"), b = text("模型乙", "Model B");
+  const counts = new Map();
+  function add(minute, task, model, state, note, run = 1, after) {
+    const key = task + "/" + run;
+    const seq = (counts.get(key) ?? 0) + 1;
+    counts.set(key, seq);
+    const at = new Date(Date.UTC(2026, 5, 1, 10, minute)).toISOString().replace(".000", "");
+    events.push({ project: "sample", task, title: titles[task], model, run, seq, state, at, note,
+      ...(after ? { after } : {}) });
+  }
+  add(4, "fix", a, "running", text("正在排查导入失败的原因", "Investigating failed imports"));
+  add(8, "tax", a, "decision", text("已列出含税价和未税价", "Both price options are available"));
+  add(10, "fees", b, "waiting", text("已收齐两家供应商的报价", "Both vendors sent their quotes"), 1, "tax");
+  add(12, "notes", b, "done", text("纪要已保存并通过核对", "Notes saved and checked"));
+  add(14, "fix", a, "running", text("已重现错误，正在修改代码", "Reproduced the error and started editing"));
+
+  let run = 1, basis, minute = 14;
+  for (const action of actions) {
+    ++minute;
+    const fix = (state, note) => add(minute, "fix", run === 1 ? a : b, state, note, run);
+    switch (action) {
+      case "gross":
+      case "net":
+        basis = action;
+        add(minute, "tax", a, "done", basis === "gross" ?
+          text("已确认按含税价比较", "Use tax-inclusive prices") :
+          text("已确认按未税价比较", "Use pre-tax prices"));
+        break;
+      case "calculate": {
+        const [one, two] = compareCosts(basis, 8);
+        const amounts = [one.annual, two.annual].map(n => n.toLocaleString("en-US"));
+        add(minute, "fees", b, "review", text("年费分别为 " + amounts.join(" 元和 ") + " 元",
+          "Annual costs of ¥" + amounts.join(" and ¥")));
+        break;
+      }
+      case "pause": fix("paused", text("已暂停修改，保留当前进度", "Edits paused at the current step")); break;
+      case "resume": fix("running", text("已恢复修改代码", "Resumed editing")); break;
+      case "handoff":
+        run = 2;
+        fix("running", text("模型乙已接手，正在重跑测试", "Model B took over and is rerunning tests"));
+        break;
+      case "late":
+        add(minute, "fix", a, "review", text("模型甲提交了旧版补丁", "Model A submitted its earlier patch"));
+        break;
+      case "lost": fix("unknown", text("这次检查未收到进度更新", "No response on the latest check")); break;
+      case "restore": fix("review", text("已重新收到测试结果，等待验收", "Test results received, awaiting review")); break;
+      default: throw new Error("Unknown example action.");
+    }
+  }
+  return events;
+}
+// END SHARED SOURCE
+
+const $ = id => document.getElementById(id);
+let zh = location.hash === "#zh" || (location.hash !== "#en" && !navigator.language.startsWith("en"));
+const t = (cn, en) => zh ? cn : en;
+const clock = at => at.slice(11, 16);
+const stamp = at => imported ? at.slice(0, 10) + " " + at.slice(11, 19) + " UTC" : clock(at);
+const paths = {
+  reset: "M3 11a9 9 0 1 1 2.5 7.3M3 4v7h7",
+  folder: "M3 18V5h6l2 3h10v10H3Z M3 18l3-7h16l-3 7",
+  save: "M12 3v12m-5-5 5 5 5-5 M4 16v5h16v-5",
+  arrow: "m9 6 6 6-6 6", down: "M12 2v20m-5-5 5 5 5-5",
+  tax: "M4 4h16v12H9l-5 5V4Z M8 8h8m-8 4h5",
+  fix: "m7 6-6 6 6 6m10-12 6 6-6 6m-4-14-2 16",
+  fees: "M3 20h18M6 16v-5m6 5V4m6 12V8",
+  notes: "M5 3h10l4 4v14H5Z M14 3v5h5M9 12h6m-6 4h4",
+  decision: "M12 3a9 9 0 1 0 .01 0M12 7v6m0 3v.1",
+  running: "M12 3a9 9 0 1 1-9 9M6 6l.1-.1",
+  waiting: "M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2",
+  ready: "m6 4 14 8-14 8Z", review: "M4 3h16v18H4Z M8 12l3 3 5-6",
+  paused: "M8 5v14m8-14v14", done: "M12 3a9 9 0 1 0 .01 0M8 12l3 3 5-6",
+  failed: "M12 3a9 9 0 1 0 .01 0M9 9l6 6m0-6-6 6",
+  unknown: "M12 3a9 9 0 1 0 .01 0M9 9c0-4 6-4 6 0 0 2-3 2-3 4m0 3v.1"
+};
+function icon(name, size = 17) {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  const path = document.createElementNS(ns, "path");
+  path.setAttribute("d", paths[name]);
+  for (const [k,v] of Object.entries({ viewBox:"0 0 24 24", fill:"none", stroke:"currentColor",
+    "stroke-linecap":"round", "stroke-linejoin":"round", "stroke-width":size < 16 ? 2.5 : 1.8,
+    width:size, height:size, "aria-hidden":"true" })) svg.setAttribute(k, v);
+  svg.append(path);
+  return svg;
+}
+function el(tag, cls, ...children) {
+  const element = document.createElement(tag);
+  if (cls) element.className = cls;
+  element.append(...children);
+  return element;
+}
+function button(title, fn, cls = "action", active) {
+  const b = el("button", cls, title);
+  b.onclick = fn;
+  if (active !== undefined) b.setAttribute("aria-pressed", active);
+  return b;
+}
+function badge(state) {
+  return el("span", "state " + state, icon(state, 14), stateLabel(state, zh));
+}
+
+let actions = [], imported = null, selected = "tax", filter = null, trial = 8;
+let rows, monitor;
+const current = id => rows.find(row => row.task === id);
+const first = list => list.find(row => row.state === "decision") ?? list[0];
+function select(id) {
+  selected = id;
+  if (filter && current(id).model !== filter) filter = null;
+  render();
+  const heading = $("detail").querySelector("h2");
+  heading.focus({ preventScroll:true });
+  if (matchMedia("(max-width:900px)").matches) $("detail").scrollIntoView({ block:"start" });
+}
+function apply(action) {
+  actions.push(action);
+  filter = null;
+  select(["gross","net","calculate"].includes(action) ? "fees" : "fix");
+}
+
+function drawRows() {
+  const filters = $("filters"), list = $("rows");
+  filters.replaceChildren();
+  filters.setAttribute("aria-label", t("按模型筛选", "Filter by model"));
+  list.replaceChildren();
+  for (const name of [null, ...new Set(rows.map(row => row.model))]) {
+    const visible = rows.filter(row => !name || row.model === name);
+    const tab = button(name ?? t("全部任务", "All tasks"), () => {
+      filter = name;
+      if (!visible.some(row => row.task === selected)) selected = first(visible).task;
+      render();
+      filters.querySelector("[aria-pressed=true]").focus({ preventScroll:true });
+      list.scrollTop = 0;
+    }, "tab", filter === name);
+    tab.append(el("span", "", String(visible.length)));
+    filters.append(tab);
+  }
+  for (const row of rows) {
+    if (filter && row.model !== filter) continue;
+    const glyph = el("span", "glyph", icon(imported ? "notes" : row.task, 22));
+    const time = el("time", "", clock(row.at));
+    time.dateTime = row.at;
+    time.title = stamp(row.at);
+    const content = el("span", "",
+      el("span", "line", el("strong", "", row.title), badge(row.state)),
+      el("span", "meta", el("span", "model", imported ? row.model + " · " + row.task : row.model), time, el("span", "note", row.note)));
+    const b = button(glyph, () => select(row.task), "row", row.task === selected);
+    b.append(content, el("span", "arrow", icon("arrow", 16)));
+    list.append(b);
+  }
+}
+
+function relation(from, to, caption) {
+  function step(id, letter) {
+    const row = current(id);
+    return el("div", "step", el("span", "node", letter), el("div", "", el("small", "", row.model), row.title));
+  }
+  return el("div", "flow", step(from, t("甲","A")), el("div", "link", icon("down", 16), caption), step(to, t("乙","B")));
+}
+function showPrices(box) {
+  const basis = actions.find(action => action === "net" || action === "gross");
+  const amounts = compareCosts(basis, trial === "usage" ? 8 : trial, trial === "usage" ? "usage" : "seat");
+  const group = el("div", "switch");
+  for (const [key, name] of [[8,t("8 人","8 people")],[12,t("12 人","12 people")],["usage",t("按量计费","Usage pricing")]]) {
+    group.append(button(name, () => {
+      trial = key;
+      drawDetail();
+      $("detail").querySelector(".switch [aria-pressed=true]").focus({preventScroll:true});
+    }, "action", trial === key));
+  }
+  box.append(el("p", "", t("算年费前，先看最低购买量。第一家要求至少买 10 席，第二家按实际人数计费。", "Check the minimum first. Vendor 1 charges for at least ten seats. Vendor 2 bills for the actual team size.")), group);
+  const output = el("div", "costs");
+  output.setAttribute("aria-live","polite");
+  if (amounts) {
+    const basisName = basis === "gross" ? t("含税","including tax") : t("未税","before tax");
+    output.append(el("b", "", t(trial + " 人的年费试算 · " + basisName, "Estimate for " + trial + " · " + basisName)));
+    amounts.forEach(({ seats, price, annual }, i) => {
+      output.append(el("div", "", t("供应商" + (i ? "二" : "一"), "Vendor " + (i+1)),
+        el("span","", seats + " × " + price + " × 12 = ¥" + annual.toLocaleString("en-US"))));
+    });
+    const difference = amounts[0].annual - amounts[1].annual;
+    const saved = Math.abs(difference).toLocaleString("en-US");
+    const winner = difference > 0 ? t("第二家","2") : t("第一家","1");
+    output.append(el("b", "", t("选" + winner + "，每年少付 " + saved + " 元。", "Vendor " + winner + " saves you ¥" + saved + " a year.")));
+  } else {
+    output.append(t("已停用按席位核价的方法。需要用量和单价才能重新估算。", "Seat pricing no longer applies. Get usage and unit rates before estimating."));
+  }
+  box.append(output, el("p", "", t("试算不改变原来 8 人的报价记录。", "The original eight-person quote stays unchanged.")));
+}
+
+function drawDetail() {
+  const row = current(selected);
+  const box = $("detail");
+  const heading = el("h2", "", row.title);
+  heading.tabIndex = -1;
+  box.replaceChildren(el("div", "pair", badge(row.state), row.model + " · " + stamp(row.at)), heading);
+  const p = (cn, en) => box.append(el("p","",t(cn,en)));
+  const controls = el("div", "actions");
+  const add = (title, fn) => controls.append(button(title, fn, controls.childElementCount ? "action" : "action primary"));
+  const act = (key, cn, en) => add(t(cn,en), () => apply(key));
+
+  if (imported) {
+    box.append(el("p", "", row.task + " · " + row.note));
+    if (row.after) {
+      const depends = current(row.after);
+      if (depends) add(t("查看前置任务 · ","Prerequisite · ") + depends.title, () => select(row.after));
+      else p("记录中缺少前置任务 " + row.after, "Missing prerequisite " + row.after);
+    }
+    for (const id of row.unblocks) add(t("受影响 · ","Blocked · ") + current(id).title, () => select(id));
+    if (row.state === "ready") p("前置任务已完成，仍需等待开始执行的消息。","Prerequisite met. Waiting for a start event.");
+  } else if (selected === "tax") {
+    if (row.state === "decision") {
+      heading.textContent = t("比较年费时，要算上税费吗？", "Should the comparison include tax?");
+      box.append(relation("tax","fees",t("确认后可继续","Your answer unblocks")));
+      act("gross","按含税价比较","Include tax");
+      act("net","按未税价比较","Exclude tax");
+    } else {
+      heading.textContent = row.note;
+      box.append(relation("tax","fees",t("已确认比较方式","Decision recorded")));
+      add(t("查看年费任务","View the comparison"), () => select("fees"));
+    }
+  } else if (selected === "fees") {
+    if (row.state === "waiting") {
+      p("两份报价已经收齐。模型甲还在等你决定用含税价还是未税价来比较。", "Both quotes are in. Model A is waiting for you to choose the same tax basis for both.");
+      add(t("去确认报价","Choose a price basis"), () => select("tax"));
+    } else if (row.state === "ready") {
+      heading.textContent = current("tax").note;
+      p("模型乙现在可以核算 8 人的年费。两个报价的最低购买量不同。", "Model B can now compare the cost for eight people. The two quotes have different seat minimums.");
+      act("calculate","计算两家年费","Calculate annual costs");
+    } else {
+      heading.textContent = t("换一组条件，再试这套核价方法", "Try the same rule with different inputs");
+      showPrices(box);
+    }
+  } else if (selected === "fix") {
+    if (row.state === "paused") {
+      p("这项任务已暂停，其他任务的进度不受影响。","Only this task is paused. The others keep their own progress.");
+      act("resume","继续修复","Resume the fix");
+    } else if (row.state === "unknown") {
+      p("暂时没收到模型乙的更新，当前状态需要核实。","Model B did not respond to the last check.");
+      act("restore","接收新进展","Receive next update");
+    } else if (row.state === "review") {
+      p("模型乙提交了测试结果。仍需核对修复效果。","Model B returned test results. The fix still needs review.");
+    } else if (row.run === 1) {
+      p("模型甲正在修改代码。可以单独暂停这项任务，也可以交给模型乙继续。","Model A is editing the code. Pause only this task or hand it to Model B.");
+      act("handoff","转交模型乙","Hand off to Model B");
+      act("pause","暂停修复","Pause the fix");
+    } else if (!actions.includes("late")) {
+      p("模型乙已接手，正在重跑测试。如果模型甲现在才发回旧版补丁，会发生什么？","Model B is rerunning tests. What happens if Model A sends an earlier patch now?");
+      act("late","接收模型甲的迟到回复","Receive Model A’s late reply");
+    } else {
+      p("旧版补丁已存档。模型乙仍在重跑测试。","The earlier patch is in the history. Model B is still rerunning tests.");
+      act("lost","模拟更新中断","Simulate a missed update");
+    }
+  } else {
+    p("纪要已经核对完毕。报价和代码的进度变化都不会影响这项结果。","The notes have been checked. Pricing decisions and code changes do not affect them.");
+  }
+  if (row.state === "unknown" && row.progressAt) {
+    box.append(el("div", "costs", t("上次进展 · ","Last progress · ") + stamp(row.progressAt), el("div", "", row.progress)));
+  }
+  if (controls.childElementCount) box.append(controls);
+  const entries = monitor.history(selected).reverse();
+  const log = el("details", "", el("summary", "", t("任务记录","Task history") + " · " + entries.length));
+  log.open = !entries[0].applied || row.state === "unknown";
+  for (const e of entries) {
+    const line = el("div","log",stamp(e.at) + " · " + e.model + " · " + stateLabel(e.state, zh));
+    if (!e.applied) line.append(el("b","",t(" · 迟到，仅留档"," · Late, history only")));
+    line.append(el("p", "", e.note));
+    log.append(line);
+  }
+  box.append(log);
+}
+
+function collect(events) {
+  const view = createMonitor(events[0].project);
+  for (const event of events) view.observe(event);
+  return view;
+}
+function render() {
+  monitor = imported ?? collect(exampleEvents(zh, actions));
+  rows = monitor.snapshot();
+  if (!imported) {
+    const order = ["tax","fix","fees","notes"];
+    rows.sort((a,b) => order.indexOf(a.task) - order.indexOf(b.task));
+  }
+  selected ??= first(rows).task;
+  document.documentElement.lang = zh ? "zh-CN" : "en";
+  const title = t("跨模型任务监控", "Tasks across models");
+  document.title = "FlowKit · " + title;
+  document.querySelector("h1").textContent = title;
+  $("source").textContent = imported ? t("本地快照","Snapshot") : t("离线示例","Offline demo");
+  $("lang").textContent = t("English","简体中文");
+  $("open").replaceChildren(icon("folder"), t("打开记录","Open log"));
+  $("open").title = t("选择单个项目的 JSONL 文件，最多 2 MB、2,000 行","Choose one project’s JSONL file, up to 2 MB and 2,000 lines");
+  $("reset").replaceChildren(icon("reset"), imported ? t("返回示例","Back to demo") : t("重置示例","Reset demo"));
+  const count = new Set(rows.map(row => row.model)).size;
+  const waiting = rows.filter(row => row.state === "decision").length;
+  $("summary").textContent = (imported ? rows[0].project + "  ·  " : "") +
+    t(count + " 个模型，" + rows.length + " 项任务" + (waiting ? "，" + waiting + " 项等我确认" : "，暂无待确认事项"),
+      count + (count === 1 ? " model" : " models") + "  ·  " + rows.length + (rows.length === 1 ? " task" : " tasks") + "  ·  " + waiting + " awaiting input");
+  $("scope").textContent = imported
+    ? t("仅显示所选文件中的记录。重新打开文件可查看更新。","Read-only snapshot. Reopen the file to see updates.")
+    : t("示例使用虚构数据。所有操作都在本地完成，不调用模型。","Synthetic data. All actions run locally without model calls.");
+  $("save").hidden = !!imported;
+  $("save").replaceChildren(icon("save",15),t("导出示例记录","Export sample log"));
+  $("issue").hidden = true;
+  drawRows();
+  drawDetail();
+}
+
+$("lang").onclick = () => {
+  const index = [...new Set(rows.map(row => row.model))].indexOf(filter);
+  zh = !zh;
+  if (!imported && index >= 0) filter = zh ? (index ? "模型乙" : "模型甲") : (index ? "Model B" : "Model A");
+  render();
+};
+function reset(source) {
+  imported = source;
+  selected = filter = null;
+  actions = [];
+  trial = 8;
+  render();
+  $("rows").scrollTop = 0;
+}
+$("reset").onclick = () => reset(null);
+$("open").onclick = () => $("file").click();
+$("file").onchange = async () => {
+  const file = $("file").files[0];
+  if (!file) return;
+  $("open").disabled = true;
+  let line = 0;
+  try {
+    if (file.size > 2_000_000) throw new RangeError();
+    const text = new TextDecoder("utf-8", {fatal:true}).decode(await file.arrayBuffer());
+    let view;
+    for (const record of text.split(/\r?\n/)) {
+      ++line;
+      if (!record.trim()) continue;
+      if (line > 2000) throw new RangeError();
+      const event = JSON.parse(record);
+      view ??= createMonitor(event.project);
+      view.observe(event);
+    }
+    if (!view) throw new Error();
+    reset(view);
+  } catch (error) {
+    $("issue").textContent = error instanceof RangeError ?
+      t("请选择不超过 2 MB、2,000 行的记录文件。","Choose a log of at most 2 MB and 2,000 lines.") :
+      t("无法打开记录。请选择单个项目的 UTF-8 JSONL 文件，检查第 " + (line || 1) + " 行。",
+        "Could not open log. Use UTF-8 JSONL from one project and check line " + (line || 1) + ".");
+    $("issue").hidden = false;
+  } finally {
+    $("file").value = "";
+    $("open").disabled = false;
+  }
+};
+$("save").onclick = () => {
+  const content = exampleEvents(zh, actions).map(e => JSON.stringify(e)).join("\n") + "\n";
+  const anchor = el("a");
+  anchor.href = URL.createObjectURL(new Blob([content], { type:"application/x-ndjson" }));
+  anchor.download = "flowkit-sample.jsonl";
+  anchor.click();
+  setTimeout(() => URL.revokeObjectURL(anchor.href), 1000);
+};
+render();
+</script>
+</body>
+</html>

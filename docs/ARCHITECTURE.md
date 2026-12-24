@@ -134,9 +134,9 @@ This separation lets an effective check survive a change of model or tool. One a
 
 ### Tracking tasks across models
 
-**Each task has its own progress.** One model may work on several tasks in separate sessions. One task may also pass through several models. The proposed overview keeps one row per task with its handoff history. A busy model tells you little about which of its tasks needs attention.
+**Each task has its own progress.** One model may work on several tasks in separate sessions. One task may also pass through several models. The overview keeps one row per task with its handoff history. A busy model tells you little about which of its tasks needs attention.
 
-This design example uses two models with two tasks each. The tasks and times are illustrative.
+The [offline example](../examples/monitor/README.md#english) uses two models with two tasks each. The tasks and times are illustrative.
 
 | Task | Current model | Status | Last confirmed progress | Next step |
 | --- | --- | --- | --- | --- |
@@ -146,6 +146,12 @@ This design example uses two models with two tasks each. The tasks and times are
 | Prepare meeting notes | B | Complete | 10:12 Saved and checked the notes | Read the final document |
 
 **The tax decision is worth making first.** Model A is still editing code, but another task on the same model needs my answer. That answer also unblocks the cost comparison on model B. Neither independent task needs to wait.
+
+Choose **Include tax** on the [interactive page](demo/monitor.html). The comparison moves to **Ready**. Select **Calculate annual costs** to produce a result awaiting review. Vendor 2 costs less for eight people. Vendor 1 costs less for twelve. Switching to usage pricing rules out the seat formula.
+
+The [monitor](../examples/monitor/monitor.mjs) accepts observations for one project. Each task keeps a stable ID. A retry or handoff starts a higher run number, and sequence numbers order updates within each run. Late events stay in history. If the host reports a missed observation, the page distinguishes the latest check from the last progress.
+
+The design extends these principles to a workbench connected to model providers.
 
 - **Keep simultaneous runs separate.** Associate each update with its task and current run. A late reply from a previous model stays in the history without replacing newer progress.
 - **Show the last confirmed progress.** Track when the task was last checked separately from when it last advanced. If updates stop, show that status needs confirmation alongside the last reliable observation.
@@ -159,17 +165,19 @@ This design example uses two models with two tasks each. The tasks and times are
 | Runnable component | What it demonstrates | What the caller supplies |
 | --- | --- | --- |
 | [Method reuse](../examples/reuse/method.mjs) · [Test](../test/method.test.mjs) | Keep an action sequence, replay it on another task and stop when a condition changes. | Action selection, review, execution logic and checks |
+| [Cross-model task monitor](../examples/monitor/README.md#english) · [Test](../test/monitor.test.mjs) | Read progress events, track dependencies and handoffs, and retain progress across missed updates. Inspect a local snapshot offline. | Provider integration, authorization, observations, execution and acceptance decisions |
 | [Project files](../examples/project-files/project-files.mjs) · [Test](../test/project-files.test.mjs) | Create a single project share, prefer local files and honor a specific source. | Bind the task's folder and project. Verify explicit requests and permission for external sources. |
 | [Work ledger](../src/work-ledger.mjs) · [Integration guide](LEDGER.md) | Save steps and reasons, match named assets and explicit inputs within one project, and retain provenance. | Task history, dependency versions and verification decisions |
 | [Delivery verification](DELIVERY.md) · [Specification](SPEC.md) | Check declared files and block dependent steps when required checks do not pass. | Acceptance criteria and business judgment |
 
 ```sh
 node examples/reuse/method.mjs
+node examples/monitor/demo.mjs
 node examples/reuse/demo.mjs
 node examples/project-files/demo.mjs
 node examples/delivery/demo.mjs --compare
 ```
 
-Use the ledger in a trusted local directory with one writer at a time. Semantic search within a project, automatic skill extraction, analysis of patterns across tasks, cross-platform transfer, live monitoring across models and full multi-agent scheduling are design goals. Reusing a method with an existing model requires no new foundation model training.
+Use the ledger in a trusted local directory with one writer at a time. Semantic search within a project, automatic skill extraction, analysis of patterns across tasks, cross-platform transfer, direct connections to model sessions and full multi-agent scheduling are design goals. Reusing a method with an existing model requires no new foundation model training.
 
 [Roadmap](ROADMAP.md) · [Data boundaries](../SECURITY.md) · [Contact](../README.md#contact)

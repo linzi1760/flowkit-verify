@@ -8,7 +8,7 @@
 
 - For a one-off research task, a file or ongoing context in a project, start with the features in the agent you already use.
 - When inputs, rules or deliverable versions change between runs, FlowKit's ledger helps you decide **what to keep, what to recalculate and what to review**.
-- When several models each handle multiple tasks, the [four-task overview](ARCHITECTURE.md#tracking-tasks-across-models) shows how to spot a decision you need to make and what it would unblock. Live monitoring across models is still a design goal.
+- When several models each handle multiple tasks, the [monitor example](../examples/monitor/README.md#english) shows which decision would unblock another task. The CLI accepts host events as they arrive. Direct connections to providers require adapters and permission.
 - If you change tools, you can still inspect the local JSON records and rerun the examples with Node.js. Connecting a different platform requires an adapter and appropriate permissions.
 
 ## What existing products offer

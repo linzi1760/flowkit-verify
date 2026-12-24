@@ -1,5 +1,11 @@
 # Demo Assets / 演示素材
 
+## Tasks across models / 跨模型任务监控
+
+[Download the HTML file](monitor.html) to try four synthetic tasks on two models. Resolve a decision, compare annual costs and hand off a code fix. The page can also display a read-only snapshot of a local JSONL file you select. [Instructions and event format](../../examples/monitor/README.md#english)
+
+下载[离线页面](monitor.html)后用浏览器打开。两个模型各有两项任务。确认报价后对比不同人数的年费，再试着把修复任务交给另一个模型。页面也能读取你选择的本地 JSONL 文件，显示只读快照。[操作说明和记录格式](../../examples/monitor/README.md#简体中文)
+
 ## Project files / 项目共享文件
 
 [Download the offline demo](project-files.html) and open it in a browser. Compare the five requests to see when the local copy wins, when the project share is used and when lookup stops. The replay uses synthetic results from `node examples/project-files/demo.mjs --json`. It never reads the files on your device.
