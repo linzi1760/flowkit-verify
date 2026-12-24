@@ -5,7 +5,7 @@
 FlowKit is a multi-agent architecture built on general-purpose language models. It aims to help you manage parallel tasks and reuse what you learn on the next project.
 
 - **Build reusable skills.** Turn a process that took several attempts into a method, skill or workflow with clear conditions and checks.
-- **Track tasks across models.** See which tasks are moving, which need your input and what your answer would unblock, even when each model handles several tasks. [See four tasks in action](#two-models-four-tasks).
+- **Track tasks across models.** See which tasks are moving, which need your input and what your answer would unblock, even when each model handles several tasks. [See six tasks in action](#six-tasks-in-parallel).
 - **Reuse past work.** Organize documents, code, proposals and data by project. Surface relevant work within the current project when a task starts.
 - **Share assets within a project.** Look in the current folder first, then the project's shared folder. Using another project's files requires an explicit request and permission.
 - **Learn from experience.** Revisit what you did, how you did it, where you got stuck and why you made each decision. Look for patterns that can inform the next one.
@@ -25,15 +25,19 @@ I started FlowKit because I wanted an agent that was easier to work with and del
 
 What matters most to me is what happens next. If I spend three days working out a reliable method with AI, I want to use it again. That means keeping the steps that mattered, the decisions behind them and the results of our checks.
 
-### Two models, four tasks
+### Six tasks in parallel
 
-Model A is editing code in one conversation. In another, it needs me to decide whether to include tax in a price comparison. Model B has finished the meeting notes, but the cost comparison depends on my answer. **I can see at a glance which decision to make first.**
+Imagine choosing software for a team. Codex, Gemini and Grok each have two tasks. Two need my attention. Codex has test results for me to review. Grok wants to know whether the comparison should include tax.
 
-[![Offline example. Model A needs a decision that blocks the cost comparison on Model B. The code fix and meeting notes each have their own status.](docs/demo/monitor-en.png)](docs/demo/monitor.html)
+**I'd answer Grok first.** Gemini needs that decision to compare annual costs. Grok can keep checking renewal terms in the meantime.
 
-[**View the offline example**](docs/demo/monitor.html). Use the download icon on the GitHub file page and open the HTML in a browser. It uses synthetic data and needs no installation or account.
+[![FlowKit task monitor. Codex, Gemini and Grok have two tasks each. The detail panel shows how a pricing decision in Grok affects the comparison in Gemini.](docs/demo/monitor-en.png)](docs/demo/monitor.html)
 
-Choose **Include tax** and **Calculate annual costs**. For eight people, Vendor 2 saves ¥480 a year. Switch to twelve and Vendor 1 saves ¥2,880. Vendor 1 has a ten-seat minimum, while Vendor 2 charges by actual headcount. **The reusable step is to check the minimum before calculating annual costs.** If the vendor switches to usage pricing, the seat rule no longer applies.
+[**Try the task monitor**](docs/demo/monitor.html). Download the HTML from the GitHub file page and open it in a browser. The assignments and handoffs are simulated. No accounts are connected.
+
+Select **Codex** and hand **Fix quote imports** to **Claude Code**. Codex keeps the seat test. If its old patch arrives late, it goes into the fix's history without changing the current progress.
+
+Return to **Choose a price basis**, select **Include tax**, then **Calculate annual costs**. For eight people, Vendor 2 saves ¥480 a year. Switch to twelve and Vendor 1 saves ¥2,880. Vendor 1 has a ten-seat minimum, while Vendor 2 charges by actual headcount. **The reusable step is to check the minimum before calculating annual costs.** If the vendor switches to usage pricing, the seat rule no longer applies.
 
 ## Where work gets stuck
 
@@ -48,6 +52,7 @@ General-purpose agents can already keep project materials and turn successful wo
 | Will a hard-won fix work in a new task? | [Manus](https://manus.im/features/agent-skills) can package a successful workflow as a skill. | **Test the method on another task** and keep the failure and correction. Use a counterexample to show when to stop. |
 | How much of an old comparison table can I use? | [ChatGPT Projects](https://help.openai.com/en/articles/10169521-projects-in-chatgpt) lets you save answers as project sources for future chats. | **Redo only the affected work** by checking the columns, pricing rule and total separately. Trace the rule to the step that explains it. |
 | Which copy of a file should a task use? | [Claude Cowork](https://support.claude.com/en/articles/14116274-organize-your-tasks-with-projects-in-claude-cowork) organizes related tasks, local folders and instructions in projects. | **Check the current folder first**, then this project's `shared/` folder. Another project requires an explicit request and permission. |
+| Which task needs me first across tools? | The [Codex app](https://openai.com/index/introducing-the-codex-app/) lets you manage agents working in parallel. | **Trace a dependency across tools.** The [simulation](#six-tasks-in-parallel) shows which decision in Grok blocks Gemini and lets you hand off a single task. |
 | How do agents hand off the right version? | [OpenClaw](https://docs.openclaw.ai/concepts/multi-agent) supports separate agent workspaces and sessions with shared skills. | **Check against the reviewed version** using a configured hash. Changes block dependent checks even if the file name and size stay the same. |
 
 The product examples come from official documentation. FlowKit's [three quote tests](test/quote-reuse.test.mjs) use conditions supplied by the caller. [See the comparison, sources and reproducible checks](docs/COMPARISON.md).
@@ -77,7 +82,7 @@ We record deliverables, task history and reusable methods separately. In the wor
 | Example | What it demonstrates |
 | --- | --- |
 | [Turn a debugging session into a reusable check](examples/reuse/method.mjs) | A late response can show a stale task list or an older document version on screen. The same check catches both errors and stops when a message stream requires merging. |
-| [Track tasks across models](examples/monitor/README.md#english) · [Interactive demo](docs/demo/monitor.html) | Give each model two tasks. See what a pricing decision unblocks, then hand off a code fix and check what happens to a late reply. |
+| [Track tasks across models](examples/monitor/README.md#english) · [Interactive demo](docs/demo/monitor.html) | Find the two tasks that need attention, unblock Gemini and hand one Codex task to Claude Code. Check the late reply in its history. |
 | [Reuse a result and revisit a decision](docs/LEDGER.md) | A second report uses the same template and counting rule, preserves the reason for a correction and computes a fresh total. |
 | [Share project files](docs/ARCHITECTURE.md#shared-project-assets) · [Interactive demo](docs/demo/project-files.html) | Two tasks use one shared folder. A local file wins a name conflict. A named external source is checked only on explicit request. |
 | [Check a handoff](docs/DELIVERY.md) | A file still exists but its contents have changed. A version check blocks the step that depends on it. |

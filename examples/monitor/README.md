@@ -4,13 +4,14 @@
 
 ## 简体中文
 
-**两个模型各有两项任务。哪一项需要我先处理？**
+**Codex、Gemini 和 Grok 各有两项任务，哪一项需要我先处理？**
 
-在 [HTML 文件页](../../docs/demo/monitor.html)点击右上角的下载图标，用浏览器打开下载的文件。示例使用虚构数据。无需安装、登录或配置模型密钥。
+在 [HTML 文件页](../../docs/demo/monitor.html)点击下载图标，用浏览器打开下载的文件。你会看到一份软件选型项目的任务队列。示例用真实的工具名称模拟任务分工和交接。无需安装或登录，页面不会连接任何模型账号。
 
-1. 选择“按含税价比较”。模型甲完成报价确认，模型乙的年费任务从“等待前置任务”变为“可继续”。代码修复和会议纪要保持原来的进度。
-2. 点击“计算两家年费”。第一家每席月费 100 元，至少买 10 席。第二家每席月费 120 元，按实际人数收费。8 人时第二家便宜，12 人时第一家便宜。换成按量计费，原来的核价方法就不适用了。试算保留原始记录。
-3. 选择“修复导入错误”，先暂停、继续，再转交模型乙。收到模型甲的迟到回复后，任务记录里仍能看到旧补丁，当前进展由模型乙更新。模拟更新中断时，页面保留上次进展，标明状态待核实。
+1. **找到等你处理的两项任务。** 点“待我处理”。Grok 在等你选定比价方式，Codex 的测试结果在等你验收。点“全部状态”，可以看到 Gemini 的年费测算在等你答复 Grok。
+2. **回答会影响其他任务的问题。** 在“确认比价方式”中选“按含税价比较”。Gemini 的任务从“等待前置任务”变为“可继续”，其他四项任务的进度不变。点“计算两家年费”后才会出现测算结果。
+3. **换一组条件，检查方法能否复用。** 第一家每席月费 100 元，至少买 10 席。第二家每席月费 120 元，按实际人数收费。8 人时第二家便宜，12 人时第一家便宜。换成按量计费，页面会停用按席位核价的公式。试算不会改写原来的 8 人报价。
+4. **只转交一项工作。** 点 Codex，选“修复报价表导入错误”。先暂停、继续，再转交给 Claude Code。最低购买量测试仍由 Codex 负责。接收 Codex 的迟到回复后，旧补丁只会出现在执行记录里。模拟更新中断时，状态变为“待核实”，页面保留上次确认的进展。
 
 **接入已有工作。** 在仓库根目录用 Node.js 20 或更高版本运行下列命令。第一条回放完整场景。第二条用示例生成器模拟外部程序，向监控器逐行发送任务进展。
 
@@ -25,13 +26,14 @@ node examples/monitor/demo.mjs --events | node examples/monitor/demo.mjs --stdin
 
 ## English
 
-**Two models have two tasks each. Which one needs me first?**
+**Codex, Gemini and Grok each have two tasks. Which one needs me first?**
 
-Use the download icon on the [HTML file page](../../docs/demo/monitor.html) and open the file in a browser. The sample uses synthetic data. No installation, account or model key is required.
+Use the download icon on the [HTML file page](../../docs/demo/monitor.html) and open the file in a browser. This software selection project uses simulated assignments, handoffs and timestamps. It needs no installation, login or connection to a provider.
 
-1. Choose **Include tax**. Model A resolves the pricing decision. Model B's comparison moves from **Blocked** to **Ready**. The code fix and meeting notes keep their own progress.
-2. Select **Calculate annual costs**. Vendor 1 charges ¥100 per seat per month with a ten-seat minimum. Vendor 2 charges ¥120 for each actual user. Vendor 2 costs less for eight people. Vendor 1 costs less for twelve. Usage pricing invalidates the rule. The original task keeps the eight-person estimate.
-3. Pick **Fix an import error**. Pause and resume it, then hand it to Model B. Receive Model A's late reply and check the history. Model B's progress still stands. Simulate a missed update to see when the last confirmed progress occurred.
+1. **Find the two tasks that need you.** Choose **Needs attention**. Grok has a pricing question and Codex has test results to review. Select **All states** to see why Gemini needs your answer to Grok.
+2. **Resolve the dependency.** Open **Choose a price basis** and select **Include tax**. The Gemini comparison moves from **Blocked** to **Ready**. Four independent tasks keep their progress. Select **Calculate annual costs** to see the estimate.
+3. **Check the rule with different inputs.** Vendor 1 charges ¥100 per seat per month with a ten-seat minimum. Vendor 2 charges ¥120 for each actual user. Vendor 2 costs less for eight people. Vendor 1 costs less for twelve. Usage pricing invalidates the rule. The original eight-person quote stays unchanged.
+4. **Hand off a single task.** Select Codex, then **Fix quote imports**. Pause and resume the fix before handing it to Claude Code. The seat test stays with Codex. Receive the late Codex reply. The earlier patch appears only in the history. Simulate a missed update to see when the last confirmed progress occurred.
 
 Run these commands from the repository root with Node.js 20 or later. The second command uses the example as a stand-in for a host sending updates.
 
@@ -47,15 +49,15 @@ node examples/monitor/demo.mjs --events | node examples/monitor/demo.mjs --stdin
 ## Event format / 记录格式
 
 ```jsonl
-{"project":"demo","task":"tax","title":"Choose a price basis","model":"A","run":1,"seq":1,"state":"decision","at":"2026-06-01T10:08:00Z","note":"Choose whether to include tax"}
-{"project":"demo","task":"fees","title":"Compare annual costs","model":"B","run":1,"seq":1,"state":"waiting","after":"tax","at":"2026-06-01T10:10:00Z","note":"Quotes received"}
-{"project":"demo","task":"tax","title":"Choose a price basis","model":"A","run":1,"seq":2,"state":"done","at":"2026-06-01T10:15:00Z","note":"Include tax"}
+{"project":"demo","task":"tax","title":"Choose a price basis","model":"Grok","run":1,"seq":1,"state":"decision","at":"2026-06-01T10:08:00Z","note":"Choose whether to include tax"}
+{"project":"demo","task":"fees","title":"Compare annual costs","model":"Gemini","run":1,"seq":1,"state":"waiting","after":"tax","at":"2026-06-01T10:10:00Z","note":"Quotes received"}
+{"project":"demo","task":"tax","title":"Choose a price basis","model":"Grok","run":1,"seq":2,"state":"done","at":"2026-06-01T10:15:00Z","note":"Include tax"}
 ```
 
 | Field | English | 简体中文 |
 | --- | --- | --- |
 | `project`, `task` | One project per stream. Stable task ID across handoffs. | 每条输入流只接收一个项目。同一任务换模型后保留任务标识。 |
-| `title`, `model`, `note` | Task name, model name and a short observation. | 任务名、模型名和简短进展。 |
+| `title`, `model`, `note` | Task name, model or agent label and a short observation. | 任务名、模型或智能体的名称和简短进展。 |
 | `run`, `seq` | Positive integers. Increase the run on retry or handoff. Increase the sequence within that run. | 正整数。重试或交接时增加执行轮次，同一轮内递增消息序号。 |
 | `at` | UTC observation time, to the second, ending in `Z`. | 本次观察时间，UTC，精确到秒，以 `Z` 结尾。 |
 | `state` | `running`, `decision`, `waiting`, `paused`, `review`, `done`, `failed`, `unknown` | 依次为进行中、等我确认、等待前置任务、已暂停、待验收、已完成、执行失败、待核实。 |

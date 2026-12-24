@@ -136,18 +136,22 @@ This separation lets an effective check survive a change of model or tool. One a
 
 **Each task has its own progress.** One model may work on several tasks in separate sessions. One task may also pass through several models. The overview keeps one row per task with its handoff history. A busy model tells you little about which of its tasks needs attention.
 
-The [offline example](../examples/monitor/README.md#english) uses two models with two tasks each. The tasks and times are illustrative.
+The [offline example](../examples/monitor/README.md#english) simulates a software selection project. Codex, Gemini and Grok each have two tasks. The names illustrate assignments. No provider accounts are connected.
 
-| Task | Current model | Status | Last confirmed progress | Next step |
+| Task | Current tool | Status | Last confirmed progress | Next step |
 | --- | --- | --- | --- | --- |
-| Choose how to compare quotes | A | **Needs my decision** | 10:08 Listed both tax-inclusive and pre-tax options | I choose the basis for comparison |
-| Fix an import error | A | In progress | 10:14 Reproduced the error and started editing | Rerun the tests after the fix |
-| Compare annual vendor costs | B | Waiting on another task | 10:10 Collected the quotes, pending a decision on tax | Calculate costs once the basis is set |
-| Prepare meeting notes | B | Complete | 10:12 Saved and checked the notes | Read the final document |
+| Choose a price basis | Grok | **Needs input** | 10:08 Found prices with and without tax | Choose a basis |
+| Compare annual costs | Gemini | Blocked | 10:10 Received both quotes | Wait for the tax decision |
+| Fix quote imports | Codex | In progress | 10:14 Reproduced the error and started editing | Rerun tests after the fix |
+| Test the seat minimum | Codex | **Needs review** | 10:09 Tested teams of eight and twelve | Check the billed seat counts |
+| Check renewal terms | Grok | In progress | 10:11 Comparing both clauses | Check for automatic renewal |
+| Summarize the meeting | Gemini | Complete | 10:12 Attendees checked the notes | Look up the agreed team sizes |
 
-**The tax decision is worth making first.** Model A is still editing code, but another task on the same model needs my answer. That answer also unblocks the cost comparison on model B. Neither independent task needs to wait.
+Try three views of the same work in the [task monitor](demo/monitor.html).
 
-Choose **Include tax** on the [interactive page](demo/monitor.html). The comparison moves to **Ready**. Select **Calculate annual costs** to produce a result awaiting review. Vendor 2 costs less for eight people. Vendor 1 costs less for twelve. Switching to usage pricing rules out the seat formula.
+- **Find what needs you.** Choose **Needs attention** to see a question from Grok and test results from Codex. Select **All states** to return to the queue.
+- **Trace the dependency.** Choose **Include tax**. The Gemini comparison moves to **Ready**. Select **Calculate annual costs** for a result awaiting review. Vendor 2 costs less for eight people. Vendor 1 costs less for twelve. Usage pricing rules out the seat formula.
+- **Follow a single handoff.** Select Codex, then hand **Fix quote imports** to Claude Code. The seat test stays with Codex. A late Codex patch appears in the history of the same task. The queue keeps a single row for the fix.
 
 The [monitor](../examples/monitor/monitor.mjs) accepts observations for one project. Each task keeps a stable ID. A retry or handoff starts a higher run number, and sequence numbers order updates within each run. Late events stay in history. If the host reports a missed observation, the page distinguishes the latest check from the last progress.
 

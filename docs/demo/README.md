@@ -2,9 +2,9 @@
 
 ## Tasks across models / 跨模型任务监控
 
-[Download the HTML file](monitor.html) to try four synthetic tasks on two models. Resolve a decision, compare annual costs and hand off a code fix. The page can also display a read-only snapshot of a local JSONL file you select. [Instructions and event format](../../examples/monitor/README.md#english)
+[Download the HTML file](monitor.html) to try six simulated tasks across Codex, Gemini and Grok. Filter by tool or status. See how your answer to Grok unblocks Gemini, then hand one Codex task to Claude Code. The page also opens a local JSONL file as a read-only snapshot. [Instructions and event format](../../examples/monitor/README.md#english)
 
-下载[离线页面](monitor.html)后用浏览器打开。两个模型各有两项任务。确认报价后对比不同人数的年费，再试着把修复任务交给另一个模型。页面也能读取你选择的本地 JSONL 文件，显示只读快照。[操作说明和记录格式](../../examples/monitor/README.md#简体中文)
+下载[离线页面](monitor.html)后用浏览器打开。这里模拟了 Codex、Gemini 和 Grok 各处理两项任务的场景。按工具或状态筛选，看看你对 Grok 的答复如何让 Gemini 继续比价，再把 Codex 的一项修复转交给 Claude Code。页面也能读取你选择的本地 JSONL 文件，显示只读快照。[操作说明和记录格式](../../examples/monitor/README.md#简体中文)
 
 ## Project files / 项目共享文件
 

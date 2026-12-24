@@ -9,13 +9,13 @@ import { compareCosts, exampleEvents } from "../examples/monitor/scenario.mjs";
 
 const script = fileURLToPath(new URL("../examples/monitor/demo.mjs", import.meta.url));
 const run = (...args) => execFileSync(process.execPath, [script, ...args], { encoding: "utf8" });
-const event = { project: "one", task: "a", run: 1, seq: 1, title: "Work", model: "A",
+const event = { project: "one", task: "a", run: 1, seq: 1, title: "Work", model: "Codex",
   state: "running", note: "Started", at: "2026-03-10T12:00:00Z" };
 const find = (rows, task) => rows.find(row => row.task === task);
 
 test("two tasks per model keep independent state even with identical titles and sequence numbers", () => {
   const view = createMonitor("one");
-  for (const [task, model] of [["a", "A"], ["b", "A"], ["c", "B"], ["d", "B"]]) {
+  for (const [task, model] of [["a", "Codex"], ["b", "Codex"], ["c", "Gemini"], ["d", "Gemini"]]) {
     view.observe({ ...event, task, model });
   }
   const initial = view.snapshot();
@@ -28,7 +28,7 @@ test("two tasks per model keep independent state even with identical titles and 
 
 test("a missing or unreviewed prerequisite stays blocked, a confirmed one only makes work ready", () => {
   const view = createMonitor("one");
-  view.observe({ ...event, task: "b", model: "B", state: "waiting", after: "a" });
+  view.observe({ ...event, task: "b", model: "Gemini", state: "waiting", after: "a" });
   assert.equal(view.snapshot()[0].state, "waiting");
   view.observe({ ...event, state: "decision" });
   assert.deepEqual(view.snapshot()[1].unblocks, ["b"]);
@@ -44,7 +44,7 @@ test("a missing or unreviewed prerequisite stays blocked, a confirmed one only m
 test("a higher sequence in an earlier run and a delayed event in this run only enter history", () => {
   const view = createMonitor("one");
   view.observe(event);
-  const next = { ...event, run: 2, seq: 3, model: "B", note: "Checking" };
+  const next = { ...event, run: 2, seq: 3, model: "Gemini", note: "Checking" };
   assert.equal(view.observe(next), true);
   const current = view.snapshot();
   assert.equal(view.observe({ ...event, seq: 100, at: "2026-03-10T12:03:00Z", state: "done" }), false);
@@ -53,7 +53,7 @@ test("a higher sequence in an earlier run and a delayed event in this run only e
   assert.deepEqual(view.snapshot(), current);
   assert.deepEqual(view.history("a").map(e => e.applied), [true, true, false, false]);
   assert.throws(() => view.observe({ ...next, state: "done" }), /Conflicting/);
-  assert.throws(() => view.observe({ ...next, seq: 4, model: "C" }), /new run/);
+  assert.throws(() => view.observe({ ...next, seq: 4, model: "Grok" }), /new run/);
   assert.deepEqual(view.snapshot(), current);
 });
 
@@ -102,19 +102,73 @@ test("changing team size reverses the cheaper vendor while usage pricing invalid
   assert.throws(() => compareCosts("missing", 8));
 });
 
-test("the localized example keeps the two independent tasks intact through the decision", () => {
+test("Grok unblocks Gemini while four independent tasks keep their state in both languages", () => {
   for (const args of [[], ["--zh"]]) {
     const { initial, gross, calculate, handoff, late, lost, restore } = JSON.parse(run("--json", ...args));
-    assert.deepEqual(initial.map(({ task }) => task).sort(), ["fees", "fix", "notes", "tax"]);
+    assert.deepEqual(initial.map(({ task }) => task).sort(), ["fees", "fix", "notes", "seats", "tax", "terms"]);
+    for (const model of ["Codex", "Gemini", "Grok"]) {
+      assert.equal(initial.filter(row => row.model === model).length, 2);
+    }
+    assert.equal(find(initial, "tax").model, "Grok");
+    assert.equal(find(initial, "fees").model, "Gemini");
     assert.deepEqual(find(initial, "tax").unblocks, ["fees"]);
     assert.equal(find(gross, "fees").state, "ready");
-    for (const id of ["fix","notes"]) assert.deepEqual(find(gross, id), find(initial, id));
+    for (const id of ["fix","notes","seats","terms"]) assert.deepEqual(find(gross, id), find(initial, id));
     assert.equal(find(calculate, "fees").state, "review");
+    assert.equal(find(handoff, "fix").model, "Claude Code");
+    assert.equal(find(handoff, "seats").model, "Codex");
     assert.deepEqual(late, handoff);
     assert.equal(find(lost, "fix").state, "unknown");
     assert.equal(find(restore, "fix").state, "review");
-    assert.match(run(...args), args.length ? /两个模型各有两项任务/ : /Two models, two tasks each/);
+    assert.match(run(...args), args.length ? /Codex、Gemini、Grok 各处理两项任务/ : /Codex, Gemini and Grok each have two tasks/);
   }
+});
+
+test("pause, review and handoff affect only the selected task, including when a model owns two", () => {
+  function replay(actions) {
+    const view = createMonitor("sample");
+    for (const event of exampleEvents(true, actions)) view.observe(event);
+    return view;
+  }
+  const initial = replay([]).snapshot();
+  const actions = ["pause", "accept-seats", "receive-terms", "accept-terms"];
+  const paused = replay(actions).snapshot();
+  assert.equal(find(paused, "fix").state, "paused");
+  assert.equal(find(paused, "seats").state, "done");
+  assert.equal(find(paused, "terms").state, "done");
+  const next = replay([...actions, "resume", "handoff", "late", "lost"]);
+  const fix = find(next.snapshot(), "fix");
+  assert.equal(fix.model, "Claude Code");
+  assert.equal(fix.state, "unknown");
+  assert.match(fix.progress, /重跑测试/);
+  const late = next.history("fix").filter(e => !e.applied);
+  assert.deepEqual(late.map(e => e.model), ["Codex"]);
+  for (const task of ["tax", "fees", "notes"]) {
+    assert.deepEqual(find(next.snapshot(), task), find(initial, task));
+  }
+});
+
+test("all six tasks can reach acceptance independently, keeping one row per task", () => {
+  const actions = ["net", "accept-seats", "calculate", "accept-fees", "receive-terms", "accept-terms",
+    "handoff", "late", "lost", "restore", "accept-fix"];
+  for (const zh of [true, false]) {
+    const view = createMonitor("sample");
+    for (const event of exampleEvents(zh, actions)) view.observe(event);
+    const rows = view.snapshot();
+    assert.equal(rows.length, 6);
+    assert.ok(rows.every(row => row.state === "done" && row.unblocks.length === 0));
+    assert.equal(find(rows, "fix").model, "Claude Code");
+    assert.equal(find(rows, "fix").run, 2);
+    assert.equal(find(rows, "seats").model, "Codex");
+    assert.match(view.history("fees").at(-2).note, /10,800.+10,368/);
+  }
+});
+
+test("old logs keep their original names and do not inject the sample tools", () => {
+  const view = createMonitor("older");
+  const model = "previous-source";
+  view.observe({ ...event, model, project: "older" });
+  assert.deepEqual(view.snapshot().map(row => row.model), [model]);
 });
 
 test("stdin emits one snapshot per observation, including unchanged rows after a late reply", () => {
@@ -139,7 +193,7 @@ test("the monitor reports progress before the producer closes its stream", { tim
   const lines = reader[Symbol.asyncIterator]();
   producer.stdin.write(JSON.stringify(event) + "\n");
   assert.equal(JSON.parse((await lines.next()).value).rows[0].state, "running");
-  producer.stdin.write(JSON.stringify({ ...event, task: "b", model: "B", state: "decision" }) + "\n");
+  producer.stdin.write(JSON.stringify({ ...event, task: "b", model: "Gemini", state: "decision" }) + "\n");
   assert.deepEqual(JSON.parse((await lines.next()).value).rows.map(row => row.state), ["running", "decision"]);
   producer.stdin.end();
   assert.equal((await lines.next()).done, true);

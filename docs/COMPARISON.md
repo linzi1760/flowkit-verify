@@ -13,7 +13,7 @@
 
 ## What existing products offer
 
-We checked official documentation on December 15, 2026. Availability can vary by plan, settings and version. The table lists selected capabilities and makes no assumptions about omitted features. FlowKit is an open-source architecture for working with agents. We ran its local examples. We did not run the four products on identical tasks or rank their performance.
+We checked the first four products’ documentation on December 15, 2026 and added the Codex comparison on December 24. Availability can vary by plan, settings and version. The table lists selected capabilities and makes no assumptions about omitted features. FlowKit is an open-source architecture for working with agents. We ran its local examples. We did not run these products on identical tasks or rank their performance.
 
 | Product | Documented capabilities | What the FlowKit examples let you check |
 | --- | --- | --- |
@@ -21,6 +21,7 @@ We checked official documentation on December 15, 2026. Availability can vary by
 | ChatGPT | [Projects](https://help.openai.com/en/articles/10169521-projects-in-chatgpt) organize files, chats and saved answers. Eligible workspaces can also [create and share skills](https://help.openai.com/en/articles/20001066-skills-in-chatgpt). | **Does a new price require a new analysis?** The [ledger](LEDGER.md) keeps dependencies, review status and provenance by item. Keep the columns and billing rule while recalculating only the total. |
 | Claude Cowork | [Projects](https://support.claude.com/en/articles/14116274-organize-your-tasks-with-projects-in-claude-cowork) use local folders, instructions and memory. Cowork supports [parallel work](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork). [Claude skills](https://support.claude.com/en/articles/12512176-what-are-skills) can bundle instructions, scripts and resources. | **Which file did the task select?** The [lookup example](ARCHITECTURE.md#shared-project-assets) returns a project, source and relative path. Another project requires an explicit, authorized request. |
 | OpenClaw | [Multi-agent routing](https://docs.openclaw.ai/concepts/multi-agent) supports separate workspaces and sessions. Agents can use both workspace and [shared skills](https://docs.openclaw.ai/tools/skills). | **Did the reviewed file change before handoff?** The [delivery check](DELIVERY.md) uses a pinned digest and a dependency plan to flag affected steps when the file changes. |
+| Codex | The [Codex app](https://openai.com/index/introducing-the-codex-app/) supports managing multiple agents working in parallel. | **Which reply matters first across tools?** The [monitor simulation](../examples/monitor/README.md#english) shows why Gemini needs your answer to Grok, then hands a fix to Claude Code while keeping a separate test with Codex. |
 
 ## One purchasing task, two changes
 

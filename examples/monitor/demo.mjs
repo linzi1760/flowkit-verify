@@ -48,11 +48,11 @@ if (events && (stdin || json)) {
   await stream();
 } else {
   const stages = [
-    ["initial", "两个模型各有两项任务", "Two models, two tasks each"],
+    ["initial", "Codex、Gemini、Grok 各处理两项任务（模拟数据）", "Codex, Gemini and Grok each have two tasks (synthetic data)"],
     ["gross", "确认按含税价比较，年费可以计算", "Tax basis confirmed, ready to calculate"],
     ["calculate", "按最低购买量核算年费，等待验收", "Minimum seats applied, costs awaiting review"],
-    ["handoff", "修复任务转交模型乙", "Model B takes over the fix"],
-    ["late", "模型甲的旧回复只记入历史", "Model A's late reply stays in history"],
+    ["handoff", "Codex 将修复任务交给 Claude Code", "Claude Code takes over the fix from Codex"],
+    ["late", "Codex 迟到的回复只记入历史", "The late Codex reply stays in history"],
     ["lost", "本次检查无响应，保留最近进展", "No response, keep last progress"],
     ["restore", "已收到测试结果，仍需验收", "Tests received, review required"]
   ];
