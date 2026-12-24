@@ -22,7 +22,7 @@
 | --- | --- |
 | Clarify the goal and plan the work | Change one requirement. Confirm only the new uncertainty, preserve unrelated work and show which steps need review. |
 | Coordinate agents within a budget | Give the agent a goal, approved tools and a budget. Check that independent steps can proceed, dependent steps wait and extra costs require authorization. |
-| [Track parallel tasks across models](ARCHITECTURE.md#tracking-tasks-across-models) | The [offline monitor](../examples/monitor/README.md#english) handles four tasks, a handoff and a late reply from a previous run. Next, connect two authorized model providers. Verify the task states against their source sessions, including missed updates and reconnection. |
+| [Track parallel tasks across models](ARCHITECTURE.md#tracking-tasks-across-models) | The [offline monitor](../examples/monitor/README.md#english) simulates six tasks across Codex, Gemini and Grok, a handoff to Claude Code and a late reply from Codex. Next, connect two authorized model providers. Verify the task states against their source sessions, including missed updates and reconnection. |
 | Track and resume work | Pause one task while another runs. After a restart, show the last observed progress, blocker and next step for both. Keep the paused task paused. |
 | Check and correct work | Change an upstream deliverable. Recheck the affected outputs, preserve independent work and record what changed and why. |
 
@@ -48,7 +48,7 @@ The [ledger](LEDGER.md) and [file checks](DELIVERY.md) support parts of these te
 | --- | --- |
 | 确认需求与编排任务 | 改动一个条件，能否只澄清新增的不确定项，指出哪些步骤受影响，保留无关工作的成果？ |
 | 协调多 Agent 与控制成本 | 给定目标、可用工具和预算。能否让独立任务并行、有依赖的任务等待，并在超出费用授权前停下？ |
-| [跨模型任务监控](ARCHITECTURE.zh-CN.md#跨模型任务监控) | [离线示例](../examples/monitor/README.md#简体中文)已覆盖四项任务、一次交接和旧回复迟到。下一步接入两个获授权的模型平台，对照原会话逐项核实进度，检查更新中断和恢复时的状态。 |
+| [跨模型任务监控](ARCHITECTURE.zh-CN.md#跨模型任务监控) | [离线示例](../examples/monitor/README.md#简体中文)模拟 Codex、Gemini 和 Grok 各处理两项任务，演示把其中一项转交给 Claude Code 后如何处理迟到的旧回复。下一步接入两个获授权的模型平台，对照原会话逐项核实进度，检查更新中断和恢复时的状态。 |
 | 监控与恢复 | 暂停一项任务，让另一项继续。重启后能否看清两项任务各自的进展、阻塞和下一步，同时保持原来的暂停状态？ |
 | 验收与纠错 | 修改一项上游成果，能否重新检查受影响的产物，保留独立成果，并记录改了什么、为什么改？ |
 

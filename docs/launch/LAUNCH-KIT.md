@@ -14,7 +14,7 @@ I want the methods we work out through trial and error to become skills and work
 
 File lookup starts in the current folder, then checks this project's shared folder. Other projects require an explicit request and permission.
 
-Try the [offline monitor](../../examples/monitor/README.md#english). Two models have two tasks each. Choose whether to include tax to unblock a comparison on another model. The cheaper vendor changes when a team of eight grows to twelve. Checking the minimum seat count remains useful in both cases.
+Try the [offline monitor](../../examples/monitor/README.md#english). In this simulation, Codex, Gemini and Grok each have two tasks. Grok asks whether to include tax. Your answer lets Gemini compare annual costs. The cheaper vendor changes as the team grows from eight to twelve. Checking the minimum seat count pays off both times.
 
 The public repository includes the architecture, a [method reuse example](../../examples/reuse/method.mjs) and selected reference implementations. The monitor accepts host-provided events. Direct connections to model platforms are planned.
 
@@ -32,7 +32,7 @@ FlowKit 是一套基于通用大模型的多 Agent 协作架构。它的设计�
 
 每个项目都有自己的共享文件夹。默认先查当前文件夹，再查本项目的共享文件夹。跨项目取文件需要用户明确提出并具备相应权限。
 
-可以从[任务监控示例](../../examples/monitor/README.md#简体中文)开始。两个模型各有两项任务。你确认是否按含税价比较，另一个模型就能继续算年费。团队从 8 人增加到 12 人，原本更便宜的供应商反而更贵了。这两次比价有一个共同的步骤，都得先查最低购买量。
+[任务监控示例](../../examples/monitor/README.md#简体中文)模拟了一次软件选型。Codex、Gemini 和 Grok 各有两项任务。Grok 问比价时要不要算上税费，Gemini 在等你答复后再算年费。团队从 8 人增加到 12 人，原本更便宜的供应商反而更贵了。这两次比价有一个共同的步骤，都得先查最低购买量。
 
 仓库公开整体架构、[方法复用示例](../../examples/reuse/method.mjs)和部分参考实现。监控示例可以接收外部程序提供的任务记录，直接连接各模型平台仍在规划中。
 

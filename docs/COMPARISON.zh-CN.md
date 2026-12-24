@@ -13,7 +13,7 @@
 
 ## 现有产品已经做到了什么
 
-截至 2026 年 12 月 15 日，以下对照依据各产品的官方资料，功能开放情况可能随套餐、设置和版本变化。产品栏只列相关能力，未列出的功能不作判断。FlowKit 是一套可接入智能体的开源架构。我们运行了仓库里的示例，未对四款产品做同题实测或性能排名。
+我们在 2026 年 12 月 15 日查阅了前四款产品的官方资料，12 月 24 日补充了 Codex 的对照。功能开放情况可能随套餐、设置和版本变化。产品栏只列相关能力，未列出的功能不作判断。FlowKit 是一套可接入智能体的开源架构。我们运行了仓库里的示例，未对这些产品做同题实测或性能排名。
 
 | 参照产品 | 官方说明的能力 | FlowKit 在同类工作中关注的问题 |
 | --- | --- | --- |
@@ -21,6 +21,7 @@
 | ChatGPT | [项目](https://help.openai.com/en/articles/10169521-projects-in-chatgpt)能保留文件、会话和可复用的回答。符合条件的工作区还可以[创建和共享技能](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) | **这次只改了单价，需要重做整份分析吗？** [工作记录](LEDGER.zh-CN.md)为不同成果分别保存依赖、核对状态和来源，允许保留表头与计费规则，单独重算金额 |
 | Claude Cowork | [项目](https://support.claude.com/en/articles/14116274-organize-your-tasks-with-projects-in-claude-cowork)能使用本地文件夹、项目指令和记忆，也支持[并行分工](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork)。Claude 的[技能](https://support.claude.com/en/articles/12512176-what-are-skills)可包含指令、脚本和资源 | **两个任务使用同名文件时，究竟选了哪一份？** [文件示例](ARCHITECTURE.zh-CN.md#项目级共享资产管理)返回项目、来源和相对路径。只有明确指定并获授权时才查其他项目 |
 | OpenClaw | 支持[多 Agent 路由](https://docs.openclaw.ai/concepts/multi-agent)、各自的工作区和会话，可同时使用工作区内的技能与[共享技能](https://docs.openclaw.ai/tools/skills) | **换执行者后如何判断输入还有效？** [交付检查](DELIVERY.zh-CN.md)把审核过的文件摘要和依赖关系写入检查计划，文件变化时标记受影响的步骤 |
+| Codex | [Codex 应用](https://openai.com/index/introducing-the-codex-app/)支持管理多个智能体并行工作 | **同一个项目分散在几个工具里，先回哪一条？** [任务监控示例](../examples/monitor/README.md#简体中文)模拟 Grok 等你确认、Gemini 等这一决定才能继续的场景。将一项修复转交给 Claude Code 后，Codex 的另一项任务仍保留原进度 |
 
 ## 同一个采购任务，改两次条件
 

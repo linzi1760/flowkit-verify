@@ -5,111 +5,151 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>FlowKit · 跨模型任务监控</title>
+<title>FlowKit · 任务监控中心</title>
 <style>
-:root{--ink:#122b44;--muted:#516680;--blue:#204eb0;--paper:#f3f7fc;--green:#006954;--amber:#914606;--edge:#d8e2ef}
+:root{--ink:#172e2b;--muted:#546862;--line:#dce5e2;--paper:#f5f8f7;--brand:#116e62;--wash:#eaf6f2;--card:#fff;--amber:#914606;--blue:#2559aa;--violet:#65429c}
 *{box-sizing:border-box}
-body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 "Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
-button{color:inherit;cursor:pointer;background:none;border:0;border-radius:8px;font:inherit;line-height:1.35;padding:0;text-align:inherit}
-button:focus-visible,summary:focus-visible,a:focus-visible,h2:focus-visible{outline:3px solid #2567de;outline-offset:3px}
-button:disabled{opacity:.55;cursor:progress}button:hover{color:var(--blue)}
-h1,h2,h3,p{margin:0}svg{display:block;flex:none}
-.shell{width:min(1120px,93%);margin:auto}
-header{background:#fff;border-bottom:1px solid var(--edge)}
-.bar,.brand,.controls,.title,.filters,.line,.meta,.state,.actions,.step,.pair,.source,.foot,.switch{display:flex;align-items:center}
-.bar,.title,.line,.pair,.foot{justify-content:space-between;gap:12px}
-.bar{min-height:70px}.brand{gap:10px;font-size:23px;font-weight:720;letter-spacing:-.7px}
-.source{font-size:13px;font-weight:600;letter-spacing:0;border-radius:6px;padding:3px 9px;color:var(--blue);background:#eaf1ff}
-.controls{gap:9px}
-.tool,.tab,.action{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;text-align:center;font-size:14px;font-weight:600;padding:7px 13px}
-.tool{background:white;border:1px solid #cdd9e7}
-.tool:hover,.action:hover,.tab:hover{background:#edf4ff;border-color:#94afd8}
-.title{padding:30px 0 23px}.title>div{min-width:0}
-h1{font-size:clamp(25px,3vw,33px);line-height:1.24;letter-spacing:-.025em}
-#summary{margin-top:7px;color:var(--muted);font-size:15px;overflow-wrap:anywhere}
-#reset{flex:none;color:var(--blue);background:transparent;border-color:transparent}
-#reset:hover{background:#e3edff}
-#issue{border-left:4px solid #b2472d;color:#782b12;padding:11px 14px;background:#fff0eb;margin-bottom:18px;font-size:15px}
-.workspace{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(355px,1fr);gap:22px;align-items:start}
-section,aside{min-width:0;background:#fff;border:1px solid var(--edge);border-radius:16px;box-shadow:0 6px 18px #213c5c05}
-.filters{max-height:180px;overflow:auto;gap:6px;padding:15px 20px;flex-wrap:wrap;border-bottom:1px solid var(--edge)}
-.tab{gap:9px;color:var(--muted);padding:8px 14px;min-height:36px;max-width:100%;overflow-wrap:anywhere}
-.tab[aria-pressed=true]{color:var(--blue);background:#e9f1ff}
-.tab span{font-size:13px;font-weight:600}
-.row{width:100%;padding:20px 21px;display:grid;grid-template-columns:42px minmax(0,1fr) 16px;gap:14px;align-items:center;border-radius:0;text-align:left;position:relative}
-.row+.row{border-top:1px solid #e4ebf3}.row:last-child{border-radius:0 0 15px 15px}
-.row:hover{background:#f5f9ff}
-.row[aria-pressed=true]{background:#edf4ff;box-shadow:inset 4px 0 var(--blue);color:var(--ink)}
-.row:focus-visible{outline-offset:-4px;z-index:1}
-.glyph,.node{display:grid;place-items:center;flex:none}
-.glyph{background:#eff3f9;border-radius:11px;width:42px;height:42px;color:#475f7b}
-.row[aria-pressed=true] .glyph{background:#d9e8ff;color:var(--blue)}
-.arrow{color:#7d91ab}.row[aria-pressed=true] .arrow{color:var(--blue)}
-.line{flex-wrap:wrap;gap:6px 10px}.line strong{font-size:17px;font-weight:650;overflow-wrap:anywhere}
-.meta{gap:9px;flex-wrap:wrap;margin-top:8px;color:var(--muted);font-size:14px;line-height:1.5;overflow-wrap:anywhere}
-.meta .model{font-weight:600;color:#2d4967}
-.meta time{font-size:13px}.meta .note{border-left:1px solid #c6d3e2;padding-left:10px}
-.state{display:inline-flex;gap:5px;border-radius:6px;font-size:13px;font-weight:650;padding:4px 8px;white-space:nowrap;color:#4b5c77;background:#edf1f7}
-.decision,.unknown{color:var(--amber);background:#ffefd6}.running{background:#e0ecff;color:#1547a4}
-.done,.ready{color:var(--green);background:#dcf6ec}.review{color:#68409a;background:#f0eafa}
-.failed{background:#fee6df;color:#963519}
-aside{padding:24px 25px;scroll-margin-top:15px;overflow-wrap:anywhere}
-.pair{flex-wrap:wrap;font-size:14px;color:var(--muted)}
-h2{font-size:clamp(20px,2vw,24px);line-height:1.45;letter-spacing:-.022em;margin:19px 0 0;text-wrap:pretty}
-aside p{color:#445e78;margin:10px 0 0;font-size:15px}
-.flow{background:#f4f7fc;border-radius:12px;padding:17px 18px;margin:20px 0 0}
-.step{font-size:15px;gap:11px;line-height:1.4;font-weight:620}
-.step small{font-size:13px;color:var(--muted);font-weight:500;display:block;margin-bottom:2px}
-.node{border:1px solid #c6d7ef;background:#fff;width:34px;height:34px;font-size:16px;font-weight:700;color:var(--blue);border-radius:10px}
-.step:last-child .node{color:var(--green);border-color:#b4d9d4}
-.link{display:flex;gap:15px;color:var(--muted);align-items:center;margin:5px 0 5px 9px;font-size:13px}
-.actions,.switch{flex-wrap:wrap;gap:9px;margin-top:20px}
-.action{flex:1 1 auto;padding:10px 12px;border:1px solid #c6d6ee;min-height:43px;background:#fff;color:var(--blue);font-size:15px}
-.primary,.action[aria-pressed=true]{color:white;border-color:var(--blue);background:var(--blue)}
-.primary:hover,.action[aria-pressed=true]:hover{color:white;background:#163e94}
-.switch .action{font-size:14px;padding:8px;min-height:36px}
-.costs{background:#f0f7f6;color:#0a5b4b;padding:12px 15px;border-radius:9px;margin-top:14px;font-size:14px}
-.costs div{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;padding:4px 0}
-details{border-top:1px solid var(--edge);padding-top:15px;margin-top:22px;color:var(--muted);font-size:14px}
-summary{cursor:pointer;color:#395471;font-weight:600}
-.log{margin:13px 0 0;padding-left:15px;border-left:2px solid #c8d7e9}
-.log p{margin:3px 0;color:var(--ink);font-size:14px}
-.log b{color:var(--amber);font-size:13px}
-.foot{padding:19px 0 28px;color:var(--muted);font-size:13px;flex-wrap:wrap}
-.foot button{color:var(--blue);font-weight:600;display:flex;align-items:center;gap:6px;min-height:32px}
-.foot button:hover{text-decoration:underline}
 [hidden]{display:none!important}
-@media(min-width:901px){
-  #rows{max-height:min(65vh,710px);min-height:0;overflow-y:auto;border-radius:0 0 15px 15px}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.5 "Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+button,select{cursor:pointer;background:none;color:inherit;font:inherit;border:0;border-radius:8px;line-height:1.35;padding:0;text-align:inherit}
+button:hover{color:var(--brand)}
+button:focus-visible,select:focus-visible,summary:focus-visible,h2:focus-visible{outline:3px solid #228779;outline-offset:3px}
+button:disabled{opacity:.55;cursor:progress}h1,h2,h3,p{margin:0}svg{display:block;flex:none}
+.shell{width:min(1224px,94%);margin:auto}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+.bar,.brand,.controls,.title,.filters,.line,.meta,.state,.actions,.step,.pair,.source,.foot,.switch,.queue-head,.tools,.stat,.tab-head,.breakdown,.mark,.owner{display:flex;align-items:center}
+.bar,.title,.pair,.foot,.tab-head,.queue-head{justify-content:space-between;gap:12px}
+.bar{min-height:60px}.brand{gap:10px;font-size:22px;font-weight:720;letter-spacing:-.7px}
+.source{font-size:13px;font-weight:600;letter-spacing:0;border-radius:6px;padding:3px 9px;color:var(--brand);background:var(--wash);white-space:nowrap}
+.controls,.tools{gap:9px}
+.tool,.action,.quick,select{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;text-align:center;font-size:14px;font-weight:600;padding:7px 12px}
+.tool,.quick,select{background:var(--card);border:1px solid #ccd9d5}
+.tool:hover,.action:hover,.quick:hover,select:hover{background:#f1faf6;border-color:#94bbae}
+.title{padding:21px 0 17px}.title>div{min-width:0}
+h1{font-size:clamp(24px,2.4vw,30px);line-height:1.3;letter-spacing:-.03em}
+#summary{margin-top:5px;color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+#reset{flex:none;color:var(--brand);background:transparent;border-color:transparent}
+#reset:hover{background:#e2f1eb}
+#issue{border-left:4px solid #b2472d;color:#782b12;padding:11px 14px;background:#fff0eb;margin-bottom:16px;font-size:15px}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(204px,100%),1fr));gap:13px;margin:0 0 18px;padding:2px;max-height:254px;overflow:auto;scrollbar-width:thin}
+.tab{padding:13px 17px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;min-width:0;box-shadow:0 2px 6px #193e3003}
+.tab[aria-pressed=true]{background:var(--wash);border-color:#238675;box-shadow:0 0 0 1px #238675}
+.tab:focus-visible{outline-offset:-4px}.tab:hover{border-color:#529687}
+.tab-head{gap:10px;overflow-wrap:anywhere;font-size:17px;font-weight:650}
+.tab-head b{margin-left:auto;font-size:24px;line-height:1.25}
+.mark,.node{display:grid;place-items:center;flex:none;height:32px;width:32px;color:#245a55;border-radius:9px;background:#e6f3ef}
+[data-tool=codex]{background:#e9f1ff;color:#2154aa}
+[data-tool=gemini]{background:#efebff;color:#6546b4}
+[data-tool=grok]{background:#e9eeef;color:#243339}
+[data-tool=claude]{background:#ffede5;color:#a84825}
+.tab[aria-pressed=true] .mark{background:white}
+.breakdown{flex-wrap:wrap;gap:5px 13px;color:var(--muted);font-size:13px;margin-top:10px;min-height:20px}
+.stat{gap:5px;line-height:1.5}.stat:before{content:"";width:6px;height:6px;flex:none;border-radius:50%;background:var(--tone)}
+.stat[data-state],.state{--tone:#576c76;--light:#edf1f3}
+[data-state=decision].stat,[data-state=unknown].stat,.decision,.unknown{--tone:var(--amber);--light:#fff1dc}
+[data-state=running].stat,.running{--tone:var(--blue);--light:#eaf2ff}
+[data-state=done].stat,[data-state=ready].stat,.done,.ready{--tone:var(--brand);--light:#def5eb}
+[data-state=review].stat,.review{--tone:var(--violet);--light:#f2ecfe}
+[data-state=failed].stat,.failed{--tone:#963519;--light:#fee6df}
+.workspace{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(365px,1fr);gap:17px;align-items:start}
+section,aside{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 14px #19392f04}
+.queue-head{padding:13px 18px;border-bottom:1px solid var(--line)}
+#queueTitle{font-size:17px;font-weight:660;margin:0;letter-spacing:-.02em}
+#count{margin-left:7px;color:var(--muted);font-size:14px;font-weight:500}
+.queue-head .quick,.queue-head select{font-size:13px;font-weight:550;min-height:34px;padding:7px 10px}
+.queue-head select{padding:6px 9px;text-align:left}
+.quick[aria-pressed=true]{color:var(--brand);border-color:#298675;background:var(--wash)}
+.quick:disabled{cursor:default;opacity:.65}
+#rows{max-height:min(65vh,710px);overflow:auto;border-radius:0 0 13px 13px;scrollbar-width:thin}
+.row{width:100%;padding:12px 18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(86px,16%) minmax(115px,20%) 46px;gap:11px;align-items:center;border-radius:0;text-align:left;position:relative;min-height:74px}
+.row+.row{border-top:1px solid #e6ece9}
+.row:hover{background:#f5faf8}
+.row[aria-pressed=true]{background:#ebf7f3;box-shadow:inset 4px 0 var(--brand);color:var(--ink)}
+.row:focus-visible{outline-offset:-4px;z-index:1}
+.copy{display:block;min-width:0;overflow-wrap:anywhere}
+.copy strong{font-size:16px;font-weight:650;line-height:1.45}
+.note{display:block;font-size:13px;color:var(--muted);line-height:1.5;margin-top:3px}
+.owner{gap:6px;font-size:14px;font-weight:600;overflow-wrap:anywhere;min-width:0}
+.owner svg{width:15px}
+time{justify-self:end;font-size:13px;color:var(--muted)}
+.state{display:inline-flex;justify-self:start;gap:5px;border-radius:6px;font-size:13px;font-weight:600;padding:4px 8px;white-space:nowrap;color:var(--tone);background:var(--light)}
+aside{padding:22px 23px;scroll-margin-top:12px;overflow-wrap:anywhere}
+.pair{flex-wrap:wrap;font-size:14px;color:var(--muted)}
+h2{font-size:clamp(20px,2vw,23px);line-height:1.45;letter-spacing:-.022em;margin:17px 0 0;text-wrap:pretty}
+aside p{color:#465f59;margin:10px 0 0;font-size:15px}
+.flow{background:#f5f8f7;border-radius:11px;padding:15px 17px;margin:17px 0 0;border:1px solid #e3ebe7}
+.step{font-size:15px;gap:11px;line-height:1.4;font-weight:620}
+.step small{font-size:13px;color:var(--muted);font-weight:550;display:block;margin-bottom:2px}
+.link{display:flex;gap:15px;color:var(--brand);align-items:center;margin:5px 0 5px 8px;font-size:13px;font-weight:590}
+.actions,.switch{flex-wrap:wrap;gap:9px;margin-top:17px}
+.action{flex:1 1 auto;padding:10px 12px;border:1px solid #b6d2c9;min-height:42px;background:#fff;color:var(--brand);font-size:15px}
+.primary,.action[aria-pressed=true]{color:white;border-color:var(--brand);background:var(--brand)}
+.primary:hover,.action[aria-pressed=true]:hover{color:white;background:#0a534a}
+.switch .action{font-size:14px;padding:8px;min-height:36px}
+.costs{background:#eff7f4;color:#0a5748;padding:12px 15px;border-radius:10px;margin-top:14px;font-size:14px}
+.costs div{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;padding:4px 0}
+details{border-top:1px solid var(--line);padding-top:15px;margin-top:20px;color:var(--muted);font-size:14px}
+summary{cursor:pointer;color:#39594f;font-weight:600}
+.log{margin:13px 0 0;padding-left:13px;border-left:2px solid #c8dcd5;font-size:13px}
+.log p{margin:3px 0;color:var(--ink);font-size:14px}
+.log b{color:var(--amber)}
+.foot{padding:14px 0 20px;color:var(--muted);font-size:13px;flex-wrap:wrap}
+.foot button{color:var(--brand);font-weight:600;display:flex;align-items:center;gap:6px;min-height:32px}
+.foot button:hover{text-decoration:underline}
+.back{display:none;color:var(--brand);margin-top:16px;font-weight:600;min-height:36px}
+@media(max-width:1140px){
+  .workspace{grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);gap:13px}
+  .row{padding:12px 14px;gap:7px;grid-template-columns:minmax(0,1fr) minmax(72px,16%) minmax(108px,19%) 40px}
+  .queue-head{padding:12px}.filters{gap:10px}.tab{padding:12px}.breakdown{gap:4px 10px;font-size:12px}
+  aside{padding:18px}.owner{font-size:13px}.owner svg{display:none}
+  .state{font-size:12px;padding:4px 6px}.copy strong{font-size:15px}
 }
-@media(max-width:1050px){
-  .workspace{gap:15px}.row{padding:17px 14px;gap:9px}.filters{padding:13px}.tab{padding:8px 10px}
-  aside{padding:20px}.meta{gap:5px 8px}.glyph{width:38px;height:38px}
+@media(max-width:945px){
+  .back{display:block}.workspace{grid-template-columns:1fr}.shell{width:min(94%,760px)}.bar{min-height:58px}
+  .title{padding:17px 0 12px}.row{padding:13px 16px;gap:10px}.flow{margin-top:14px}
+  .filters{grid-template-columns:repeat(auto-fit,minmax(min(153px,100%),1fr));margin-bottom:13px}
+  .tab{padding:10px}.tab-head{gap:7px;font-size:15px}.tab-head b{font-size:20px}
+  .breakdown{gap:4px 8px;margin-top:7px}.mark{width:25px;height:25px;border-radius:7px}.mark svg{width:16px}
+  #rows{max-height:54vh}.foot{gap:5px}.actions{margin-top:15px}
 }
-@media(max-width:900px){
-  .workspace{grid-template-columns:1fr}.shell{width:min(94%,710px)}.bar{min-height:62px}
-  .title{padding:21px 0 17px}.row{padding:15px 19px;gap:12px}.flow{margin-top:16px}
-  #rows{max-height:62vh;overflow-y:auto;border-radius:0 0 15px 15px}
-  .foot{gap:5px}.actions{margin-top:15px}
-}
-@media(max-width:600px){
+@media(max-width:710px){
+  .filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-height:269px}
+  .row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"copy status" "copy model";gap:6px 9px;padding:13px 15px;min-height:74px}
+  .copy{grid-area:copy}.row .state{grid-area:status;justify-self:end;align-self:end}
+  .owner{grid-area:model;justify-self:end;align-self:start;color:var(--muted);font-size:12px;max-width:118px}
+  .row time{display:none}.note{font-size:13px}.copy strong{font-size:16px}
   .brand{font-size:19px;gap:6px}.brand svg{width:26px;height:26px}.source{font-size:11px;padding:3px 6px}
   .tool{padding:7px 9px;font-size:13px;gap:4px}.controls{gap:6px}
-  .title{gap:3px;align-items:flex-start}#summary{font-size:13px;margin-top:6px}
-  .filters{padding:10px 9px;gap:4px}.tab{padding:7px 9px;gap:6px;font-size:14px;min-height:34px}
-  .row{grid-template-columns:1fr;gap:0;padding:14px 15px}.glyph,.arrow{display:none}
-  .line strong{font-size:16px}.state{font-size:12px;padding:3px 6px}.meta{font-size:13px;gap:4px 7px;margin-top:6px}
-  .meta .note{padding-left:7px}.meta time{font-size:12px}
-  aside{padding:18px}h2{margin-top:12px}.flow{padding:14px}.foot{padding-top:15px}
+  .title{gap:3px;align-items:flex-start}#summary{font-size:13px;margin-top:5px}
+  #queueTitle{font-size:15px}#count{font-size:13px;margin-left:4px}
+  .tools{gap:5px}.queue-head{padding:10px 12px;gap:6px;flex-wrap:wrap}
+  .queue-head .quick,.queue-head select{font-size:12px;padding:7px}
+  aside{padding:17px}h2{margin-top:12px}.flow{padding:13px}.foot{padding-top:15px}
   #reset{padding:4px 2px;min-height:31px}
 }
-@media(max-width:420px){#open svg,#reset svg{display:none}.brand{letter-spacing:-.4px}.tab{padding:6px}.controls .tool{padding:6px}.bar{min-height:56px}}
-@media(max-width:370px){.brand svg{display:none}h1{font-size:22px}.source{font-size:10px}.tab{font-size:13px}}
+@media(max-width:480px){
+  .tab-head{font-size:14px}.breakdown{font-size:12px;gap:2px 7px}.stat{gap:4px}.stat:before{width:5px;height:5px}
+  .filters{gap:7px;align-items:stretch}.tab{padding:10px}.tab-head b{font-size:18px}
+  .tool svg,.quick svg{display:none}
+  .brand{letter-spacing:-.4px}.controls .tool{padding:6px 8px}
+  .row{padding:12px}.copy strong{font-size:15px}
+  .queue-head .quick,.queue-head select{padding:6px}
+  .tools{gap:5px}.queue-head{padding:10px 9px}
+}
+@media(max-width:375px){
+  .brand svg{display:none}.brand{font-size:17px;gap:4px}.controls .tool{white-space:nowrap;font-size:12px;padding:5px 6px}
+  .bar{gap:4px}.controls{gap:4px}.brand .source{padding-inline:4px}h1{font-size:22px}.source{font-size:10px}.tab{font-size:13px;padding:8px}
+  .row{padding:10px;gap:6px}.tab-head{gap:5px;font-size:13px}
+  #count{display:none}
+}
+@media(min-width:946px) and (max-width:1170px){
+  .tab{padding:10px 11px}.breakdown{font-size:12px;gap:3px 7px}.stat{gap:3px}
+}
 </style>
 </head>
 <body>
 <header><div class="shell bar">
-  <div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#204eb0"/><path d="M9 24V9H23M9 16.5h8l6 6" fill="none" stroke="white" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="22.5" r="3" fill="#7be5cf"/></svg>FlowKit<span class="source" id="source"></span></div>
+  <div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#116e62"/><path d="M9 24V9H23M9 16.5h8l6 6" fill="none" stroke="white" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="22.5" r="3" fill="#7be5cf"/></svg>FlowKit<span class="source" id="source"></span></div>
   <div class="controls">
     <input type="file" id="file" accept=".jsonl,.ndjson" hidden>
     <button class="tool" id="open"></button>
@@ -122,9 +162,16 @@ summary{cursor:pointer;color:#395471;font-weight:600}
     <button class="tool" id="reset"></button>
   </div>
   <p id="issue" role="alert" hidden></p>
+  <div class="filters" id="filters" role="group"></div>
   <div class="workspace">
-    <section>
-      <div class="filters" id="filters" role="group"></div>
+    <section aria-labelledby="queueTitle">
+      <div class="queue-head">
+        <h2 id="queueTitle"></h2>
+        <div class="tools">
+          <button class="quick" id="attention"></button>
+          <select id="state"></select>
+        </div>
+      </div>
       <div id="rows"></div>
     </section>
     <aside id="detail"></aside>
@@ -245,19 +292,22 @@ export function compareCosts(basis, users, billing = "seat") {
   });
 }
 
-// Rebuild from chosen actions so changing languages preserves the same observations.
+// These names illustrate a hypothetical workload. The sample never calls a provider.
 export function exampleEvents(zh, actions = []) {
   const events = [];
   const text = (cn, en) => zh ? cn : en;
   const titles = {
-    tax: text("选择含税价或未税价", "Choose a price basis"),
-    fix: text("修复导入错误", "Fix an import error"),
+    tax: text("确认比价方式", "Choose a price basis"),
     fees: text("比较供应商年费", "Compare annual costs"),
-    notes: text("整理会议纪要", "Prepare meeting notes")
+    fix: text("修复报价表导入错误", "Fix quote imports"),
+    seats: text("测试最低购买量规则", "Test the seat minimum"),
+    terms: text("核对续费条款", "Check renewal terms"),
+    notes: text("整理选型会纪要", "Summarize the meeting")
   };
-  const a = text("模型甲", "Model A"), b = text("模型乙", "Model B");
+  const owners = { tax: "Grok", fees: "Gemini", fix: "Codex", seats: "Codex", terms: "Grok", notes: "Gemini" };
   const counts = new Map();
-  function add(minute, task, model, state, note, run = 1, after) {
+  function add(minute, task, state, note, run = 1, after) {
+    const model = task === "fix" && run === 2 ? "Claude Code" : owners[task];
     const key = task + "/" + run;
     const seq = (counts.get(key) ?? 0) + 1;
     counts.set(key, seq);
@@ -265,42 +315,60 @@ export function exampleEvents(zh, actions = []) {
     events.push({ project: "sample", task, title: titles[task], model, run, seq, state, at, note,
       ...(after ? { after } : {}) });
   }
-  add(4, "fix", a, "running", text("正在排查导入失败的原因", "Investigating failed imports"));
-  add(8, "tax", a, "decision", text("已列出含税价和未税价", "Both price options are available"));
-  add(10, "fees", b, "waiting", text("已收齐两家供应商的报价", "Both vendors sent their quotes"), 1, "tax");
-  add(12, "notes", b, "done", text("纪要已保存并通过核对", "Notes saved and checked"));
-  add(14, "fix", a, "running", text("已重现错误，正在修改代码", "Reproduced the error and started editing"));
+  add(4, "fix", "running", text("正在排查导入失败的原因", "Investigating failed imports"));
+  add(6, "tax", "running", text("已找到两家供应商的报价单", "Located both quotes"));
+  add(8, "tax", "decision", text("含税价和未税价都已列出", "Both price options are available"));
+  add(9, "seats", "review", text("8 人和 12 人的测试结果待核对", "Results for 8 and 12 people are ready"));
+  add(10, "fees", "waiting", text("已收齐两家供应商的报价", "Both vendor quotes are in"), 1, "tax");
+  add(11, "terms", "running", text("正在对照两家供应商的续费条件", "Comparing both renewal clauses"));
+  add(12, "notes", "done", text("参会人已核对纪要", "Attendees checked the notes"));
+  add(14, "fix", "running", text("已重现错误，正在修改代码", "Reproduced the error and started editing"));
 
   let run = 1, basis, minute = 14;
   for (const action of actions) {
     ++minute;
-    const fix = (state, note) => add(minute, "fix", run === 1 ? a : b, state, note, run);
+    const fix = (state, note) => add(minute, "fix", state, note, run);
     switch (action) {
       case "gross":
       case "net":
         basis = action;
-        add(minute, "tax", a, "done", basis === "gross" ?
+        add(minute, "tax", "done", basis === "gross" ?
           text("已确认按含税价比较", "Use tax-inclusive prices") :
           text("已确认按未税价比较", "Use pre-tax prices"));
         break;
       case "calculate": {
         const [one, two] = compareCosts(basis, 8);
         const amounts = [one.annual, two.annual].map(n => n.toLocaleString("en-US"));
-        add(minute, "fees", b, "review", text("年费分别为 " + amounts.join(" 元和 ") + " 元",
+        add(minute, "fees", "review", text("年费分别为 " + amounts.join(" 元和 ") + " 元",
           "Annual costs of ¥" + amounts.join(" and ¥")));
         break;
       }
+      case "accept-fees":
+        add(minute, "fees", "done", text("已核对 8 人的年费测算", "Checked the eight-person estimate"));
+        break;
+      case "accept-fix":
+        fix("done", text("已核对修复后的导入结果", "Checked the import result"));
+        break;
+      case "accept-seats":
+        add(minute, "seats", "done", text("已核对两组测试的计费席位", "Checked billed seats for both team sizes"));
+        break;
+      case "receive-terms":
+        add(minute, "terms", "review", text("续费条款已整理，等待核对", "Renewal clauses ready for review"));
+        break;
+      case "accept-terms":
+        add(minute, "terms", "done", text("已核对两家供应商的续费条件", "Checked both renewal clauses"));
+        break;
       case "pause": fix("paused", text("已暂停修改，保留当前进度", "Edits paused at the current step")); break;
       case "resume": fix("running", text("已恢复修改代码", "Resumed editing")); break;
       case "handoff":
         run = 2;
-        fix("running", text("模型乙已接手，正在重跑测试", "Model B took over and is rerunning tests"));
+        fix("running", text("已接手修复，正在重跑测试", "Took over the fix and started rerunning tests"));
         break;
       case "late":
-        add(minute, "fix", a, "review", text("模型甲提交了旧版补丁", "Model A submitted its earlier patch"));
+        add(minute, "fix", "review", text("Codex 发回了旧版补丁", "Codex returned its earlier patch"));
         break;
       case "lost": fix("unknown", text("这次检查未收到进度更新", "No response on the latest check")); break;
-      case "restore": fix("review", text("已重新收到测试结果，等待验收", "Test results received, awaiting review")); break;
+      case "restore": fix("review", text("已收到测试结果，等待验收", "Test results received, awaiting review")); break;
       default: throw new Error("Unknown example action.");
     }
   }
@@ -317,11 +385,13 @@ const paths = {
   reset: "M3 11a9 9 0 1 1 2.5 7.3M3 4v7h7",
   folder: "M3 18V5h6l2 3h10v10H3Z M3 18l3-7h16l-3 7",
   save: "M12 3v12m-5-5 5 5 5-5 M4 16v5h16v-5",
-  arrow: "m9 6 6 6-6 6", down: "M12 2v20m-5-5 5 5 5-5",
-  tax: "M4 4h16v12H9l-5 5V4Z M8 8h8m-8 4h5",
-  fix: "m7 6-6 6 6 6m10-12 6 6-6 6m-4-14-2 16",
-  fees: "M3 20h18M6 16v-5m6 5V4m6 12V8",
-  notes: "M5 3h10l4 4v14H5Z M14 3v5h5M9 12h6m-6 4h4",
+  down: "M12 2v20m-5-5 5 5 5-5",
+  all:"M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v6H3zM14 15h7v6h-7z",
+  source:"M5 6h14v12H5zM2 3h20v18H2Z",
+  codex:"m7 6-6 6 6 6m10-12 6 6-6 6m-4-14-2 16",
+  grok:"M4 20 20 4M19 9a8 8 0 0 1-10 10M5 15A8 8 0 0 1 15 5",
+  gemini:"M12 2Q13 11 22 12Q13 13 12 22Q11 13 2 12Q11 11 12 2Z",
+  claude:"M12 2v20M2 12h20M5 5l14 14m0-14L5 19M3 8l18 8M8 3l8 18M3 16l18-8M8 21l8-18",
   decision: "M12 3a9 9 0 1 0 .01 0M12 7v6m0 3v.1",
   running: "M12 3a9 9 0 1 1-9 9M6 6l.1-.1",
   waiting: "M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2",
@@ -357,62 +427,142 @@ function badge(state) {
   return el("span", "state " + state, icon(state, 14), stateLabel(state, zh));
 }
 
-let actions = [], imported = null, selected = "tax", filter = null, trial = 8;
+let actions = [], imported = null, selected = "tax", filter = null, trial = 8, status = "";
 let rows, monitor;
 const current = id => rows.find(row => row.task === id);
-const first = list => list.find(row => row.state === "decision") ?? list[0];
+const needsInput = row => ["decision","review","failed","unknown"].includes(row.state);
+const first = list => list.find(row => row.state === "decision" && row.unblocks.length)
+  ?? list.find(needsInput) ?? list[0];
+
 function select(id) {
   selected = id;
   if (filter && current(id).model !== filter) filter = null;
+  if (!matches(current(id))) status = "";
   render();
   const heading = $("detail").querySelector("h2");
   heading.focus({ preventScroll:true });
-  if (matchMedia("(max-width:900px)").matches) $("detail").scrollIntoView({ block:"start" });
+  if (matchMedia("(max-width:945px)").matches) $("detail").scrollIntoView({ block:"start" });
 }
 function apply(action) {
   actions.push(action);
   filter = null;
-  select(["gross","net","calculate"].includes(action) ? "fees" : "fix");
+  status = "";
+  select(["gross","net"].includes(action) ? "fees" : selected);
+}
+function mark(name) {
+  const shape = new Map([["Grok","grok"],["Gemini","gemini"],["Codex","codex"],["Claude Code","claude"]]).get(name);
+  const mark = el("span","mark",icon(shape ?? (name ? "source" : "all"),19));
+  mark.dataset.tool = shape ?? "other";
+  return mark;
+}
+function matches(row) {
+  return status === "attention" ? needsInput(row) : !status || row.state === status;
+}
+function setStatus(value) {
+  status = value;
+  render();
+  $("rows").scrollTop = 0;
+}
+$("attention").onclick = () => setStatus(status === "attention" ? "" : "attention");
+$("state").onchange = e => setStatus(e.target.value);
+
+function modelFilter(name, items) {
+  const tab = button(el("span","tab-head",mark(name),name ?? t("全部任务","All tasks"),el("b","", String(items.length))), () => {
+    filter = name;
+    setStatus("");
+    $("filters").querySelector("[aria-pressed=true]").focus({ preventScroll:true });
+  }, "tab", filter === name);
+  const stats = el("span","breakdown");
+  const groups = new Map();
+  for (const row of items) groups.set(row.state,(groups.get(row.state) ?? 0) + 1);
+  function stat(key, text) {
+    const tag = el("span","stat",text);
+    tag.dataset.state = key;
+    stats.append(tag);
+  }
+  if (name === null) {
+    const active = groups.get("running") ?? 0;
+    const pending = items.filter(needsInput).length;
+    stat("running",t(active + " 项进行中",active + " running"));
+    stat("decision",t(pending + " 项待处理",pending + (pending === 1 ? " needs attention" : " need attention")));
+  } else {
+    for (const [key,count] of groups) {
+      const en = { review:"awaiting review", decision:"awaiting input", unknown:"to check" };
+      const cn = { waiting:"受阻", decision:"等我确认" };
+      stat(key,t(count + " 项" + (cn[key] ?? stateLabel(key,true)), count + " " + (en[key] ?? stateLabel(key,false).toLowerCase())));
+    }
+  }
+  tab.append(stats);
+  return tab;
 }
 
 function drawRows() {
   const filters = $("filters"), list = $("rows");
   filters.replaceChildren();
-  filters.setAttribute("aria-label", t("按模型筛选", "Filter by model"));
-  list.replaceChildren();
-  for (const name of [null, ...new Set(rows.map(row => row.model))]) {
-    const visible = rows.filter(row => !name || row.model === name);
-    const tab = button(name ?? t("全部任务", "All tasks"), () => {
-      filter = name;
-      if (!visible.some(row => row.task === selected)) selected = first(visible).task;
-      render();
-      filters.querySelector("[aria-pressed=true]").focus({ preventScroll:true });
-      list.scrollTop = 0;
-    }, "tab", filter === name);
-    tab.append(el("span", "", String(visible.length)));
-    filters.append(tab);
-  }
+  filters.setAttribute("aria-label", t("按模型或智能体筛选", "Filter by model or agent"));
+  const groups = new Map();
   for (const row of rows) {
-    if (filter && row.model !== filter) continue;
-    const glyph = el("span", "glyph", icon(imported ? "notes" : row.task, 22));
+    if (!groups.has(row.model)) groups.set(row.model,[]);
+    groups.get(row.model).push(row);
+  }
+  filters.append(modelFilter(null,rows));
+  if (groups.size < 9) {
+    for (const name of [...groups.keys()].sort()) filters.append(modelFilter(name,groups.get(name)));
+  } else {
+    // A long project log should not turn into hundreds of summary cards.
+    const choose = el("select");
+    choose.setAttribute("aria-label",t("模型或智能体","Model or agent"));
+    choose.append(new Option(t("全部来源","All sources"),""));
+    for (const name of [...groups.keys()].sort()) choose.append(new Option(name + " (" + groups.get(name).length + ")",name));
+    choose.value = filter ?? "";
+    choose.onchange = () => { filter = choose.value || null; setStatus(""); filters.querySelector("select").focus(); };
+    filters.append(choose);
+  }
+
+  const source = groups.get(filter) ?? rows;
+  const attention = source.filter(needsInput).length;
+  $("attention").textContent = t("待我处理 ","Needs attention ") + attention;
+  $("attention").setAttribute("aria-pressed",status === "attention");
+  $("attention").disabled = attention === 0;
+  const picker = $("state");
+  picker.setAttribute("aria-label", t("按状态筛选", "Filter by status"));
+  picker.replaceChildren(new Option(t("全部状态","All states"),""));
+  for (const key of new Set(source.map(row => row.state))) {
+    picker.append(new Option(stateLabel(key,zh) + " (" + source.filter(row => row.state === key).length + ")",key));
+  }
+  if (status === "attention") picker.append(new Option(t("待我处理","Needs attention"),status));
+  picker.value = status;
+  const visible = source.filter(matches);
+  if (!visible.some(row => row.task === selected)) selected = first(visible).task;
+  $("queueTitle").replaceChildren(t("任务队列","Task queue"),el("span","",String(visible.length)));
+  $("queueTitle").lastChild.id = "count";
+  list.replaceChildren();
+  for (const row of visible) {
     const time = el("time", "", clock(row.at));
     time.dateTime = row.at;
     time.title = stamp(row.at);
-    const content = el("span", "",
-      el("span", "line", el("strong", "", row.title), badge(row.state)),
-      el("span", "meta", el("span", "model", imported ? row.model + " · " + row.task : row.model), time, el("span", "note", row.note)));
-    const b = button(glyph, () => select(row.task), "row", row.task === selected);
-    b.append(content, el("span", "arrow", icon("arrow", 16)));
+    let note = row.note;
+    if (row.state === "waiting") {
+      const depends = current(row.after);
+      note = t("等待 ","Waiting on ") + (depends ? depends.model + " · " + depends.title : row.after);
+    } else if (row.state === "ready") {
+      note = t("前置任务已完成，等待开工","Prerequisite met, waiting to start");
+    } else if (row.unblocks.length) {
+      note += t("，影响 " + row.unblocks.length + " 项任务", " · Blocks " + row.unblocks.length + (row.unblocks.length === 1 ? " task" : " tasks"));
+    }
+    const copy = el("span","copy",el("strong","",row.title),el("span","note",imported ? row.task + " · " + note : note));
+    const b = button(copy, () => select(row.task), "row", row.task === selected);
+    b.append(el("span","owner",row.model),badge(row.state),time);
     list.append(b);
   }
 }
 
 function relation(from, to, caption) {
-  function step(id, letter) {
+  function step(id) {
     const row = current(id);
-    return el("div", "step", el("span", "node", letter), el("div", "", el("small", "", row.model), row.title));
+    return el("div", "step", mark(row.model), el("div", "", el("small", "", row.model), row.title));
   }
-  return el("div", "flow", step(from, t("甲","A")), el("div", "link", icon("down", 16), caption), step(to, t("乙","B")));
+  return el("div", "flow", step(from), el("div", "link", icon("down", 16), caption), step(to));
 }
 function showPrices(box) {
   const basis = actions.find(action => action === "net" || action === "gross");
@@ -468,55 +618,78 @@ function drawDetail() {
   } else if (selected === "tax") {
     if (row.state === "decision") {
       heading.textContent = t("比较年费时，要算上税费吗？", "Should the comparison include tax?");
+      p("Grok 找到了含税价和未税价。选好比价方式后，Gemini 就能算出两家供应商各要收多少年费。","Grok found prices with and without tax. Choose one so Gemini can compare the two annual bills.");
       box.append(relation("tax","fees",t("确认后可继续","Your answer unblocks")));
       act("gross","按含税价比较","Include tax");
       act("net","按未税价比较","Exclude tax");
     } else {
       heading.textContent = row.note;
-      box.append(relation("tax","fees",t("已确认比较方式","Decision recorded")));
+      box.append(relation("tax","fees",t("已确认比价方式","Decision recorded")));
       add(t("查看年费任务","View the comparison"), () => select("fees"));
     }
   } else if (selected === "fees") {
     if (row.state === "waiting") {
-      p("两份报价已经收齐。模型甲还在等你决定用含税价还是未税价来比较。", "Both quotes are in. Model A is waiting for you to choose the same tax basis for both.");
-      add(t("去确认报价","Choose a price basis"), () => select("tax"));
+      p("Gemini 已收到两份报价。先在 Grok 的任务里选定含税价或未税价。", "Gemini has both quotes. Choose a price basis in the Grok task first.");
+      box.append(relation("tax","fees",t("确认后可继续","Your answer unblocks")));
+      add(t("去确认比价方式","Choose a price basis"), () => select("tax"));
     } else if (row.state === "ready") {
       heading.textContent = current("tax").note;
-      p("模型乙现在可以核算 8 人的年费。两个报价的最低购买量不同。", "Model B can now compare the cost for eight people. The two quotes have different seat minimums.");
+      p("Gemini 现在可以核算 8 人的年费。两家供应商的最低购买量不同。", "Gemini can now compare the cost for eight people. The quotes have different seat minimums.");
       act("calculate","计算两家年费","Calculate annual costs");
     } else {
-      heading.textContent = t("换一组条件，再试这套核价方法", "Try the same rule with different inputs");
+      heading.textContent = t("换一组条件，再试这套核价方法", "Try the rule with different inputs");
       showPrices(box);
+      if (row.state === "review" && trial === 8) act("accept-fees","确认 8 人的年费","Confirm the eight-person estimate");
+    }
+  } else if (selected === "seats") {
+    p("第一家要求至少买 10 席。即使实际用户少于 10 人，也要按 10 席收费。","Vendor 1 has a ten-seat minimum, even for smaller teams.");
+    const results = el("div", "costs");
+    for (const n of [8,12]) {
+      const seats = compareCosts("gross",n)[0].seats;
+      results.append(el("div","",t(n + " 人使用", n + " users"), el("b","",t("按 " + seats + " 席计费",seats + " seats billed"))));
+    }
+    box.append(results);
+    if (row.state === "review") act("accept-seats","确认两组测试结果","Confirm both results");
+    else p("两组结果已核对。导入修复仍有独立的进度。","Both results checked. The import fix is tracked separately.");
+  } else if (selected === "terms") {
+    if (row.state === "running") {
+      p("Grok 正在对照两份合同中的自动续费条款。这一步无需等待比价决定。","Grok is comparing automatic renewal clauses. This task can continue while the pricing decision is pending.");
+      act("receive-terms","查看核对结果","Receive renewal details");
+    } else {
+      p("第一家需要每年手动续约。第二家默认自动续约，需提前 30 天取消。两份条款都来自示例合同。","In the sample contracts, Vendor 1 requires manual renewal each year. Vendor 2 renews automatically unless cancelled 30 days in advance.");
+      if (row.state === "review") act("accept-terms","确认续费条款","Confirm renewal details");
     }
   } else if (selected === "fix") {
     if (row.state === "paused") {
-      p("这项任务已暂停，其他任务的进度不受影响。","Only this task is paused. The others keep their own progress.");
+      p("只暂停了导入修复。Codex 的最低购买量测试保留原进度。","Only the import fix is paused. The Codex seat test keeps its own progress.");
       act("resume","继续修复","Resume the fix");
     } else if (row.state === "unknown") {
-      p("暂时没收到模型乙的更新，当前状态需要核实。","Model B did not respond to the last check.");
+      p("这次没收到 Claude Code 的更新。上次确认的进展仍保留在下方。","Claude Code did not respond to the latest check. The last confirmed progress is below.");
       act("restore","接收新进展","Receive next update");
-    } else if (row.state === "review") {
-      p("模型乙提交了测试结果。仍需核对修复效果。","Model B returned test results. The fix still needs review.");
+    } else if (row.state === "review" || row.state === "done") {
+      p("示例报价表中有两条记录。修复前只导入了一条，修复后两条均已导入，金额与原表一致。","The sample sheet has two quotes. Only one imported before the fix. Both now import with the original amounts.");
+      if (row.state === "review") act("accept-fix","确认导入结果","Confirm import results");
     } else if (row.run === 1) {
-      p("模型甲正在修改代码。可以单独暂停这项任务，也可以交给模型乙继续。","Model A is editing the code. Pause only this task or hand it to Model B.");
-      act("handoff","转交模型乙","Hand off to Model B");
+      p("Codex 正在修改导入逻辑。转交这项修复后，最低购买量测试仍由 Codex 负责。","Codex is editing the importer. Handing off this fix leaves the seat test with Codex.");
+      act("handoff","转交 Claude Code","Hand off to Claude Code");
       act("pause","暂停修复","Pause the fix");
     } else if (!actions.includes("late")) {
-      p("模型乙已接手，正在重跑测试。如果模型甲现在才发回旧版补丁，会发生什么？","Model B is rerunning tests. What happens if Model A sends an earlier patch now?");
-      act("late","接收模型甲的迟到回复","Receive Model A’s late reply");
+      p("Claude Code 已接手修复，正在重跑测试。Codex 的上一轮回复还没到。","Claude Code is rerunning tests. The earlier Codex reply has yet to arrive.");
+      act("late","接收 Codex 的迟到回复","Receive the late Codex reply");
     } else {
-      p("旧版补丁已存档。模型乙仍在重跑测试。","The earlier patch is in the history. Model B is still rerunning tests.");
+      p("Codex 的旧补丁已存档。Claude Code 仍在重跑测试。","The earlier Codex patch is in the history. Claude Code is still rerunning tests.");
       act("lost","模拟更新中断","Simulate a missed update");
     }
   } else {
-    p("纪要已经核对完毕。报价和代码的进度变化都不会影响这项结果。","The notes have been checked. Pricing decisions and code changes do not affect them.");
+    p("团队目前有 8 人，后续可能增至 12 人。会议决定按两种规模比较年费，并单独核对续费条件。","The team has eight people and may grow to twelve. The group agreed to compare costs at both sizes and review renewal terms separately.");
+    add(t("查看年费任务","View the comparison"), () => select("fees"));
   }
   if (row.state === "unknown" && row.progressAt) {
     box.append(el("div", "costs", t("上次进展 · ","Last progress · ") + stamp(row.progressAt), el("div", "", row.progress)));
   }
   if (controls.childElementCount) box.append(controls);
   const entries = monitor.history(selected).reverse();
-  const log = el("details", "", el("summary", "", t("任务记录","Task history") + " · " + entries.length));
+  const log = el("details", "", el("summary", "", t("执行记录","Task history") + " · " + entries.length));
   log.open = !entries[0].applied || row.state === "unknown";
   for (const e of entries) {
     const line = el("div","log",stamp(e.at) + " · " + e.model + " · " + stateLabel(e.state, zh));
@@ -525,6 +698,11 @@ function drawDetail() {
     log.append(line);
   }
   box.append(log);
+  box.append(button(t("返回任务队列","Back to queue"), () => {
+    const active = $("rows").querySelector("[aria-pressed=true]");
+    active.focus({preventScroll:true});
+    active.scrollIntoView({block:"center"});
+  }, "back"));
 }
 
 function collect(events) {
@@ -536,12 +714,12 @@ function render() {
   monitor = imported ?? collect(exampleEvents(zh, actions));
   rows = monitor.snapshot();
   if (!imported) {
-    const order = ["tax","fix","fees","notes"];
+    const order = ["tax","fees","fix","seats","terms","notes"];
     rows.sort((a,b) => order.indexOf(a.task) - order.indexOf(b.task));
   }
   selected ??= first(rows).task;
   document.documentElement.lang = zh ? "zh-CN" : "en";
-  const title = t("跨模型任务监控", "Tasks across models");
+  const title = t("任务监控中心", "Task monitor");
   document.title = "FlowKit · " + title;
   document.querySelector("h1").textContent = title;
   $("source").textContent = imported ? t("本地快照","Snapshot") : t("离线示例","Offline demo");
@@ -549,14 +727,12 @@ function render() {
   $("open").replaceChildren(icon("folder"), t("打开记录","Open log"));
   $("open").title = t("选择单个项目的 JSONL 文件，最多 2 MB、2,000 行","Choose one project’s JSONL file, up to 2 MB and 2,000 lines");
   $("reset").replaceChildren(icon("reset"), imported ? t("返回示例","Back to demo") : t("重置示例","Reset demo"));
-  const count = new Set(rows.map(row => row.model)).size;
-  const waiting = rows.filter(row => row.state === "decision").length;
-  $("summary").textContent = (imported ? rows[0].project + "  ·  " : "") +
-    t(count + " 个模型，" + rows.length + " 项任务" + (waiting ? "，" + waiting + " 项等我确认" : "，暂无待确认事项"),
-      count + (count === 1 ? " model" : " models") + "  ·  " + rows.length + (rows.length === 1 ? " task" : " tasks") + "  ·  " + waiting + " awaiting input");
+  const latest = rows.reduce((time,row) => time > row.at ? time : row.at, rows[0].at);
+  const scope = imported ? rows[0].project : t("软件选型", "Software selection");
+  $("summary").textContent = scope + "  ·  " + t("最近更新 ", "Last update ") + stamp(latest);
   $("scope").textContent = imported
     ? t("仅显示所选文件中的记录。重新打开文件可查看更新。","Read-only snapshot. Reopen the file to see updates.")
-    : t("示例使用虚构数据。所有操作都在本地完成，不调用模型。","Synthetic data. All actions run locally without model calls.");
+    : t("使用模拟任务演示分工与交接，未连接任何模型账号。","Simulated tasks and handoffs. No model accounts connected.");
   $("save").hidden = !!imported;
   $("save").replaceChildren(icon("save",15),t("导出示例记录","Export sample log"));
   $("issue").hidden = true;
@@ -565,14 +741,13 @@ function render() {
 }
 
 $("lang").onclick = () => {
-  const index = [...new Set(rows.map(row => row.model))].indexOf(filter);
   zh = !zh;
-  if (!imported && index >= 0) filter = zh ? (index ? "模型乙" : "模型甲") : (index ? "Model B" : "Model A");
   render();
 };
 function reset(source) {
   imported = source;
   selected = filter = null;
+  status = "";
   actions = [];
   trial = 8;
   render();
