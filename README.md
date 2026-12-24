@@ -2,30 +2,38 @@
 
 **Turn a hard-won solution into a skill you can use again.**
 
-FlowKit is a multi-agent architecture built on general-purpose language models. Its aim is to give you one place to coordinate work, track tasks across models and keep the results and methods you develop.
+FlowKit is a multi-agent architecture built on general-purpose language models. It aims to help you manage parallel tasks and reuse what you learn on the next project.
 
-- **Track tasks across models.** See progress, blockers and pending decisions for each task, even when the same model handles several at once. [See a sample task overview](docs/ARCHITECTURE.md#tracking-tasks-across-models).
+- **Build reusable skills.** Turn a process that took several attempts into a method, skill or workflow with clear conditions and checks.
+- **Track tasks across models.** See which tasks are moving, which need your input and what your answer would unblock, even when each model handles several tasks. [See four tasks in action](#two-models-four-tasks).
 - **Reuse past work.** Organize documents, code, proposals and data by project. Surface relevant work within the current project when a task starts.
-- **Share assets within a project.** Each project has one shared folder. Look in the current folder first, then the project's shared folder. Only an explicit request can use files from another authorized project.
-- **Build reusable skills.** Turn a process that took several attempts to get right into a tested method, skill or workflow you can call directly.
-- **Learn from experience.** Revisit what you did, how you did it, where you got stuck and why you made each decision. Spot patterns across tasks and use them to make better decisions.
-- **Build a personal work system.** Keep your deliverables, experience, skills and collaboration practices together as you move across projects, models and platforms.
+- **Share assets within a project.** Look in the current folder first, then the project's shared folder. Using another project's files requires an explicit request and permission.
+- **Learn from experience.** Revisit what you did, how you did it, where you got stuck and why you made each decision. Look for patterns that can inform the next one.
+- **Build a personal work system.** Keep your deliverables, experience, skills and collaboration practices as you move across projects, models and platforms.
 
 [简体中文](README.zh-CN.md) · [Compare agents](#how-flowkit-compares-with-general-purpose-agents) · [Architecture](docs/ARCHITECTURE.md) · [Run the examples](#what-we-built) · [Contact](#contact)
 
 ## Background
 
-**Why I started FlowKit**
-
 I've worked with many language models. Some help me think through an idea, some are good at writing code, and others catch details I've missed.
 
-I often use several models at once, each working on multiple tasks in separate conversations. The same model might be editing code in one window while waiting for me to approve a plan in another. I have to check each window to find out what's moving, what's blocked and what needs my attention.
+I often use several models at once, each working on multiple tasks in separate conversations. The same model might be editing code in one window while waiting for me to approve a plan in another. I have to check each window to find out what needs my attention first.
 
 A single task can also move between models. If I work out a design with one model and ask another to implement it, I often have to explain the project again, including what we've tried and why we made those choices.
 
-That's why I started FlowKit. **I want one place to see how every task is going and decide what needs my attention first.** I set the goals and make the key decisions. The agent should select models, pass along the relevant work and check the results against my request.
+I started FlowKit because I wanted an agent that was easier to work with and delivered more reliable results. **I set the goal and make the key decisions. The agent should divide the work, follow each task, coordinate handoffs and check the results against my request.**
 
-If I spend three days working out a reliable method with AI, I want to keep the steps that mattered, the reasons behind them and the results of our checks. **The next time I face a similar problem, I can start with a method I've already tested.**
+What matters most to me is what happens next. If I spend three days working out a reliable method with AI, I want to use it again. That means keeping the steps that mattered, the decisions behind them and the results of our checks.
+
+### Two models, four tasks
+
+Model A is editing code in one conversation. In another, it needs me to decide whether to include tax in a price comparison. Model B has finished the meeting notes, but the cost comparison depends on my answer. **I can see at a glance which decision to make first.**
+
+[![Offline example. Model A needs a decision that blocks the cost comparison on Model B. The code fix and meeting notes each have their own status.](docs/demo/monitor-en.png)](docs/demo/monitor.html)
+
+[**View the offline example**](docs/demo/monitor.html). Use the download icon on the GitHub file page and open the HTML in a browser. It uses synthetic data and needs no installation or account.
+
+Choose **Include tax** and **Calculate annual costs**. For eight people, Vendor 2 saves ¥480 a year. Switch to twelve and Vendor 1 saves ¥2,880. Vendor 1 has a ten-seat minimum, while Vendor 2 charges by actual headcount. **The reusable step is to check the minimum before calculating annual costs.** If the vendor switches to usage pricing, the seat rule no longer applies.
 
 ## Where work gets stuck
 
@@ -41,8 +49,6 @@ General-purpose agents can already keep project materials and turn successful wo
 | How much of an old comparison table can I use? | [ChatGPT Projects](https://help.openai.com/en/articles/10169521-projects-in-chatgpt) lets you save answers as project sources for future chats. | **Redo only the affected work** by checking the columns, pricing rule and total separately. Trace the rule to the step that explains it. |
 | Which copy of a file should a task use? | [Claude Cowork](https://support.claude.com/en/articles/14116274-organize-your-tasks-with-projects-in-claude-cowork) organizes related tasks, local folders and instructions in projects. | **Check the current folder first**, then this project's `shared/` folder. Another project requires an explicit request and permission. |
 | How do agents hand off the right version? | [OpenClaw](https://docs.openclaw.ai/concepts/multi-agent) supports separate agent workspaces and sessions with shared skills. | **Check against the reviewed version** using a configured hash. Changes block dependent checks even if the file name and size stay the same. |
-
-For eight users with a ten-seat minimum, dropping the monthly price per seat from 100 to 90 takes the annual cost from 12,000 to 10,800 using the same method. A switch to usage billing keeps the column headings but rules out both the old formula and the old total.
 
 The product examples come from official documentation. FlowKit's [three quote tests](test/quote-reuse.test.mjs) use conditions supplied by the caller. [See the comparison, sources and reproducible checks](docs/COMPARISON.md).
 
@@ -66,11 +72,12 @@ Files live in project folders. Decisions sit in separate chats. With several age
 
 ## What we built
 
-We record deliverables, task history and reusable methods separately. In the workbench prototype, diagnosis, implementation and review can each use a different skill. This repository includes four offline examples.
+We record deliverables, task history and reusable methods separately. In the workbench prototype, diagnosis, implementation and review can each use a different skill. This repository includes five offline examples.
 
 | Example | What it demonstrates |
 | --- | --- |
 | [Turn a debugging session into a reusable check](examples/reuse/method.mjs) | A late response can show a stale task list or an older document version on screen. The same check catches both errors and stops when a message stream requires merging. |
+| [Track tasks across models](examples/monitor/README.md#english) · [Interactive demo](docs/demo/monitor.html) | Give each model two tasks. See what a pricing decision unblocks, then hand off a code fix and check what happens to a late reply. |
 | [Reuse a result and revisit a decision](docs/LEDGER.md) | A second report uses the same template and counting rule, preserves the reason for a correction and computes a fresh total. |
 | [Share project files](docs/ARCHITECTURE.md#shared-project-assets) · [Interactive demo](docs/demo/project-files.html) | Two tasks use one shared folder. A local file wins a name conflict. A named external source is checked only on explicit request. |
 | [Check a handoff](docs/DELIVERY.md) | A file still exists but its contents have changed. A version check blocks the step that depends on it. |
@@ -79,6 +86,7 @@ We record deliverables, task history and reusable methods separately. In the wor
 git clone https://github.com/linzi1760/flowkit-verify.git
 cd flowkit-verify
 node examples/reuse/method.mjs
+node examples/monitor/demo.mjs
 node examples/reuse/demo.mjs
 node examples/project-files/demo.mjs
 node examples/delivery/demo.mjs --compare
@@ -98,7 +106,9 @@ Requires Node.js 20 or later. No dependencies or model keys are required. In the
 
 This repository contains the design and selected reference implementations. The code looks up named assets within one project, reads recorded steps and reasons, reuses reviewed content and checks files. The [project files example](examples/project-files/project-files.mjs) creates or reuses a `shared/` directory at the project root and resolves exact filenames. The host checks user intent, permissions and version suitability.
 
-Semantic search within a project, automatic skill extraction, retrospective analysis across tasks, live monitoring across models, cross-platform scheduling and the complete workbench are design goals.
+The [task monitor](examples/monitor/README.md#english) can receive progress events from a host as they arrive. The offline page replays the sample or reads a local log you choose. It never signs into model accounts or controls real tasks.
+
+Direct connections to model sessions, semantic search within a project, automatic skill extraction, retrospective analysis across tasks, cross-platform scheduling and the complete workbench are design goals.
 
 [Design details](docs/ARCHITECTURE.md) · [Ledger API](docs/LEDGER.md) · [Roadmap](docs/ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [Apache-2.0](LICENSE)
 

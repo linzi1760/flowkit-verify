@@ -14,7 +14,9 @@ I want the methods we work out through trial and error to become skills and work
 
 File lookup starts in the current folder, then checks this project's shared folder. Other projects require an explicit request and permission.
 
-The design covers goal clarification, agent handoffs, resource budgets, cross-model task monitoring and review. The [offline example](../../examples/reuse/method.mjs) demonstrates one method that works on two tasks and a third case where it should stop. The public repository includes the design and selected reference implementations.
+Try the [offline monitor](../../examples/monitor/README.md#english). Two models have two tasks each. Choose whether to include tax to unblock a comparison on another model. The cheaper vendor changes when a team of eight grows to twelve. Checking the minimum seat count remains useful in both cases.
+
+The public repository includes the architecture, a [method reuse example](../../examples/reuse/method.mjs) and selected reference implementations. The monitor accepts host-provided events. Direct connections to model platforms are planned.
 
 [How FlowKit compares with general-purpose agents](../COMPARISON.md) · See why a price change calls for a new total while a change in billing terms can invalidate the method itself.
 
@@ -30,7 +32,9 @@ FlowKit 是一套基于通用大模型的多 Agent 协作架构。它的设计�
 
 每个项目都有自己的共享文件夹。默认先查当前文件夹，再查本项目的共享文件夹。跨项目取文件需要用户明确提出并具备相应权限。
 
-整体设计覆盖需求确认、任务编排、协作交接、资源与预算管理、跨模型任务监控和验收纠错。[离线示例](../../examples/reuse/method.mjs)展示同一套方法如何用在两项任务里，又在什么条件下应当停用。仓库公开整体设计和部分参考实现。
+可以从[任务监控示例](../../examples/monitor/README.md#简体中文)开始。两个模型各有两项任务。你确认是否按含税价比较，另一个模型就能继续算年费。团队从 8 人增加到 12 人，原本更便宜的供应商反而更贵了。这两次比价有一个共同的步骤，都得先查最低购买量。
+
+仓库公开整体架构、[方法复用示例](../../examples/reuse/method.mjs)和部分参考实现。监控示例可以接收外部程序提供的任务记录，直接连接各模型平台仍在规划中。
 
 [与现有通用智能体的对比](../COMPARISON.zh-CN.md) · 用一张报价表看懂，为什么改了单价只需重算，改了计费方式连方法都要换。
 
